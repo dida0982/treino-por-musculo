@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Treino por músculo</title>
+<meta name="claude:search" content="Aplicativo de celular de treino de academia organizado por grupo muscular. A pessoa toca em um músculo, como bíceps ou peito, e segue uma sequência de exercícios com demonstrações animadas, séries e dicas, até tocar em Terminei. Músculos concluídos ficam cinza e voltam a ficar coloridos com um toque para refazer. Parecido com um app de ficha de treino ou guia de exercícios.">
+<meta name="theme-color" content="#0f1012">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1012;--card:#1a1c20;--line:#2a2d33;--ink:#f4f4f5;--mut:#a1a1aa;--acc:#d7ff3a;--done:#3f4248}
+:root[data-theme=light]{color-scheme:light;--bg:#f3f3f1;--card:#ffffff;--line:#e2e2de;--ink:#111214;--mut:#5b5b63;--acc:#111214;--done:#c9c9c6}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+h1,h2,h3,.big{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.05;margin:0;font-weight:800}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#home header{padding:22px 0 8px}
+#home h1{font-size:44px;text-transform:none}
+#home .sub{color:var(--mut);margin:6px 0 16px}
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.bar{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .4s}
+.prog b{font-family:"Barlow Condensed";font-size:22px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-bottom:16px}
+.m{position:relative;display:flex;flex-direction:column;text-align:left;border-radius:18px;overflow:hidden;background:var(--c);color:#fff;min-height:168px;transition:background .3s,transform .15s}
+.m:active{transform:scale(.97)}
+.m .ph{display:block;width:100%;height:124px;object-fit:cover;object-position:50% 50%;background:#16181d;border-bottom:3px solid rgba(0,0,0,.25)}
+.m .tx{padding:10px 12px 12px}
+.m h3{font-size:26px}
+.m small{display:block;opacity:.9;font-size:13px}
+.m.ok{background:var(--done);color:var(--mut)}
+.m.ok .ph{filter:grayscale(1);opacity:.45}
+.m .badge{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:600;padding:4px 9px;border-radius:99px;display:none}
+.m.ok .badge{display:block}
+.day{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;row-gap:2px;margin:14px 0 0;font-family:"Barlow Condensed";font-size:22px;letter-spacing:.3px}
+.day small{font-family:Archivo,sans-serif;font-size:13px;color:var(--mut);letter-spacing:0}
+.m .num{position:absolute;top:8px;left:8px;width:26px;height:26px;border-radius:99px;background:rgba(0,0,0,.55);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
+.m .nx{position:absolute;top:8px;right:8px;background:#fff;color:#111;font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;letter-spacing:.3px}
+.m.next{outline:3px solid #fff;outline-offset:2px}
+.cyc{display:inline-block;margin-top:6px;font-size:13px;color:var(--mut)}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;color:var(--mut);font-size:13px;padding:8px 0 28px}
+.ghost{border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px;font-weight:600}
+</style>
+<main id="home" class="wrap">
+ <header>
+  <h1>Treino por músculo</h1>
+  <p class="sub">Siga a ordem: comece no 1 e vá até o 13. Um músculo cinza já foi treinado. Quando terminar o último, tudo é liberado e o ciclo recomeça.</p>
+  <div class="prog"><div class="bar"><i id="pbar" style="width:0"></i></div><b id="ptxt">0 de 13</b></div>
+  <span class="cyc" id="cyc"></span>
+ </header>
+ <div class="grid" id="grid"></div>
+ <div class="foot"><span>Demonstrações: free-exercise-db (domínio público)</span><button class="ghost" id="resetAll">Refazer todos</button></div>
+</main>
+
+<style>
+#work{min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:10px;padding:12px 0}
+.back{width:44px;height:44px;border-radius:12px;background:var(--card);font-size:22px;display:grid;place-items:center}
+.top h2{font-size:30px;flex:1}
+.top span{color:var(--mut);font-size:14px;white-space:nowrap}
+.dots{display:flex;gap:6px;margin-bottom:12px}
+.dots i{flex:1;height:6px;border-radius:99px;background:var(--line)}
+.dots i.on{background:var(--c)}
+.demo{position:relative;display:block;width:100%;aspect-ratio:4/5;max-height:62vh;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#3b404b,#15171b 72%);border:3px solid var(--c);cursor:grab;touch-action:none}
+.demo.flat{background:#fff}
+#h3{position:absolute;inset:0}
+.lbls{position:absolute;inset:0;pointer-events:none}
+.lbl{position:absolute;left:0;top:0;font:600 12px/1.2 Archivo,sans-serif;color:#fff;padding:4px 9px;border-radius:99px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.lbl.p{background:#e5383b}.lbl.s{background:#e0820c}
+.lbl-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:8px}
+.key span{display:flex;align-items:center;gap:6px}.key i{width:11px;height:11px;border-radius:50%}
+.key .kp{background:#ff3b3b}.key .ks{background:#ff9a1f}.key .kt{background:#3aa0ff}
+.demo img,.demo canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.demo .leg{position:absolute;right:10px;top:10px;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.9);color:#222;font-size:12px;font-weight:600;padding:4px 9px;border-radius:99px}
+.demo .leg i{width:10px;height:10px;border-radius:50%;background:radial-gradient(#ff9a3c,#e11d48)}
+.seg{display:flex;gap:4px;background:var(--card);border-radius:12px;padding:4px;margin-top:10px}
+.seg button{flex:1;min-height:40px;border-radius:9px;font-weight:600;color:var(--mut)}
+.seg button.on{background:var(--c);color:#fff}
+.demo .f2{animation:gif 1.8s infinite ease-in-out}
+.demo.paused .f2{animation-play-state:paused}
+@keyframes gif{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
+.demo .tag{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;font-weight:600;padding:5px 10px;border-radius:99px}
+.info{padding:16px 0 8px}
+.info h3{font-size:34px}
+.chip{display:inline-block;margin:8px 0 10px;padding:5px 11px;border-radius:99px;background:var(--c);color:#fff;font-size:14px;font-weight:600}
+.sets{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
+.sets b{font-family:"Barlow Condensed";font-size:26px;margin-right:6px}
+.sets button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);font-weight:700;color:var(--mut)}
+.sets button.on{background:var(--c);border-color:var(--c);color:#fff}
+.tip{background:var(--card);border-radius:14px;padding:12px 14px;color:var(--ink);margin:0}
+.tip strong{color:var(--mut);font-weight:600;font-size:13px;display:block}
+.nav{position:sticky;bottom:0;display:flex;gap:10px;padding:14px 0 calc(14px + env(safe-area-inset-bottom));margin-top:auto;background:linear-gradient(transparent,var(--bg) 30%)}
+.nav button{min-height:56px;border-radius:16px;font-weight:700;font-size:17px}
+#prev{flex:0 0 96px;background:var(--card)}
+#next{flex:1;background:var(--c);color:#fff}
+#next.fin{background:var(--acc);color:#111;font-family:"Barlow Condensed";font-size:24px;letter-spacing:.5px}
+.list{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 0 4px}
+.list button{flex:none;width:84px;scroll-snap-align:start;border-radius:12px;overflow:hidden;background:#fff;border:3px solid transparent;opacity:.55}
+.list button.cur{border-color:var(--c);opacity:1}
+.list img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#16181d}
+</style>
+<main id="work" class="wrap" hidden>
+ <div class="top"><button class="back" id="back" aria-label="Voltar">‹</button><h2 id="wName"></h2><span id="wStep"></span></div>
+ <div class="dots" id="dots"></div>
+ <div class="demo" id="demo" role="button" tabindex="0" aria-label="Demonstração do exercício. Toque para pausar, arraste para girar"><div id="h3"></div><canvas id="cv"></canvas><span id="ph" hidden><img class="f1" id="f1" alt=""><img class="f2" id="f2" alt=""></span><span class="tag" id="dtag">Arraste para girar · toque para pausar</span></div>
+ <div class="key" id="key"><span><i class="kp"></i>Principal</span><span><i class="ks"></i>Secundário</span><span><i class="kt"></i>Trajetória</span></div>
+ <div class="seg" role="tablist"><button id="vAnim" class="on">Animação 3D</button><button id="vFoto">Foto real</button></div>
+ <div class="list" id="list"></div>
+ <section class="info">
+  <h3 id="eName"></h3>
+  <span class="chip" id="ePart"></span>
+  <div class="sets" id="sets"></div>
+  <p class="tip"><strong>Dica de execução</strong><span id="eTip"></span></p>
+ </section>
+ <div class="nav"><button id="prev">Voltar</button><button id="next">Próximo exercício</button></div>
+</main>
+
+<style>
+#fin{position:fixed;inset:0;background:var(--c);color:#fff;display:grid;place-items:center;text-align:center;padding:24px;z-index:5}
+#fin .big{font-size:56px}
+#fin p{font-size:18px;opacity:.95;max-width:30ch;margin:12px auto 24px}
+#fin button{background:#fff;color:#111;border-radius:16px;min-height:56px;padding:0 28px;font-weight:700;font-size:17px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;font-size:15px;z-index:6;max-width:90vw}
+</style>
+<div id="fin" hidden><div><div class="big" id="finT"></div><p id="finP"></p><button id="finB">Voltar aos músculos</button><br><button id="finH" style="background:transparent;color:#fff;margin-top:10px;min-height:44px;text-decoration:underline">Voltar à lista</button></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="fig.js?v=20261219b"></script><script src="poses.js?v=20261219b"></script><script src="muscles.js?v=20261219b"></script>
+<script>
+{
+const DATA = __DATA__;
+const KEY = 'treino-musculo-v1';
+let st = {done:{}, step:{}, sets:{}, cycle:0};
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) st = Object.assign(st, s); } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {} };
+const $ = id => document.getElementById(id);
+const img = (id, f) => `img/${id}_${f}.jpg`;
+let cur = null, fig = null, view = 'anim', V3 = null;
+import('./viewer3d.js?v=20261219b').then(async m => { await m.loadBody(); V3 = m; if (cur) drawStep(); }).catch(err => console.error(err));
+const MUS = {peito:['chest'],costas:['lats'],ombros:['delt'],biceps:['biceps'],triceps:['triceps'],antebraco:['forearm'],abdomen:['abs'],quadriceps:['quads'],posterior:['hams'],gluteos:['glutes'],panturrilha:['calves'],trapezio:['traps'],lombar:['lowback']};
+const exFig = (m, e) => { const p = window.POSES && POSES[e.id]; return p ? Object.assign({ hl: MUS[m.k] }, p) : null; };
+
+// ordem de treino: dias empurrar → puxar → pernas → core; músculos grandes antes dos pequenos
+const ORDER = ['peito', 'ombros', 'triceps', 'costas', 'trapezio', 'biceps', 'antebraco', 'quadriceps', 'posterior', 'gluteos', 'panturrilha', 'lombar', 'abdomen'];
+DATA.sort((a, b) => ORDER.indexOf(a.k) - ORDER.indexOf(b.k));
+const DAYS = [['Dia 1 · Empurrar', 'peito, ombros e tríceps', ['peito', 'ombros', 'triceps']], ['Dia 2 · Puxar', 'costas, trapézio, bíceps e antebraço', ['costas', 'trapezio', 'biceps', 'antebraco']],
+  ['Dia 3 · Pernas', 'quadríceps, posterior, glúteos e panturrilha', ['quadriceps', 'posterior', 'gluteos', 'panturrilha']], ['Dia 4 · Core', 'lombar e abdômen', ['lombar', 'abdomen']]];
+const nextUp = () => DATA.find(m => !st.done[m.k]);
+function renderHome() {
+  const nx = nextUp();
+  const card = m => `
+    <button class="m${st.done[m.k] ? ' ok' : ''}${nx === m ? ' next' : ''}" style="--c:${m.c}" data-k="${m.k}">
+      <span class="num">${DATA.indexOf(m) + 1}</span>${nx === m ? '<span class="nx">PRÓXIMO</span>' : ''}
+      <span class="badge">✓ Feito · tocar p/ refazer</span>
+      <img class="ph" src="thumbs/hero_${m.k}.jpg?v=20261219b" alt="" loading="lazy">
+      <span class="tx"><h3>${m.n}</h3><small>${m.ex.length} exercícios</small></span>
+    </button>`;
+  $('grid').innerHTML = DAYS.map(([d, sub, ks]) => `<h2 class="day">${d}<small>${sub}</small></h2>` + ks.map(k => card(DATA.find(m => m.k === k))).join('')).join('');
+  $('cyc').textContent = `Ciclo ${(st.cycle || 0) + 1}` + (st.cycle ? ` · você já completou ${st.cycle} ciclo${st.cycle > 1 ? 's' : ''}` : '');
+  const n = DATA.filter(m => st.done[m.k]).length;
+  $('pbar').style.width = (n / DATA.length * 100) + '%';
+  $('ptxt').textContent = `${n} de ${DATA.length}`;
+}
+
+function toast(t) {
+  const el = $('toast'); el.textContent = t; el.hidden = false;
+  clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 2200);
+}
+
+function show(k) {
+  const m = DATA.find(x => x.k === k);
+  if (!m) { if (fig) fig.stop(); fig = null; cur = null; $('work').hidden = true; $('home').hidden = false; renderHome(); return; }
+  cur = m;
+  document.body.style.setProperty('--c', m.c);
+  $('home').hidden = true; $('work').hidden = false;
+  $('wName').textContent = m.n;
+  $('list').innerHTML = m.ex.map((e, i) => `<button data-i="${i}" aria-label="${e.n}"><img src="thumbs/${e.id}.jpg?v=20261219b" alt="" loading="lazy"></button>`).join('');
+  drawStep();
+  scrollTo(0, 0);
+}
+
+function drawStep() {
+  const m = cur, i = st.step[m.k] || 0, e = m.ex[i], last = i === m.ex.length - 1;
+  $('wStep').textContent = `${i + 1} de ${m.ex.length}`;
+  $('dots').innerHTML = m.ex.map((_, j) => `<i class="${j <= i ? 'on' : ''}"></i>`).join('');
+  $('f1').src = img(e.id, 0); $('f2').src = img(e.id, 1);
+  $('demo').classList.remove('paused');
+  if (fig) fig.stop(); fig = null;
+  const f = exFig(m, e), anim = view === 'anim' && f;
+  const use3d = anim && V3 && V3.supported();
+  $('cv').hidden = !anim || use3d; $('h3').hidden = !use3d; $('ph').hidden = !!anim; $('key').hidden = !use3d;
+  $('demo').classList.toggle('flat', !use3d);
+  $('dtag').textContent = use3d ? 'Arraste para girar · toque para pausar' : 'Toque para pausar';
+  if (use3d) { try { fig = V3.make3D($('h3'), f, { parts: musclesFor(m.k, e.id) }); } catch (err) { console.error(err); fig = Fig.make($('cv'), f); $('cv').hidden = false; } }
+  else if (anim) fig = Fig.make($('cv'), f);
+  $('vAnim').classList.toggle('on', !!anim); $('vFoto').classList.toggle('on', !anim);
+  $('eName').textContent = e.n; $('ePart').textContent = 'Trabalha: ' + e.p; $('eTip').textContent = e.t;
+  const total = parseInt(e.s) || 3, sk = m.k + ':' + i, done = st.sets[sk] || 0;
+  $('sets').innerHTML = `<b>${e.s}</b>` + Array.from({length: total}, (_, j) =>
+    `<button data-s="${j}" class="${j < done ? 'on' : ''}" aria-label="Série ${j + 1}">${j + 1}</button>`).join('');
+  [...$('list').children].forEach((b, j) => b.classList.toggle('cur', j === i));
+  $('list').children[i]?.scrollIntoView({block: 'nearest', inline: 'center', behavior: 'smooth'});
+  $('prev').textContent = i === 0 ? 'Sair' : 'Voltar';
+  $('next').textContent = last ? 'TERMINEI ✓' : 'Próximo exercício';
+  $('next').classList.toggle('fin', last);
+  save();
+}
+
+function go(d) {
+  const m = cur, i = (st.step[m.k] || 0) + d;
+  if (i < 0) { location.hash = ''; return; }
+  if (i >= m.ex.length) { finish(); return; }
+  st.step[m.k] = i; drawStep(); scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function finish() {
+  const m = cur;
+  st.done[m.k] = true; st.step[m.k] = 0;
+  Object.keys(st.sets).forEach(k => k.startsWith(m.k + ':') && delete st.sets[k]);
+  save();
+  $('fin').style.setProperty('--c', m.c);
+  const left = DATA.filter(x => !st.done[x.k]).length;
+  $('finT').textContent = m.n + ' concluído!';
+  if (left) { const n2 = nextUp(); $('finP').textContent = `Faltam ${left} músculo${left > 1 ? 's' : ''}. Próximo na ordem: ${n2.n}.`; $('finB').textContent = 'Ir para ' + n2.n; $('finB').dataset.go = n2.k; }
+  else { st.cycle = (st.cycle || 0) + 1; st.done = {}; save(); // ciclo completo: tudo liberado de novo
+    $('finP').textContent = `Ciclo ${st.cycle} completo! Todos os músculos foram liberados e o ciclo recomeça pelo ${DATA[0].n}.`; $('finB').textContent = 'Começar o ciclo ' + (st.cycle + 1); $('finB').dataset.go = DATA[0].k; }
+  $('fin').hidden = false;
+}
+
+$('grid').addEventListener('click', ev => {
+  const b = ev.target.closest('.m'); if (!b) return;
+  const k = b.dataset.k, m = DATA.find(x => x.k === k);
+  if (st.done[k]) { delete st.done[k]; save(); renderHome(); toast(m.n + ' liberado para refazer'); }
+  else location.hash = k;
+});
+$('resetAll').addEventListener('click', () => { st.done = {}; save(); renderHome(); toast('Todos os músculos liberados'); });
+$('back').addEventListener('click', () => location.hash = '');
+$('prev').addEventListener('click', () => go(-1));
+$('next').addEventListener('click', () => go(1));
+$('finH').addEventListener('click', () => { $('fin').hidden = true; location.hash = ''; });
+$('finB').addEventListener('click', () => { $('fin').hidden = true; location.hash = $('finB').dataset.go || ''; });
+$('demo').addEventListener('click', () => {
+  if (fig && fig.moved > 6) return; // foi um arraste para girar, não um toque
+  const p = fig ? fig.toggle() : !$('demo').classList.contains('paused');
+  $('demo').classList.toggle('paused', p);
+  $('dtag').textContent = p ? 'Pausado · toque para continuar' : 'Arraste para girar · toque para pausar';
+});
+$('vAnim').addEventListener('click', () => { view = 'anim'; drawStep(); });
+$('vFoto').addEventListener('click', () => { view = 'foto'; drawStep(); });
+$('list').addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  st.step[cur.k] = +b.dataset.i; drawStep();
+});
+$('sets').addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  const i = st.step[cur.k] || 0, sk = cur.k + ':' + i, j = +b.dataset.s;
+  st.sets[sk] = (st.sets[sk] || 0) === j + 1 ? j : j + 1;
+  drawStep();
+});
+addEventListener('keydown', ev => {
+  if (!cur || !$('fin').hidden) return;
+  if (ev.key === 'ArrowRight') go(1); if (ev.key === 'ArrowLeft') go(-1);
+});
+const route = () => { $('fin').hidden = true; show(location.hash.slice(1)); };
+addEventListener('hashchange', route);
+const start = d => { if (d && d.done) st = Object.assign(st, d); route(); };
+window.claude?.hot?.snapshot(() => st);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>

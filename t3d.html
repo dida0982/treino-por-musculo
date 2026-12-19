@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#111}#h{position:relative;width:100vw;height:100vh;background:radial-gradient(circle at 50% 35%,#3a3f4a,#15171b 75%)}
+.lbls{position:absolute;inset:0;pointer-events:none}.lbl{position:absolute;left:0;top:0;font:600 11px sans-serif;color:#fff;padding:3px 7px;border-radius:99px;white-space:nowrap}
+.lbl.p{background:#e5383b}.lbl.s{background:#e8890c}.lbl-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+</style></head><body><div id=h></div>
+<script src="fig.js"></script><script src="poses.js"></script><script src="muscles.js"></script>
+<script type="module">
+import {make3D, loadBody} from './viewer3d.js';
+await loadBody();
+const q=new URLSearchParams(location.search);const id=q.get('id'),g=q.get('g'),k=+q.get('k');
+const v=make3D(document.getElementById('h'),POSES[id],{parts:musclesFor(g,id), yaw: q.get('yaw')!=null?+q.get('yaw'):undefined, focus: q.get('focus'), clean: q.get('clean')==='1', pad: +(q.get('pad')||1), k});v.renderAt(k);window.V=v;
+window.done=1;
+</script></body></html>

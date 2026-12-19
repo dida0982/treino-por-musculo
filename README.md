@@ -1,0 +1,92 @@
+# Treino por Músculo 💪
+
+App de celular (web) que mostra **como fazer cada exercício de academia** com **animações 3D**. O músculo que está sendo trabalhado aparece colorido e brilhando, com o nome de cada parte do músculo ao lado.
+
+A pessoa escolhe o músculo, segue os exercícios em sequência até o fim e toca em **TERMINEI**. O músculo fica cinza na lista. Quando todos são concluídos, o app libera tudo de novo e começa um novo ciclo de treino, sem fim.
+
+🔗 **Ver o app funcionando:** https://dida0982.github.io/treino-por-musculo/
+
+<p align="center">
+  <img src="prints/01_inicio.png" width="260" alt="Tela inicial com os músculos na ordem de treino">
+  <img src="prints/02_treino_3d.png" width="260" alt="Animação 3D da rosca direta com os músculos destacados">
+  <img src="prints/03_ciclo_completo.png" width="260" alt="Tela de ciclo completo">
+</p>
+
+## O que o app faz
+
+- **13 grupos musculares e 72 exercícios:** peito, ombros, tríceps, costas, trapézio, bíceps, antebraço, quadríceps, posterior de coxa, glúteos, panturrilha, lombar e abdômen.
+- **Ordem de treino pronta:** os músculos vêm divididos em dias.
+  - Dia 1, Empurrar: peito, ombros e tríceps.
+  - Dia 2, Puxar: costas, trapézio, bíceps e antebraço.
+  - Dia 3, Pernas: quadríceps, posterior, glúteos e panturrilha.
+  - Dia 4, Core: lombar e abdômen.
+
+  Em cada dia, os músculos grandes vêm antes dos pequenos. O próximo músculo aparece marcado como **PRÓXIMO**.
+- **Ciclo infinito:** ao terminar o último músculo, o app libera todos de novo e conta quantos ciclos você já completou.
+- **Animação 3D de cada exercício:**
+  - Músculo principal em vermelho e secundário em laranja, com brilho que pulsa no esforço.
+  - Nome de cada parte trabalhada (por exemplo, bíceps cabeça curta e cabeça longa).
+  - Linha azul mostrando a trajetória do movimento.
+  - Ritmo de academia: sobe em 1 segundo, segura e desce devagar.
+  - Dá para arrastar para girar o boneco e tocar para pausar.
+- **Pegada certa em cada exercício:** a posição da mão muda qual parte do músculo trabalha, então o app mostra pegada supinada, pronada, neutra, aberta ou fechada conforme o exercício. Os pesos ficam firmes na mão, com o dedão fechado sobre a barra.
+- **Aparelhos desenhados:** banco, leg press, hack, cabos com polia, corda, puxador em V, barra fixa, mesa flexora e outros.
+- **Foto real:** para cada exercício também há fotos reais de início e fim do movimento.
+- **Séries, dicas e progresso:** cada exercício mostra o número de séries e uma dica de execução. O progresso fica salvo no próprio celular.
+
+<p align="center"><img src="prints/04_exercicios.jpg" width="820" alt="Exemplos de exercícios em 3D"></p>
+
+## Como usar no dia a dia
+
+1. Abra o link no celular. Se quiser, use "Adicionar à tela inicial" para ele ficar como um app.
+2. Toque no músculo marcado como **PRÓXIMO**.
+3. Veja a animação e faça as séries. Marque as séries tocando nas bolinhas.
+4. Toque em **Próximo exercício** até chegar em **TERMINEI ✓**.
+5. O app leva você direto para o próximo músculo da ordem.
+6. Quando o ciclo acabar, ele recomeça sozinho.
+
+Um músculo cinza já foi treinado. Se quiser refazer um músculo fora da ordem, toque nele para liberar de novo.
+
+<p align="center"><img src="prints/05_grupos.png" width="820" alt="Imagens de capa de cada grupo muscular"></p>
+
+## Como funciona por dentro
+
+| Parte | O que faz |
+|---|---|
+| `index.html` | Telas do app, ordem de treino, ciclo e progresso salvo (`localStorage`) |
+| `poses.js` | Posição inicial e final de cada um dos 72 exercícios, pegadas e aparelhos |
+| `fig.js` | Motor de poses: ângulos das articulações, cinemática inversa e limites anatômicos (cotovelo e joelho não dobram para o lado errado) |
+| `viewer3d.js` | Visualizador 3D com three.js: esqueleto de 163 ossos, mãos com dedos, pesos e aparelhos, brilho (bloom) e rótulos |
+| `muscles.js` | 24 partes musculares e quais delas cada exercício trabalha |
+| `bodydata.js` | Corpo 3D (53 mil vértices) com as áreas de cada músculo marcadas |
+| `ferramentas/` | Scripts usados para gerar o corpo, conferir as poses e renderizar as imagens |
+
+Algumas verificações automáticas usadas no projeto:
+
+- `ferramentas/check.js` confere que nenhuma pose tem articulação em posição impossível.
+- Os testes de tela com Playwright conferem o fluxo completo: abrir o músculo, terminar, ver o card cinza e recomeçar o ciclo.
+
+### Rodar no computador
+
+```bash
+git clone https://github.com/dida0982/treino-por-musculo.git
+cd treino-por-musculo
+python -m http.server 8000
+# abra http://localhost:8000 no navegador
+```
+
+## Tecnologias e créditos (tudo gratuito)
+
+- [three.js](https://threejs.org/) (MIT): renderização 3D.
+- [MakeHuman](http://www.makehumancommunity.org/) (CC0): malha e esqueleto do corpo humano.
+- [free-exercise-db](https://github.com/yuhonas/free-exercise-db) (domínio público): lista de exercícios e fotos reais.
+- HTML, CSS e JavaScript puro, sem framework. Python foi usado nas ferramentas de geração.
+
+## Próximos passos
+
+- Vídeos com acabamento mais realista, gerados por IA local (ComfyUI + Wan 2.2), respeitando a temperatura do PC.
+- Mais aparelhos detalhados e mais exercícios por músculo.
+
+---
+
+Feito por **Guilherme Barros** · Backend + IA
