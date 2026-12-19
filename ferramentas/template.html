@@ -6,9 +6,21 @@
 <title>Treino por músculo</title>
 <meta name="claude:search" content="Aplicativo de celular de treino de academia organizado por grupo muscular. A pessoa toca em um músculo, como bíceps ou peito, e segue uma sequência de exercícios com demonstrações animadas, séries e dicas, até tocar em Terminei. Músculos concluídos ficam cinza e voltam a ficar coloridos com um toque para refazer. Parecido com um app de ficha de treino ou guia de exercícios.">
 <meta name="theme-color" content="#0f1012">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Treino">
+<style>
+@font-face{font-family:'Barlow Condensed';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:800;font-style:normal;font-display:swap;src:url(fonts/barlow-condensed-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:Archivo;font-weight:400;font-style:normal;font-display:swap;src:url(fonts/archivo-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Archivo;font-weight:500;font-style:normal;font-display:swap;src:url(fonts/archivo-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Archivo;font-weight:600;font-style:normal;font-display:swap;src:url(fonts/archivo-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Archivo;font-weight:700;font-style:normal;font-display:swap;src:url(fonts/archivo-latin-700-normal.woff2) format('woff2')}
+</style>
 <style>
 :root{color-scheme:dark;--bg:#0f1012;--card:#1a1c20;--line:#2a2d33;--ink:#f4f4f5;--mut:#a1a1aa;--acc:#d7ff3a;--done:#3f4248}
 :root[data-theme=light]{color-scheme:light;--bg:#f3f3f1;--card:#ffffff;--line:#e2e2de;--ink:#111214;--mut:#5b5b63;--acc:#111214;--done:#c9c9c6}
@@ -26,6 +38,12 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 
 <style>
 #home header{padding:22px 0 8px}
+.off{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.4}
+.off .ico{width:22px;height:22px;border-radius:99px;display:grid;place-items:center;background:#2b2e35;font-size:13px;flex:none}
+.off.ok .ico{background:#1f6b3a;color:#bff5cf}
+.off .tx2{flex:1;min-width:180px}
+.off .pb{height:4px;border-radius:9px;background:#2b2e35;overflow:hidden;margin-top:6px}.off .pb i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.off button{border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-height:40px;font-weight:700;background:#fff;color:#111}
 .beta{display:flex;gap:10px;align-items:flex-start;margin-top:16px;background:#2a2410;border:1px solid #6b5a17;color:#ffe08a;border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.4}
 .beta b{background:#ffd23f;color:#111;border-radius:6px;padding:1px 7px;font-size:12px;letter-spacing:.6px;flex:none;margin-top:1px}
 .dev{margin:6px 0 30px;background:#17191f;border:1px solid var(--line);border-radius:18px;padding:18px}
@@ -64,6 +82,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   <p class="sub">Siga a ordem: comece no 1 e vá até o 13. Um músculo cinza já foi treinado. Quando terminar o último, tudo é liberado e o ciclo recomeça.</p>
   <div class="prog"><div class="bar"><i id="pbar" style="width:0"></i></div><b id="ptxt">0 de 13</b></div>
   <span class="cyc" id="cyc"></span>
+  <div class="off" id="off" hidden role="status"><span class="ico" id="offI">⤓</span><span class="tx2"><span id="offT">Preparando para funcionar sem internet…</span><span class="pb" id="offPb"><i id="offP"></i></span></span><button id="inst" hidden>Instalar app</button></div>
   <div class="beta" role="note"><b>BETA</b><span>Esta é uma versão beta: o app ainda está em desenvolvimento e as animações continuam sendo melhoradas.</span></div>
  </header>
  <div class="grid" id="grid"></div>
@@ -290,6 +309,25 @@ addEventListener('hashchange', route);
 const start = d => { if (d && d.done) st = Object.assign(st, d); route(); };
 window.claude?.hot?.snapshot(() => st);
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+// ---- funciona sem internet (PWA) ----
+(function () {
+  const box = $('off'), T = $('offT'), P = $('offP'), PB = $('offPb'), I = $('offI'), inst = $('inst');
+  const pronto = () => { box.hidden = false; box.classList.add('ok'); I.textContent = '✓'; PB.hidden = true; T.textContent = navigator.onLine ? 'Pronto para usar sem internet. O app fica salvo neste aparelho.' : 'Você está sem internet, e o app funciona normalmente.'; };
+  const prog = (n, total) => { box.hidden = false; const p = Math.round(n / total * 100); P.style.width = p + '%'; T.textContent = `Salvando o app neste aparelho para usar sem internet… ${p}%`; };
+  let deferred = null;
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; inst.hidden = false; });
+  inst.addEventListener('click', async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; inst.hidden = true; });
+  addEventListener('offline', () => { if (box.classList.contains('ok')) pronto(); });
+  addEventListener('online', () => { if (box.classList.contains('ok')) pronto(); });
+  try {
+    if (!('serviceWorker' in navigator) || location.protocol !== 'https:' && location.hostname !== 'localhost') return;
+    const ch = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('offline') : null;
+    if (ch) ch.onmessage = ev => { const d = ev.data || {}; if (d.tipo === 'progresso') prog(d.n, d.total); if (d.tipo === 'pronto') pronto(); };
+    navigator.serviceWorker.addEventListener('message', ev => { const d = ev.data || {}; if (d.tipo === 'status') { if (d.n >= d.total) pronto(); else prog(d.n, d.total); } });
+    navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(r => { if (r.active) r.active.postMessage('status'); }).catch(() => {});
+  } catch (e) {}
+})();
+
 }
 </script>
 </body>

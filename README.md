@@ -32,13 +32,14 @@ A pessoa escolhe o músculo, segue os exercícios em sequência até o fim e toc
 - **Pegada certa em cada exercício:** a posição da mão muda qual parte do músculo trabalha, então o app mostra pegada supinada, pronada, neutra, aberta ou fechada conforme o exercício. Os pesos ficam firmes na mão, com o dedão fechado sobre a barra.
 - **Aparelhos desenhados:** banco, leg press, hack, cabos com polia, corda, puxador em V, barra fixa, mesa flexora e outros.
 - **Foto real:** para cada exercício também há fotos reais de início e fim do movimento.
+- **Funciona sem internet:** na primeira vez que a pessoa abre o link, o app salva tudo no aparelho (cerca de 10 MB, uma vez só). Depois disso ele abre e funciona normalmente sem internet, inclusive as animações 3D e as fotos. Também dá para instalar como aplicativo na tela inicial.
 - **Séries, dicas e progresso:** cada exercício mostra o número de séries e uma dica de execução. O progresso fica salvo no próprio celular.
 
 <p align="center"><img src="prints/04_exercicios.jpg" width="820" alt="Exemplos de exercícios em 3D"></p>
 
 ## Como usar no dia a dia
 
-1. Abra o link no celular. Se quiser, use "Adicionar à tela inicial" para ele ficar como um app.
+1. Abra o link no celular uma vez com internet e espere aparecer "Pronto para usar sem internet". Se quiser, toque em "Instalar app" (Android) ou use Compartilhar → "Adicionar à Tela de Início" (iPhone). A partir daí ele funciona até na academia sem sinal.
 2. Toque no músculo marcado como **PRÓXIMO**.
 3. Veja a animação e faça as séries. Marque as séries tocando nas bolinhas.
 4. Toque em **Próximo exercício** até chegar em **TERMINEI ✓**.
@@ -58,6 +59,7 @@ Um músculo cinza já foi treinado. Se quiser refazer um músculo fora da ordem,
 | `fig.js` | Motor de poses: ângulos das articulações, cinemática inversa e limites anatômicos (cotovelo e joelho não dobram para o lado errado) |
 | `viewer3d.js` | Visualizador 3D com three.js: esqueleto de 163 ossos, mãos com dedos, pesos e aparelhos, brilho (bloom) e rótulos |
 | `muscles.js` | 24 partes musculares e quais delas cada exercício trabalha |
+| `sw.js` e `manifest.webmanifest` | Modo sem internet: salvam o app no aparelho na primeira visita e permitem instalar na tela inicial |
 | `bodydata.js` | Corpo 3D (53 mil vértices) com as áreas de cada músculo marcadas |
 | `ferramentas/` | Scripts usados para gerar o corpo, conferir as poses e renderizar as imagens |
 
