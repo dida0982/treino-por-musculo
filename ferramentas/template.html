@@ -76,6 +76,12 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;color:var(--mut);font-size:13px;padding:8px 0 28px}
 .ghost{border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px;font-weight:600}
 </style>
+<div id="intro" class="intro" hidden role="dialog" aria-label="Vídeo: como usar o app">
+ <div class="iBars"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+ <div class="iStage"><section class="iScene" data-n="0"><div class="iArt"><div class="s-logo"><div class="s-ico">💪</div><b>Treino por músculo</b><small>versão beta</small></div></div><h2>Bem-vindo ao Treino por músculo</h2><p>Seu treino completo no celular: exercícios em 3D, dieta, água, esteira e evolução.</p></section><section class="iScene" data-n="1"><div class="iArt"><div class="s-grid"><div class="s-card" style="--c:#ef4444"><i>1</i><em>PRÓXIMO</em><span>Peito</span></div><div class="s-card" style="--c:#f59e0b"><i>2</i><span>Ombros</span></div><div class="s-card" style="--c:#ec4899"><i>3</i><span>Tríceps</span></div><div class="s-card" style="--c:#3b82f6"><i>4</i><span>Costas</span></div></div></div><h2>1. Siga a ordem dos músculos</h2><p>Comece no 1 e vá até o 13: Dia 1 Empurrar, Dia 2 Puxar, Dia 3 Pernas e Dia 4 Core. O próximo aparece marcado.</p></section><section class="iScene" data-n="2"><div class="iArt"><div class="s-3d"><img src="thumbs/Barbell_Curl.jpg?v=20261219b" alt=""><span class="lb l1">Bíceps · cabeça curta</span><span class="lb l2">Braquial</span></div></div><h2>2. Veja como fazer em 3D</h2><p>Vermelho é o músculo principal, laranja o secundário e a linha azul mostra o movimento. Arraste para girar.</p></section><section class="iScene" data-n="3"><div class="iArt"><div class="s-load"><div class="s-ctl"><b>−</b><span class="kg">20</span><b>+</b></div><div class="s-sets"><i></i><i></i><i></i><i></i></div><small>Sugestão: 22,5 kg</small></div></div><h2>3. Anote carga e repetições</h2><p>Use − e + para registrar o peso e as repetições, e toque nas bolinhas a cada série feita. O app sugere a carga para você.</p></section><section class="iScene" data-n="4"><div class="iArt"><div class="s-fin"><div class="s-card on" style="--c:#a855f7"><span>Bíceps</span></div><div class="s-btn">TERMINEI ✓</div></div></div><h2>4. Terminou? Toque em TERMINEI</h2><p>O músculo fica cinza. Quando você termina os 13, tudo é liberado e começa um novo ciclo de treino.</p></section><section class="iScene" data-n="5"><div class="iArt"><div class="s-bio"><div class="s-doc">📄<small>exame.pdf</small></div><div class="s-arrow">→</div><div class="s-list"><span>🍽️ Dieta</span><span>🏃 Esteira</span><span>💪 Treino</span></div></div></div><h2>5. Seus dados e bioimpedância</h2><p>Informe idade, peso, altura e objetivo, ou envie o PDF da bioimpedância: o app monta dieta, esteira e treino para você.</p></section><section class="iScene" data-n="6"><div class="iArt"><div class="s-food"><svg viewBox="0 0 120 120" width="120"><circle cx="60" cy="60" r="48" fill="none" stroke="#2b2e35" stroke-width="14"/><circle cx="60" cy="60" r="48" fill="none" stroke="#d7ff3a" stroke-width="14" stroke-linecap="round" class="ringA" transform="rotate(-90 60 60)"/><text x="60" y="66" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">kcal</text></svg><div class="s-gota"><i></i></div></div></div><h2>6. Alimentação e água</h2><p>Veja quanto precisa comer no dia e quanto já comeu. Anote as refeições ou tire foto da tabela nutricional. Acompanhe a água até a hora de dormir.</p></section><section class="iScene" data-n="7"><div class="iArt"><div class="s-est"><b>29 min</b><span>5,5 km/h · 8% de inclinação</span><small>meta: 300 kcal</small></div></div><h2>7. Esteira</h2><p>O app calcula quantas calorias queimar na esteira para você ficar definido, com a velocidade, a inclinação e o tempo.</p></section><section class="iScene" data-n="8"><div class="iArt"><div class="s-chart"><i style="--h:30%"></i><i style="--h:42%"></i><i style="--h:38%"></i><i style="--h:55%"></i><i style="--h:62%"></i><i style="--h:58%"></i><i style="--h:75%"></i></div></div><h2>8. Acompanhe sua evolução</h2><p>No fim da semana e do mês, gráficos mostram suas cargas, repetições, peso, gordura e massa magra.</p></section><section class="iScene" data-n="9"><div class="iArt"><div class="s-chat"><div class="b1">Quanto tempo de esteira?</div><div class="b2">29 min a 5,5 km/h 😉</div></div></div><h2>Dúvidas? Pergunte!</h2><p>Toque em 💬 Dúvidas a qualquer momento. E o app funciona sem internet depois da primeira vez. Bom treino!</p></section></div>
+ <button class="iZone iPrev" id="iPrev" aria-label="Voltar cena"></button><button class="iZone iNext" id="iNext" aria-label="Próxima cena"></button>
+ <div class="iCtl"><button id="iPause">⏸ Pausar</button><button id="iSkip">Pular vídeo ✕</button></div>
+</div>
 <button id="chatBtn" class="chatBtn" aria-label="Abrir assistente">💬<span>Dúvidas</span></button>
 <div id="chat" class="chat" hidden role="dialog" aria-label="Assistente">
  <div class="chatTop"><b>Assistente do Treino</b><small>tira dúvidas sobre o app, treino, alimentação, bioimpedância e saúde</small><button id="chatX" aria-label="Fechar">✕</button></div>
@@ -89,6 +95,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   <p class="sub">Siga a ordem: comece no 1 e vá até o 13. Um músculo cinza já foi treinado. Quando terminar o último, tudo é liberado e o ciclo recomeça.</p>
   <div class="prog"><div class="bar"><i id="pbar" style="width:0"></i></div><b id="ptxt">0 de 13</b></div>
   <span class="cyc" id="cyc"></span>
+  <button class="introBtn" id="introBtn">▶ Vídeo: como usar o app <small>1 minuto</small></button>
   <div class="duo"><a class="evoBtn" href="#evolucao">📈 Minha evolução <small>gráficos da semana e do mês</small></a>
   <a class="evoBtn" href="#perfil">⚖️ Meus dados <small id="perfRes">altura, peso e medidas</small></a>
   <a class="evoBtn wide" href="#bio">📄 Bioimpedância <small id="bioRes">envie o PDF do seu exame e receba um plano completo</small></a>
@@ -139,6 +146,55 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .info h3{font-size:34px}
 .chip{display:inline-block;margin:8px 0 10px;padding:5px 11px;border-radius:99px;background:var(--c);color:#fff;font-size:14px;font-weight:600}
 .sets{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
+.introBtn{display:flex;flex-direction:column;align-items:flex-start;width:100%;margin-top:12px;border:0;border-radius:14px;padding:12px 14px;background:linear-gradient(90deg,#d7ff3a,#a3e635);color:#111;font-weight:800;font-size:17px;text-align:left}
+.introBtn small{font-weight:500;font-size:13px}
+.intro{position:fixed;inset:0;z-index:60;background:radial-gradient(120% 80% at 50% 0%,#1d2230,#0b0c0f);color:#fff;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 18px calc(16px + env(safe-area-inset-bottom))}
+.intro[hidden]{display:none}
+.iBars{display:flex;gap:4px}.iBars i{flex:1;height:4px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden}.iBars b{display:block;height:100%;width:0;background:#fff}
+.iBars i.feito b{width:100%}.iBars i.agora b{animation:barra var(--dur) linear forwards}.intro.pausa .iBars i.agora b{animation-play-state:paused}
+@keyframes barra{to{width:100%}}
+.iStage{flex:1;position:relative;margin-top:10px}
+.iScene{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(16px);transition:opacity .45s,transform .45s;pointer-events:none}
+.iScene.on{opacity:1;transform:none}
+.iScene h2{font-family:"Barlow Condensed";font-size:34px;line-height:1.05;margin:18px 0 8px}
+.iScene p{font-size:17px;line-height:1.45;color:#d4d4d8;margin:0;max-width:460px}
+.iArt{height:min(42vh,320px);display:grid;place-items:center}
+.iZone{position:absolute;top:60px;bottom:90px;width:38%;background:transparent;border:0;z-index:2}.iPrev{left:0}.iNext{right:0;width:62%}
+.iCtl{display:flex;gap:10px;justify-content:space-between;position:relative;z-index:3}
+.iCtl button{min-height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-weight:700;padding:0 16px;font-size:15px}
+.s-logo{display:flex;flex-direction:column;align-items:center;gap:6px}.s-ico{font-size:72px;animation:pulo 1.6s ease-in-out infinite}.s-logo b{font-family:"Barlow Condensed";font-size:38px}.s-logo small{color:#d7ff3a;font-weight:700;letter-spacing:1px}
+@keyframes pulo{50%{transform:translateY(-10px) scale(1.06)}}
+.s-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(300px,80vw)}
+.s-card{position:relative;height:96px;border-radius:14px;background:var(--c);display:flex;align-items:flex-end;padding:10px;font-family:"Barlow Condensed";font-size:24px;font-weight:800}
+.s-card i{position:absolute;top:8px;left:8px;width:24px;height:24px;border-radius:99px;background:rgba(0,0,0,.5);font:700 13px/24px Archivo,sans-serif;text-align:center;font-style:normal}
+.s-card em{position:absolute;top:8px;right:8px;background:#fff;color:#111;border-radius:99px;padding:2px 8px;font:800 11px Archivo,sans-serif;font-style:normal;animation:pisca 1.2s infinite}
+.iScene.on .s-card{animation:entra .5s backwards}.iScene.on .s-card:nth-child(2){animation-delay:.15s}.iScene.on .s-card:nth-child(3){animation-delay:.3s}.iScene.on .s-card:nth-child(4){animation-delay:.45s}
+@keyframes entra{from{opacity:0;transform:scale(.8)}}
+.s-3d{position:relative;width:min(300px,80vw)}.s-3d img{width:100%;border-radius:16px;display:block}
+.s-3d .lb{position:absolute;right:-6px;background:#ef4444;color:#fff;font-weight:700;font-size:12px;border-radius:99px;padding:4px 10px}.s-3d .l1{top:38%}.s-3d .l2{top:52%;background:#f59e0b}
+.iScene.on .s-3d img{animation:zoom 5s ease-in-out}@keyframes zoom{50%{transform:scale(1.04)}}
+.s-load{display:flex;flex-direction:column;align-items:center;gap:14px}
+.s-ctl{display:flex;align-items:center;gap:14px}.s-ctl b{width:56px;height:56px;border-radius:14px;background:#24272d;display:grid;place-items:center;font-size:28px}
+.s-ctl .kg{font:800 44px "Barlow Condensed",sans-serif;min-width:90px;text-align:center;border:3px solid #d7ff3a;border-radius:14px}
+.iScene.on .s-ctl b:last-child{animation:aperta 1s 1s 2}@keyframes aperta{50%{transform:scale(.85);background:#d7ff3a;color:#111}}
+.s-sets{display:flex;gap:10px}.s-sets i{width:40px;height:40px;border-radius:99px;border:3px solid #3f4248}
+.iScene.on .s-sets i{animation:serie .3s forwards}.iScene.on .s-sets i:nth-child(1){animation-delay:1.4s}.iScene.on .s-sets i:nth-child(2){animation-delay:2.1s}.iScene.on .s-sets i:nth-child(3){animation-delay:2.8s}.iScene.on .s-sets i:nth-child(4){animation-delay:3.5s}
+@keyframes serie{to{background:#ef4444;border-color:#ef4444}}
+.s-load small{color:#d7ff3a;font-weight:700}
+.s-fin{display:flex;flex-direction:column;align-items:center;gap:16px}.s-fin .s-card{width:200px}
+.iScene.on .s-fin .s-card{animation:cinza .6s 1.6s forwards}@keyframes cinza{to{background:#3f4248;filter:grayscale(1)}}
+.s-btn{background:#d7ff3a;color:#111;font-weight:800;border-radius:14px;padding:14px 26px;font-size:18px}.iScene.on .s-btn{animation:aperta .6s 1s}
+.s-bio{display:flex;align-items:center;gap:14px}.s-doc{width:90px;height:116px;border-radius:10px;background:#fff;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:42px}.s-doc small{font-size:11px}
+.s-arrow{font-size:34px;color:#d7ff3a}.s-list{display:flex;flex-direction:column;gap:8px}.s-list span{background:#1a1c20;border:1px solid #2a2d33;border-radius:12px;padding:8px 12px;font-weight:700}
+.iScene.on .s-list span{animation:entra .4s backwards}.iScene.on .s-list span:nth-child(2){animation-delay:.3s}.iScene.on .s-list span:nth-child(3){animation-delay:.6s}
+.s-food{display:flex;align-items:center;gap:26px}.ringA{stroke-dasharray:0 302}.iScene.on .ringA{animation:anel 3s .4s forwards}@keyframes anel{to{stroke-dasharray:210 302}}
+.s-gota{width:70px;height:96px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;border:3px solid #38bdf8;overflow:hidden;position:relative}.s-gota i{position:absolute;left:0;right:0;bottom:0;height:0;background:#38bdf8}.iScene.on .s-gota i{animation:agua 3s .4s forwards}@keyframes agua{to{height:65%}}
+.s-est{display:flex;flex-direction:column;align-items:center;gap:6px;background:#1a1c20;border:1px solid #2a2d33;border-radius:20px;padding:26px 30px}.s-est b{font:800 56px "Barlow Condensed",sans-serif;color:#fb923c}.s-est small{color:#a1a1aa}
+.s-chart{display:flex;align-items:flex-end;gap:10px;height:180px}.s-chart i{width:24px;height:0;border-radius:6px 6px 0 0;background:#60a5fa}.iScene.on .s-chart i{animation:sobe .8s forwards}
+.iScene.on .s-chart i:nth-child(n){animation-delay:calc(var(--i,0)*.1s)}@keyframes sobe{to{height:var(--h)}}
+.s-chat{display:flex;flex-direction:column;gap:10px;width:min(300px,80vw)}.s-chat div{padding:12px 14px;border-radius:16px;font-size:16px}.s-chat .b1{align-self:flex-end;background:#d7ff3a;color:#111}.s-chat .b2{background:#1a1c20;border:1px solid #2a2d33}
+.iScene.on .s-chat .b2{animation:entra .4s 1s backwards}
+@media (prefers-reduced-motion:reduce){.intro *{animation:none!important;transition:none!important}.ringA{stroke-dasharray:210 302}.s-gota i{height:65%}.s-chart i{height:var(--h)}}
 .chatBtn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:6px;border:0;border-radius:99px;padding:0 16px;height:52px;background:var(--acc);color:#111;font-weight:800;font-size:16px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 .chatBtn span{font-size:15px}
 .chat{position:fixed;inset:auto 0 0 0;z-index:50;max-height:85vh;height:85vh;display:flex;flex-direction:column;background:#121317;border-top:1px solid var(--line);border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.5);max-width:560px;margin:0 auto}
@@ -155,6 +211,16 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .chatForm{display:flex;gap:8px;padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
 .chatForm input{flex:1;height:48px;border-radius:14px;border:1px solid var(--line);background:#1a1c20;color:var(--ink);padding:0 14px;font-size:16px}
 .chatForm button{width:48px;height:48px;border-radius:14px;border:0;background:var(--acc);color:#111;font-size:18px;font-weight:800}
+.tut{background:#14161a;border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:10px}
+.tutPassos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:6px}
+.tutPassos button{min-height:38px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--mut);font-weight:700;font-size:13px}
+.tutPassos button.on{background:var(--acc);color:#111;border-color:var(--acc)}
+.tut .cena{opacity:0;transition:opacity .5s}.tut[data-p="0"] .c0,.tut[data-p="1"] .c1,.tut[data-p="2"] .c2{opacity:1}
+.tut .pisca{animation:pisca 1.2s ease-in-out infinite}@keyframes pisca{50%{opacity:.35}}
+.tut .clique{animation:clique 1.4s ease-in-out infinite;transform-origin:160px 168px}@keyframes clique{50%{transform:scale(.7)}}
+.tut[data-p="2"] .enche{animation:enche 1.6s ease-out}@keyframes enche{from{stroke-dasharray:0 352}}
+.tutTxt{margin:6px 2px 0;font-size:14px;line-height:1.45;min-height:3em}
+@media (prefers-reduced-motion:reduce){.tut .pisca,.tut .clique,.tut .enche{animation:none}}
 .upl{display:flex;align-items:center;justify-content:center;min-height:64px;border:2px dashed var(--line);border-radius:16px;background:var(--card);font-weight:700;font-size:17px;cursor:pointer;margin:12px 0}
 .upl input{position:absolute;opacity:0;width:1px;height:1px}
 .plano h3{margin:0 0 6px}.plano ul{margin:6px 0 0;padding-left:18px;line-height:1.55;font-size:14px}.plano li b{color:var(--ink)}
@@ -290,6 +356,57 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   <div class="pnav"><button id="dAnt" aria-label="Dia anterior">‹</button><div><b id="dTit"></b><small id="dSub"></small></div><button id="dProx" aria-label="Próximo dia">›</button></div>
   <section class="chart meta" id="metaBox"></section>
   <section class="chart agua" id="aguaBox"></section>
+  <section class="chart foto"><h3>📷 Foto da tabela nutricional <small>tire uma foto da tabela da embalagem e o app calcula as calorias do quanto você comeu</small></h3>
+   <div class="tut" id="tut" aria-label="Como tirar a foto da tabela nutricional">
+    <div class="tutPassos"><button data-p="0" class="on">1. Ache</button><button data-p="1">2. Fotografe</button><button data-p="2">3. Pronto</button></div>
+    <svg viewBox="0 0 320 190" width="100%" role="img" aria-labelledby="tutTxt">
+     <g class="cena c0">
+      <rect x="18" y="20" width="110" height="150" rx="10" fill="#e9d5a1"/><rect x="18" y="20" width="110" height="34" rx="10" fill="#d97706"/><text x="73" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">BISCOITO</text>
+      <path d="M140 95 h26" stroke="#a1a1aa" stroke-width="3" marker-end="url(#seta)"/><text x="153" y="86" text-anchor="middle" font-size="10" fill="#a1a1aa">vire</text>
+      <rect x="178" y="20" width="124" height="150" rx="10" fill="#e9d5a1"/>
+      <g class="pisca"><rect x="188" y="34" width="104" height="122" rx="4" fill="#fff" stroke="#d7ff3a" stroke-width="3"/></g>
+      <text x="240" y="48" text-anchor="middle" font-size="8.5" font-weight="800" fill="#111">INFORMAÇÃO NUTRICIONAL</text>
+      <text x="194" y="62" font-size="7.5" fill="#111">Porção de 30 g (6 biscoitos)</text>
+      <line x1="192" x2="288" y1="67" y2="67" stroke="#111"/>
+      <rect x="191" y="71" width="98" height="13" fill="#d7ff3a"/><text x="194" y="80" font-size="7.5" font-weight="800" fill="#111">Valor energético  142 kcal</text>
+      <text x="194" y="94" font-size="7.5" fill="#111">Carboidratos  20 g</text><text x="194" y="106" font-size="7.5" fill="#111">Proteínas  2,4 g</text>
+      <text x="194" y="118" font-size="7.5" fill="#111">Gorduras totais  6 g</text><text x="194" y="130" font-size="7.5" fill="#111">Sódio  95 mg</text>
+     </g>
+     <g class="cena c1">
+      <rect x="95" y="10" width="130" height="172" rx="18" fill="#1f2937" stroke="#4b5563" stroke-width="3"/>
+      <rect x="104" y="26" width="112" height="128" rx="6" fill="#fff"/>
+      <text x="160" y="42" text-anchor="middle" font-size="8" font-weight="800" fill="#111">INFORMAÇÃO NUTRICIONAL</text>
+      <text x="110" y="56" font-size="7" fill="#111">Porção de 30 g</text><rect x="108" y="62" width="104" height="12" fill="#d7ff3a"/><text x="110" y="71" font-size="7" font-weight="800" fill="#111">Valor energético 142 kcal</text>
+      <text x="110" y="85" font-size="7" fill="#111">Proteínas 2,4 g</text>
+      <g stroke="#d7ff3a" stroke-width="3" fill="none"><path d="M108 32 v-6 h10"/><path d="M212 32 v-6 h-10"/><path d="M108 148 v6 h10"/><path d="M212 148 v6 h-10"/></g>
+      <circle cx="160" cy="168" r="8" fill="#d7ff3a" class="clique"/>
+      <text x="40" y="60" font-size="9" fill="#a1a1aa">☀️ com luz</text><text x="232" y="60" font-size="9" fill="#a1a1aa">📐 de frente</text><text x="232" y="110" font-size="9" fill="#a1a1aa">🔍 só a</text><text x="232" y="122" font-size="9" fill="#a1a1aa">tabela</text>
+     </g>
+     <g class="cena c2">
+      <rect x="20" y="22" width="130" height="140" rx="12" fill="#1a1c20" stroke="#2a2d33"/>
+      <text x="32" y="44" font-size="9" fill="#a1a1aa">O app leu:</text><text x="32" y="62" font-size="10" fill="#fff">Porção: <tspan font-weight="800">30 g</tspan></text><text x="32" y="80" font-size="10" fill="#fff">Energia: <tspan font-weight="800">142 kcal</tspan></text><text x="32" y="98" font-size="10" fill="#fff">Proteína: <tspan font-weight="800">2,4 g</tspan></text>
+      <text x="32" y="124" font-size="9" fill="#a1a1aa">Você comeu:</text><text x="32" y="142" font-size="12" font-weight="800" fill="#d7ff3a">45 g</text>
+      <path d="M160 92 h24" stroke="#a1a1aa" stroke-width="3" marker-end="url(#seta)"/>
+      <circle cx="248" cy="92" r="56" fill="none" stroke="#2b2e35" stroke-width="12"/><circle cx="248" cy="92" r="56" fill="none" stroke="#d7ff3a" stroke-width="12" stroke-linecap="round" stroke-dasharray="120 352" transform="rotate(-90 248 92)" class="enche"/>
+      <text x="248" y="90" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">213</text><text x="248" y="106" text-anchor="middle" font-size="9" fill="#a1a1aa">kcal no diário</text>
+     </g>
+     <defs><marker id="seta" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#a1a1aa"/></marker></defs>
+    </svg>
+    <p id="tutTxt" class="tutTxt"></p>
+   </div>
+   <label class="upl"><input type="file" id="fotoTab" accept="image/*" capture="environment"><span>📷 Tirar foto da tabela</span></label>
+   <p class="nota" id="fotoMsg"></p>
+   <form id="fotoForm" class="pform" hidden>
+    <img id="fotoPrev" alt="Foto da tabela enviada" style="max-width:100%;max-height:220px;border-radius:12px;object-fit:contain;background:#000">
+    <label>Nome do alimento <span><input id="fNome" type="text" placeholder="ex.: biscoito" style="width:150px;text-align:left;font:16px Archivo,sans-serif;padding:0 10px"></span></label>
+    <label>Porção da tabela <span><input id="fPor" type="number" inputmode="decimal" step="1"> g ou ml</span></label>
+    <label>Calorias da porção <span><input id="fKcal" type="number" inputmode="decimal" step="1"> kcal</span></label>
+    <label>Proteína da porção <span><input id="fProt" type="number" inputmode="decimal" step="0.1"> g</span></label>
+    <label>Quanto você comeu <small>em gramas ou ml</small><span><input id="fQtd" type="number" inputmode="decimal" step="1"> g</span></label>
+    <p class="nota" id="fCalc" style="color:var(--ink);font-size:15px"></p>
+    <button type="submit" class="salvar">Adicionar ao diário</button>
+   </form>
+  </section>
   <section class="chart"><h3>Adicionar o que você comeu</h3>
    <form id="addForm" class="addf">
     <select id="aRef" aria-label="Refeição"><option value="cafe">Café da manhã</option><option value="almoco">Almoço</option><option value="lanche">Lanche</option><option value="jantar">Jantar</option></select>
@@ -968,6 +1085,108 @@ $('chatX').addEventListener('click', () => { $('chat').hidden = true; $('chatBtn
 $('chatSug').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) perguntar(b.textContent); });
 $('chatForm').addEventListener('submit', ev => { ev.preventDefault(); perguntar($('chatIn').value); $('chatIn').value = ''; });
 $('chatMsgs').addEventListener('click', ev => { const a = ev.target.closest('a[href^="#"]'); if (a) { $('chat').hidden = true; $('chatBtn').hidden = false; } });
+
+// ---- foto da tabela nutricional: lê no aparelho (OCR) e calcula pelo quanto a pessoa comeu ----
+const TUT = ['Vire a embalagem e procure o quadro <b>"INFORMAÇÃO NUTRICIONAL"</b>. A linha que importa é <b>"Valor energético"</b> (as calorias, em kcal) e, logo em cima, a <b>"Porção"</b> (quantos gramas valem aquelas calorias).',
+  'Tire a foto <b>de frente</b>, com <b>boa luz</b> e mostrando <b>só a tabela</b>, sem cortar os números. Evite reflexo do plástico e foto tremida.',
+  'O app lê a porção, as calorias e a proteína. Você diz <b>quanto comeu</b> (em gramas) e ele faz a conta e lança no seu diário. Assim você controla as calorias de tudo, mesmo do que não está na lista.'];
+let tutP = 0, tutT = null;
+function tut(p) { tutP = p; $('tut').dataset.p = p; $('tutTxt').innerHTML = TUT[p]; [...document.querySelectorAll('.tutPassos button')].forEach((b, i) => b.classList.toggle('on', i === p)); }
+function tutAuto() { clearInterval(tutT); tutT = setInterval(() => { if (!$('comida').hidden) tut((tutP + 1) % 3); }, 5500); }
+document.querySelector('.tutPassos').addEventListener('click', ev => { const b = ev.target.closest('[data-p]'); if (!b) return; tut(+b.dataset.p); tutAuto(); });
+tut(0); tutAuto();
+function carregarOcr() {
+  return new Promise((ok, erro) => { if (window.Tesseract) return ok(); const s = document.createElement('script'); s.src = 'lib/ocr/tesseract.min.js'; s.onload = ok; s.onerror = erro; document.head.appendChild(s); });
+}
+async function preparaImagem(file) { // reduz a foto e aumenta o contraste para ler melhor
+  const img = await createImageBitmap(file), esc = Math.min(1, 1600 / Math.max(img.width, img.height));
+  const c = document.createElement('canvas'); c.width = Math.round(img.width * esc); c.height = Math.round(img.height * esc);
+  const g = c.getContext('2d'); g.filter = 'grayscale(1) contrast(1.5)'; g.drawImage(img, 0, 0, c.width, c.height); return c;
+}
+function lerTabela(txt) {
+  const linhas = txt.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/\n+/).map(l => l.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  const num = s => parseFloat(s.replace(',', '.'));
+  const T = linhas.join(' ');
+  const out = { por: null, kcal: null, prot: null };
+  const mp = T.match(/porcao\s*(?:de)?\s*:?\s*(\d{1,4}(?:[.,]\d)?)\s*(g|ml)/); if (mp) out.por = num(mp[1]);
+  const tem100 = linhas.some(l => /\b100\s*(g|ml)\b/.test(l) && !/porcao/.test(l)) || /100\s*(g|ml)\s*\d{1,3}\s*(g|ml)/.test(T);
+  const numerosDa = l => { // tira o que está entre parênteses, ex.: "(kcal)", "(g)" e pega os números da linha
+    const s = l.replace(/\([^)]*\)/g, ' ');
+    const comKcal = [...s.matchAll(/(\d{1,4}(?:[.,]\d{1,2})?)\s*kcal/g)].map(m => num(m[1]));
+    if (comKcal.length) return comKcal;
+    return [...s.matchAll(/(\d{1,4}(?:[.,]\d{1,2})?)(?!\s*kj)/g)].map(m => num(m[1]));
+  };
+  const lE = linhas.find(l => /energ|calori/.test(l)), lP = linhas.find(l => /prote/.test(l));
+  if (lE) { const n = numerosDa(lE).filter(x => x < 2000); if (n.length >= 2 && tem100) { out.kcal = n[1]; if (!out.por && n[0]) out.por = Math.round(n[1] / n[0] * 100); } else if (n.length) out.kcal = n[0]; }
+  if (lP) { const n = numerosDa(lP).filter(x => x < 100); if (n.length >= 2 && tem100) out.prot = n[1]; else if (n.length) out.prot = tem100 && out.por ? n[0] * out.por / 100 : n[0]; }
+  return out;
+}
+function calcFoto() {
+  const n = id => parseFloat(String($(id).value).replace(',', '.'));
+  const por = n('fPor'), kc = n('fKcal'), pr = n('fProt') || 0, q = n('fQtd');
+  if (!por || !kc || !q) { $('fCalc').textContent = 'Preencha porção, calorias e quanto você comeu.'; return null; }
+  const k = kc * q / por, p = pr * q / por;
+  $('fCalc').innerHTML = `${fmtN(q)} g de ${fmtN(por)} g da porção = <b>${fmtN(k)} kcal</b> e <b>${fmtKg(p)} g de proteína</b>.`;
+  return { k, p, q };
+}
+['fPor', 'fKcal', 'fProt', 'fQtd'].forEach(id => $(id).addEventListener('input', calcFoto));
+$('fotoTab').addEventListener('change', async () => {
+  const f = $('fotoTab').files[0]; if (!f) return;
+  $('fotoPrev').src = URL.createObjectURL(f); $('fotoForm').hidden = false;
+  ['fNome', 'fPor', 'fKcal', 'fProt', 'fQtd'].forEach(id => $(id).value = ''); $('fCalc').textContent = '';
+  $('fotoMsg').textContent = 'Lendo a tabela… (na primeira vez demora um pouco porque o leitor é baixado)';
+  try {
+    await carregarOcr();
+    const w = await Tesseract.createWorker('por', 1, { workerPath: 'lib/ocr/worker.min.js', corePath: 'lib/ocr/core', langPath: 'lib/ocr/lang' });
+    const { data } = await w.recognize(await preparaImagem(f)); await w.terminate();
+    const v = lerTabela(data.text || '');
+    if (v.por) $('fPor').value = v.por; if (v.kcal) $('fKcal').value = Math.round(v.kcal); if (v.prot != null) $('fProt').value = Math.round(v.prot * 10) / 10;
+    $('fQtd').value = v.por || '';
+    const ok = [v.por, v.kcal, v.prot].filter(x => x != null).length;
+    $('fotoMsg').textContent = ok === 3 ? 'Tabela lida! Confira os números e diga quanto você comeu.' : ok ? 'Li parte da tabela. Confira e complete o que faltar olhando a foto.' : 'Não consegui ler os números desta foto. Tente outra mais de frente e com mais luz, ou digite olhando a foto.';
+    calcFoto();
+  } catch (e) { $('fotoMsg').textContent = 'Não consegui ler a foto agora (o leitor precisa de internet na primeira vez). Digite os números olhando a foto.'; }
+});
+$('fotoForm').addEventListener('submit', ev => {
+  ev.preventDefault(); const c = calcFoto(); if (!c) return;
+  const nome = $('fNome').value.trim() || 'Alimento (foto da tabela)';
+  addComida($('aRef').value, nome, 1, c.k, c.p, `${fmtN(c.q)} g`);
+  // guarda o produto para usar de novo sem foto
+  const por = parseFloat($('fPor').value), kc = parseFloat($('fKcal').value), pr = parseFloat($('fProt').value) || 0;
+  if (nome && por && kc) { st.produtos = (st.produtos || []).filter(x => x.n !== nome).concat([{ n: nome, p: `${fmtN(por)} g`, k: Math.round(kc), pr }]).slice(-80); save(); atualizaLista(); }
+  $('fotoForm').hidden = true; $('fotoMsg').textContent = 'Adicionado ao diário. Da próxima vez, é só digitar o nome no campo abaixo.'; $('fotoTab').value = '';
+});
+function atualizaLista() {
+  (st.produtos || []).forEach(x => { FOOD[x.n] = { n: x.n, p: x.p, k: x.k, pr: x.pr, c: 'meu' }; });
+  $('alimentos').innerHTML = Object.values(FOOD).map(f => `<option value="${f.n}">${f.p} · ${f.k} kcal${f.c === 'meu' ? ' · seu' : ''}</option>`).join('');
+}
+atualizaLista();
+
+// ---- vídeo animado de introdução (aparece na primeira vez e pelo botão da tela inicial) ----
+const DUR = 6000; let iN = 0, iT = null, iPausa = false, iResto = DUR, iInicio = 0;
+const cenas = [...document.querySelectorAll('.iScene')], barras = [...document.querySelectorAll('.iBars i')];
+document.querySelector('.intro').style.setProperty('--dur', DUR + 'ms');
+function iMostra(n) {
+  iN = Math.max(0, Math.min(cenas.length - 1, n));
+  cenas.forEach((c, k) => c.classList.toggle('on', k === iN));
+  barras.forEach((b, k) => { b.classList.toggle('feito', k < iN); b.classList.remove('agora'); });
+  void barras[iN].offsetWidth; barras[iN].classList.add('agora');
+  $('iNext').setAttribute('aria-label', iN === cenas.length - 1 ? 'Fechar vídeo' : 'Próxima cena');
+  clearTimeout(iT); iResto = DUR; iInicio = Date.now(); if (!iPausa) iT = setTimeout(iAvanca, DUR);
+}
+function iAvanca() { if (iN >= cenas.length - 1) return iFecha(); iMostra(iN + 1); }
+function iAbre() { $('intro').hidden = false; iPausa = false; $('intro').classList.remove('pausa'); $('iPause').textContent = '⏸ Pausar'; iMostra(0); }
+function iFecha() { clearTimeout(iT); $('intro').hidden = true; st.introVisto = true; save(); }
+$('iNext').addEventListener('click', iAvanca); $('iPrev').addEventListener('click', () => iMostra(iN - 1));
+$('iSkip').addEventListener('click', iFecha);
+$('iPause').addEventListener('click', () => {
+  iPausa = !iPausa; $('intro').classList.toggle('pausa', iPausa); $('iPause').textContent = iPausa ? '▶ Continuar' : '⏸ Pausar';
+  if (iPausa) { clearTimeout(iT); iResto -= Date.now() - iInicio; } else { iInicio = Date.now(); iT = setTimeout(iAvanca, Math.max(300, iResto)); }
+});
+addEventListener('keydown', ev => { if ($('intro').hidden) return; if (ev.key === 'Escape') iFecha(); if (ev.key === 'ArrowRight') iAvanca(); if (ev.key === 'ArrowLeft') iMostra(iN - 1); });
+document.querySelectorAll('.s-chart i').forEach((x, k) => x.style.setProperty('--i', k));
+$('introBtn').addEventListener('click', iAbre);
+if (!st.introVisto && !location.hash) setTimeout(iAbre, 400);
 // ---- tela "Minha evolução": relatórios da semana e do mês ----
 let pTipo = 'sem', pOff = 0;
 const dia = d => { const x = new Date(d + 'T12:00:00'); return x; };
