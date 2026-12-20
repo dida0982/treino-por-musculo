@@ -59,7 +59,8 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-bottom:16px}
 .m{position:relative;display:flex;flex-direction:column;text-align:left;border-radius:18px;overflow:hidden;background:var(--c);color:#fff;min-height:168px;transition:background .3s,transform .15s}
 .m:active{transform:scale(.97)}
-.m .ph{display:block;width:100%;height:124px;object-fit:cover;object-position:50% 50%;background:#16181d;border-bottom:3px solid rgba(0,0,0,.25)}
+.m .ph.anim{position:relative;overflow:hidden;z-index:0}.m .num,.m .nx,.m .badge{z-index:2}.m .ph.anim img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}.m .ph.anim .f2{animation:gif 2.4s infinite ease-in-out}.m:nth-child(odd) .ph.anim .f2{animation-delay:-1.2s}.m.ok .ph.anim .f2{animation-play-state:paused}
+.m .ph{display:block;width:100%;height:124px;object-fit:cover;object-position:50% 35%;background:#fff;border-bottom:3px solid rgba(0,0,0,.25)}
 .m .tx{padding:10px 12px 12px}
 .m h3{font-size:26px}
 .m small{display:block;opacity:.9;font-size:13px}
@@ -78,16 +79,16 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 </style>
 <div id="intro" class="intro" hidden role="dialog" aria-label="Vídeo: como usar o app">
  <div class="iBars"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
- <div class="iStage"><section class="iScene" data-n="0"><div class="iArt"><div class="s-logo"><div class="s-ico">💪</div><b>Treino por músculo</b><small>versão beta</small></div></div><h2>Bem-vindo ao Treino por músculo</h2><p>Seu treino completo no celular: exercícios em 3D, dieta, água, esteira e evolução.</p></section><section class="iScene" data-n="1"><div class="iArt"><div class="s-grid"><div class="s-card" style="--c:#ef4444"><i>1</i><em>PRÓXIMO</em><span>Peito</span></div><div class="s-card" style="--c:#f59e0b"><i>2</i><span>Ombros</span></div><div class="s-card" style="--c:#ec4899"><i>3</i><span>Tríceps</span></div><div class="s-card" style="--c:#3b82f6"><i>4</i><span>Costas</span></div></div></div><h2>1. Siga a ordem dos músculos</h2><p>Comece no 1 e vá até o 13: Dia 1 Empurrar, Dia 2 Puxar, Dia 3 Pernas e Dia 4 Core. O próximo aparece marcado.</p></section><section class="iScene" data-n="2"><div class="iArt"><div class="s-3d"><img src="thumbs/Barbell_Curl.jpg?v=20261219b" alt=""><span class="lb l1">Bíceps · cabeça curta</span><span class="lb l2">Braquial</span></div></div><h2>2. Veja como fazer em 3D</h2><p>Vermelho é o músculo principal, laranja o secundário e a linha azul mostra o movimento. Arraste para girar.</p></section><section class="iScene" data-n="3"><div class="iArt"><div class="s-load"><div class="s-ctl"><b>−</b><span class="kg">20</span><b>+</b></div><div class="s-sets"><i></i><i></i><i></i><i></i></div><small>Sugestão: 22,5 kg</small></div></div><h2>3. Anote carga e repetições</h2><p>Use − e + para registrar o peso e as repetições, e toque nas bolinhas a cada série feita. O app sugere a carga para você.</p></section><section class="iScene" data-n="4"><div class="iArt"><div class="s-fin"><div class="s-card on" style="--c:#a855f7"><span>Bíceps</span></div><div class="s-btn">TERMINEI ✓</div></div></div><h2>4. Terminou? Toque em TERMINEI</h2><p>O músculo fica cinza. Quando você termina os 13, tudo é liberado e começa um novo ciclo de treino.</p></section><section class="iScene" data-n="5"><div class="iArt"><div class="s-bio"><div class="s-doc">📄<small>exame.pdf</small></div><div class="s-arrow">→</div><div class="s-list"><span>🍽️ Dieta</span><span>🏃 Esteira</span><span>💪 Treino</span></div></div></div><h2>5. Seus dados e bioimpedância</h2><p>Informe idade, peso, altura e objetivo, ou envie o PDF da bioimpedância: o app monta dieta, esteira e treino para você.</p></section><section class="iScene" data-n="6"><div class="iArt"><div class="s-food"><svg viewBox="0 0 120 120" width="120"><circle cx="60" cy="60" r="48" fill="none" stroke="#2b2e35" stroke-width="14"/><circle cx="60" cy="60" r="48" fill="none" stroke="#d7ff3a" stroke-width="14" stroke-linecap="round" class="ringA" transform="rotate(-90 60 60)"/><text x="60" y="66" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">kcal</text></svg><div class="s-gota"><i></i></div></div></div><h2>6. Alimentação e água</h2><p>Veja quanto precisa comer no dia e quanto já comeu. Anote as refeições ou tire foto da tabela nutricional. Acompanhe a água até a hora de dormir.</p></section><section class="iScene" data-n="7"><div class="iArt"><div class="s-est"><b>29 min</b><span>5,5 km/h · 8% de inclinação</span><small>meta: 300 kcal</small></div></div><h2>7. Esteira</h2><p>O app calcula quantas calorias queimar na esteira para você ficar definido, com a velocidade, a inclinação e o tempo.</p></section><section class="iScene" data-n="8"><div class="iArt"><div class="s-chart"><i style="--h:30%"></i><i style="--h:42%"></i><i style="--h:38%"></i><i style="--h:55%"></i><i style="--h:62%"></i><i style="--h:58%"></i><i style="--h:75%"></i></div></div><h2>8. Acompanhe sua evolução</h2><p>No fim da semana e do mês, gráficos mostram suas cargas, repetições, peso, gordura e massa magra.</p></section><section class="iScene" data-n="9"><div class="iArt"><div class="s-chat"><div class="b1">Quanto tempo de esteira?</div><div class="b2">29 min a 5,5 km/h 😉</div></div></div><h2>Dúvidas? Pergunte!</h2><p>Toque em 💬 Dúvidas a qualquer momento. E o app funciona sem internet depois da primeira vez. Bom treino!</p></section></div>
+ <div class="iStage"><section class="iScene" data-n="0"><div class="iArt"><div class="s-logo"><div class="s-ico">💪</div><b>Treino por músculo</b><small>versão beta</small></div></div><h2>Bem-vindo ao Treino por músculo</h2><p>Seu treino completo no celular: exercícios com fotos, dieta, água, esteira e evolução.</p></section><section class="iScene" data-n="1"><div class="iArt"><div class="s-grid"><div class="s-card" style="--c:#ef4444"><i>1</i><em>PRÓXIMO</em><span>Peito</span></div><div class="s-card" style="--c:#f59e0b"><i>2</i><span>Ombros</span></div><div class="s-card" style="--c:#ec4899"><i>3</i><span>Tríceps</span></div><div class="s-card" style="--c:#3b82f6"><i>4</i><span>Costas</span></div></div></div><h2>1. Siga a ordem dos músculos</h2><p>Comece no 1 e vá até o 13: Dia 1 Empurrar, Dia 2 Puxar, Dia 3 Pernas e Dia 4 Core. O próximo aparece marcado.</p></section><section class="iScene" data-n="2"><div class="iArt"><div class="s-3d"><img src="img/Barbell_Curl_0.jpg" alt="" style="background:#fff"><img src="img/Barbell_Curl_1.jpg" alt="" class="s-f2" style="background:#fff"></div></div><h2>2. Veja como fazer</h2><p>Fotos reais mostram o começo e o fim de cada movimento, além da dica de execução e da parte do músculo que trabalha.</p></section><section class="iScene" data-n="3"><div class="iArt"><div class="s-load"><div class="s-ctl"><b>−</b><span class="kg">20</span><b>+</b></div><div class="s-sets"><i></i><i></i><i></i><i></i></div><small>Sugestão: 22,5 kg</small></div></div><h2>3. Anote carga e repetições</h2><p>Use − e + para registrar o peso e as repetições, e toque nas bolinhas a cada série feita. O app sugere a carga para você.</p></section><section class="iScene" data-n="4"><div class="iArt"><div class="s-fin"><div class="s-card on" style="--c:#a855f7"><span>Bíceps</span></div><div class="s-btn">TERMINEI ✓</div></div></div><h2>4. Terminou? Toque em TERMINEI</h2><p>O músculo fica cinza. Quando você termina os 13, tudo é liberado e começa um novo ciclo de treino.</p></section><section class="iScene" data-n="5"><div class="iArt"><div class="s-bio"><div class="s-doc">📄<small>exame.pdf</small></div><div class="s-arrow">→</div><div class="s-list"><span>🍽️ Dieta</span><span>🏃 Esteira</span><span>💪 Treino</span></div></div></div><h2>5. Seus dados e bioimpedância</h2><p>Informe idade, peso, altura e objetivo, ou envie o PDF da bioimpedância: o app monta dieta, esteira e treino para você.</p></section><section class="iScene" data-n="6"><div class="iArt"><div class="s-food"><svg viewBox="0 0 120 120" width="120"><circle cx="60" cy="60" r="48" fill="none" stroke="#2b2e35" stroke-width="14"/><circle cx="60" cy="60" r="48" fill="none" stroke="#d7ff3a" stroke-width="14" stroke-linecap="round" class="ringA" transform="rotate(-90 60 60)"/><text x="60" y="66" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">kcal</text></svg><div class="s-gota"><i></i></div></div></div><h2>6. Alimentação e água</h2><p>Veja quanto precisa comer no dia e quanto já comeu. Anote as refeições ou tire foto da tabela nutricional. Acompanhe a água até a hora de dormir.</p></section><section class="iScene" data-n="7"><div class="iArt"><div class="s-est"><b>29 min</b><span>5,5 km/h · 8% de inclinação</span><small>meta: 300 kcal</small></div></div><h2>7. Esteira</h2><p>O app calcula quantas calorias queimar na esteira para você ficar definido, com a velocidade, a inclinação e o tempo.</p></section><section class="iScene" data-n="8"><div class="iArt"><div class="s-chart"><i style="--h:30%"></i><i style="--h:42%"></i><i style="--h:38%"></i><i style="--h:55%"></i><i style="--h:62%"></i><i style="--h:58%"></i><i style="--h:75%"></i></div></div><h2>8. Acompanhe sua evolução</h2><p>No fim da semana e do mês, gráficos mostram suas cargas, repetições, peso, gordura e massa magra.</p></section><section class="iScene" data-n="9"><div class="iArt"><div class="s-chat"><div class="b1">Quanto tempo de esteira?</div><div class="b2">29 min a 5,5 km/h 😉</div></div></div><h2>Dúvidas? Pergunte!</h2><p>Toque em 💬 Dúvidas a qualquer momento. E o app funciona sem internet depois da primeira vez. Bom treino!</p></section></div>
  <button class="iZone iPrev" id="iPrev" aria-label="Voltar cena"></button><button class="iZone iNext" id="iNext" aria-label="Próxima cena"></button>
  <div class="iCtl"><button id="iPause">⏸ Pausar</button><button id="iSkip">Pular vídeo ✕</button></div>
 </div>
 <button id="chatBtn" class="chatBtn" aria-label="Abrir assistente">💬<span>Dúvidas</span></button>
 <div id="chat" class="chat" hidden role="dialog" aria-label="Assistente">
- <div class="chatTop"><b>Assistente do Treino</b><small>tira dúvidas sobre o app, treino, alimentação, bioimpedância e saúde</small><button id="chatX" aria-label="Fechar">✕</button></div>
+ <div class="chatTop"><b>Assistente do Treino</b><small>tira dúvidas sobre o app, treino, alimentação, bioimpedância e saúde</small><button id="chatVoz" class="voz" aria-pressed="true" aria-label="Ler as respostas em voz alta">🔊</button><button id="chatX" aria-label="Fechar">✕</button></div>
  <div id="chatMsgs" class="chatMsgs"></div>
  <div id="chatSug" class="chatSug"></div>
- <form id="chatForm" class="chatForm"><input id="chatIn" placeholder="Digite sua pergunta…" autocomplete="off" aria-label="Pergunta"><button aria-label="Enviar">➤</button></form>
+ <form id="chatForm" class="chatForm"><button type="button" id="chatMic" class="mic" aria-label="Falar a pergunta">🎤</button><input id="chatIn" placeholder="Digite ou toque no 🎤 para falar" autocomplete="off" aria-label="Pergunta"><button aria-label="Enviar">➤</button></form>
 </div>
 <main id="home" class="wrap">
  <header>
@@ -102,7 +103,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   <a class="evoBtn" href="#aerobico">🏃 Esteira <small id="aerRes">calorias para queimar hoje</small></a>
   <a class="evoBtn" href="#comida">🍽️ Alimentação e água <small id="comRes">o que comer, calorias e água</small></a></div>
   <div class="off" id="off" hidden role="status"><span class="ico" id="offI">⤓</span><span class="tx2"><span id="offT">Preparando para funcionar sem internet…</span><span class="pb" id="offPb"><i id="offP"></i></span></span><button id="inst" hidden>Instalar app</button></div>
-  <div class="beta" role="note"><b>BETA</b><span>Esta é uma versão beta: o app ainda está em desenvolvimento e as animações continuam sendo melhoradas.</span></div>
+  <div class="beta" role="note"><b>BETA</b><span>Esta é uma versão beta: o app ainda está em desenvolvimento e continua sendo melhorado.</span></div>
  </header>
  <div class="grid" id="grid"></div>
  <div class="foot"><span>Demonstrações: free-exercise-db (domínio público)</span><button class="ghost" id="resetAll">Refazer todos</button></div>
@@ -122,7 +123,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .dots{display:flex;gap:6px;margin-bottom:12px}
 .dots i{flex:1;height:6px;border-radius:99px;background:var(--line)}
 .dots i.on{background:var(--c)}
-.demo{position:relative;display:block;width:100%;aspect-ratio:4/5;max-height:62vh;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#3b404b,#15171b 72%);border:3px solid var(--c);cursor:grab;touch-action:none}
+.demo{position:relative;display:block;width:100%;aspect-ratio:4/3;max-height:62vh;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#3b404b,#15171b 72%);border:3px solid var(--c);cursor:pointer}
 .demo.flat{background:#fff}
 #h3{position:absolute;inset:0}
 .lbls{position:absolute;inset:0;pointer-events:none}
@@ -170,7 +171,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .s-card em{position:absolute;top:8px;right:8px;background:#fff;color:#111;border-radius:99px;padding:2px 8px;font:800 11px Archivo,sans-serif;font-style:normal;animation:pisca 1.2s infinite}
 .iScene.on .s-card{animation:entra .5s backwards}.iScene.on .s-card:nth-child(2){animation-delay:.15s}.iScene.on .s-card:nth-child(3){animation-delay:.3s}.iScene.on .s-card:nth-child(4){animation-delay:.45s}
 @keyframes entra{from{opacity:0;transform:scale(.8)}}
-.s-3d{position:relative;width:min(300px,80vw)}.s-3d img{width:100%;border-radius:16px;display:block}
+.s-3d{position:relative;width:min(300px,80vw)}.s-3d .s-f2{position:absolute;inset:0;animation:gif 1.8s infinite ease-in-out}.s-3d img{width:100%;border-radius:16px;display:block}
 .s-3d .lb{position:absolute;right:-6px;background:#ef4444;color:#fff;font-weight:700;font-size:12px;border-radius:99px;padding:4px 10px}.s-3d .l1{top:38%}.s-3d .l2{top:52%;background:#f59e0b}
 .iScene.on .s-3d img{animation:zoom 5s ease-in-out}@keyframes zoom{50%{transform:scale(1.04)}}
 .s-load{display:flex;flex-direction:column;align-items:center;gap:14px}
@@ -195,11 +196,12 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .s-chat{display:flex;flex-direction:column;gap:10px;width:min(300px,80vw)}.s-chat div{padding:12px 14px;border-radius:16px;font-size:16px}.s-chat .b1{align-self:flex-end;background:#d7ff3a;color:#111}.s-chat .b2{background:#1a1c20;border:1px solid #2a2d33}
 .iScene.on .s-chat .b2{animation:entra .4s 1s backwards}
 @media (prefers-reduced-motion:reduce){.intro *{animation:none!important;transition:none!important}.ringA{stroke-dasharray:210 302}.s-gota i{height:65%}.s-chart i{height:var(--h)}}
-.chatBtn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:6px;border:0;border-radius:99px;padding:0 16px;height:52px;background:var(--acc);color:#111;font-weight:800;font-size:16px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.chatBtn{position:fixed;right:16px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:6px;border:0;border-radius:99px;padding:0 16px;height:52px;background:var(--acc);color:#111;font-weight:800;font-size:16px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 .chatBtn span{font-size:15px}
 .chat{position:fixed;inset:auto 0 0 0;z-index:50;max-height:85vh;height:85vh;display:flex;flex-direction:column;background:#121317;border-top:1px solid var(--line);border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.5);max-width:560px;margin:0 auto}
 .chat[hidden]{display:none}
 .chatTop{display:grid;grid-template-columns:1fr auto;padding:14px 16px;border-bottom:1px solid var(--line)}.chatTop small{grid-column:1;color:var(--mut);font-size:12px}
+.chatTop{grid-template-columns:1fr auto auto;column-gap:8px}.chatTop .voz{grid-column:2!important}.chatTop #chatX{grid-column:3!important}.chatTop .voz[aria-pressed=false]{opacity:.45}
 .chatTop button{grid-row:1/3;grid-column:2;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:18px}
 .chatMsgs{flex:1;overflow:auto;padding:12px 16px;display:flex;flex-direction:column;gap:10px}
 .msg{max-width:88%;padding:10px 12px;border-radius:14px;line-height:1.45;font-size:15px;white-space:pre-line}
@@ -210,6 +212,9 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .chatSug button{flex:none;border:1px solid var(--line);border-radius:99px;padding:8px 12px;background:var(--card);color:var(--ink);font-size:13px;min-height:40px}
 .chatForm{display:flex;gap:8px;padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
 .chatForm input{flex:1;height:48px;border-radius:14px;border:1px solid var(--line);background:#1a1c20;color:var(--ink);padding:0 14px;font-size:16px}
+.chatForm .mic{background:#24272d;color:var(--ink);font-size:20px}
+.chatForm .mic.ouvindo{background:#ef4444;color:#fff;animation:pisca 1s infinite}
+.msg.ia .ouvir{display:inline-block;margin-top:6px;border:1px solid var(--line);border-radius:99px;background:transparent;color:var(--mut);font-size:12px;padding:3px 10px;min-height:30px}
 .chatForm button{width:48px;height:48px;border-radius:14px;border:0;background:var(--acc);color:#111;font-size:18px;font-weight:800}
 .tut{background:#14161a;border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:10px}
 .tutPassos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:6px}
@@ -319,7 +324,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .list{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 0 4px}
 .list button{flex:none;width:84px;scroll-snap-align:start;border-radius:12px;overflow:hidden;background:#fff;border:3px solid transparent;opacity:.55}
 .list button.cur{border-color:var(--c);opacity:1}
-.list img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#16181d}
+.list img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#fff}
 </style>
 <main id="perfil" class="wrap" hidden>
  <div class="wtop"><button class="back" id="perBack" aria-label="Voltar">‹</button><h2>Meus dados</h2></div>
@@ -465,9 +470,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 <main id="work" class="wrap" hidden>
  <div class="top"><button class="back" id="back" aria-label="Voltar">‹</button><h2 id="wName"></h2><span id="wStep"></span></div>
  <div class="dots" id="dots"></div>
- <div class="demo" id="demo" role="button" tabindex="0" aria-label="Demonstração do exercício. Toque para pausar, arraste para girar"><div id="h3"></div><canvas id="cv"></canvas><span id="ph" hidden><img class="f1" id="f1" alt=""><img class="f2" id="f2" alt=""></span><span class="tag" id="dtag">Arraste para girar · toque para pausar</span></div>
- <div class="key" id="key"><span><i class="kp"></i>Principal</span><span><i class="ks"></i>Secundário</span><span><i class="kt"></i>Trajetória</span></div>
- <div class="seg" role="tablist"><button id="vAnim" class="on">Animação 3D</button><button id="vFoto">Foto real</button></div>
+ <div class="demo flat" id="demo" role="button" tabindex="0" aria-label="Fotos do exercício: começo e fim do movimento. Toque para pausar"><span id="ph"><img class="f1" id="f1" alt=""><img class="f2" id="f2" alt=""></span><span class="tag" id="dtag">Toque para pausar</span></div>
  <div class="list" id="list"></div>
  <section class="info">
   <h3 id="eName"></h3>
@@ -507,7 +510,6 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catc
 const $ = id => document.getElementById(id);
 const img = (id, f) => `img/${id}_${f}.jpg`;
 let cur = null, fig = null, view = 'anim', V3 = null;
-import('./viewer3d.js?v=20261219b').then(async m => { await m.loadBody(); V3 = m; if (cur) drawStep(); }).catch(err => console.error(err));
 const MUS = {peito:['chest'],costas:['lats'],ombros:['delt'],biceps:['biceps'],triceps:['triceps'],antebraco:['forearm'],abdomen:['abs'],quadriceps:['quads'],posterior:['hams'],gluteos:['glutes'],panturrilha:['calves'],trapezio:['traps'],lombar:['lowback']};
 const exFig = (m, e) => { const p = window.POSES && POSES[e.id]; return p ? Object.assign({ hl: MUS[m.k] }, p) : null; };
 
@@ -527,7 +529,7 @@ function renderHome() {
     <button class="m${st.done[m.k] ? ' ok' : ''}${nx === m ? ' next' : ''}" style="--c:${m.c}" data-k="${m.k}">
       <span class="num">${DATA.indexOf(m) + 1}</span>${nx === m ? '<span class="nx">PRÓXIMO</span>' : ''}
       <span class="badge">✓ Feito · tocar p/ refazer</span>
-      <img class="ph" src="thumbs/hero_${m.k}.jpg?v=20261219b" alt="" loading="lazy">
+      <span class="ph anim"><img src="img/${m.ex[0].id}_0.jpg" alt="" loading="lazy"><img class="f2" src="img/${m.ex[0].id}_1.jpg" alt="" loading="lazy"></span>
       <span class="tx"><h3>${m.n}</h3><small>${m.ex.length} exercícios</small></span>
     </button>`;
   $('grid').innerHTML = DAYS.map(([d, sub, ks]) => `<h2 class="day">${d}<small>${sub}</small></h2>` + ks.map(k => card(DATA.find(m => m.k === k))).join('')).join('');
@@ -555,7 +557,7 @@ function show(k) {
   document.body.style.setProperty('--c', m.c);
   $('home').hidden = true; $('work').hidden = false;
   $('wName').textContent = m.n;
-  $('list').innerHTML = m.ex.map((e, i) => `<button data-i="${i}" aria-label="${e.n}"><img src="thumbs/${e.id}.jpg?v=20261219b" alt="" loading="lazy"></button>`).join('');
+  $('list').innerHTML = m.ex.map((e, i) => `<button data-i="${i}" aria-label="${e.n}"><img src="img/${e.id}_1.jpg" alt="" loading="lazy"></button>`).join('');
   drawStep();
   scrollTo(0, 0);
 }
@@ -604,14 +606,7 @@ function drawStep() {
   $('f1').src = img(e.id, 0); $('f2').src = img(e.id, 1);
   $('demo').classList.remove('paused');
   if (fig) fig.stop(); fig = null;
-  const f = exFig(m, e), anim = view === 'anim' && f;
-  const use3d = anim && V3 && V3.supported();
-  $('cv').hidden = !anim || use3d; $('h3').hidden = !use3d; $('ph').hidden = !!anim; $('key').hidden = !use3d;
-  $('demo').classList.toggle('flat', !use3d);
-  $('dtag').textContent = use3d ? 'Arraste para girar · toque para pausar' : 'Toque para pausar';
-  if (use3d) { try { fig = V3.make3D($('h3'), f, { parts: musclesFor(m.k, e.id) }); } catch (err) { console.error(err); fig = Fig.make($('cv'), f); $('cv').hidden = false; } }
-  else if (anim) fig = Fig.make($('cv'), f);
-  $('vAnim').classList.toggle('on', !!anim); $('vFoto').classList.toggle('on', !anim);
+  $('dtag').textContent = 'Toque para pausar';
   $('eName').textContent = e.n; $('ePart').textContent = 'Trabalha: ' + e.p; $('eTip').textContent = e.t;
   const total = parseInt(e.s) || 3, sk = m.k + ':' + i, done = st.sets[sk] || 0;
   $('sets').innerHTML = `<b>${e.s}</b>` + Array.from({length: total}, (_, j) =>
@@ -659,13 +654,10 @@ $('next').addEventListener('click', () => go(1));
 $('finH').addEventListener('click', () => { $('fin').hidden = true; location.hash = ''; });
 $('finB').addEventListener('click', () => { $('fin').hidden = true; location.hash = $('finB').dataset.go || ''; });
 $('demo').addEventListener('click', () => {
-  if (fig && fig.moved > 6) return; // foi um arraste para girar, não um toque
-  const p = fig ? fig.toggle() : !$('demo').classList.contains('paused');
+  const p = !$('demo').classList.contains('paused');
   $('demo').classList.toggle('paused', p);
-  $('dtag').textContent = p ? 'Pausado · toque para continuar' : 'Arraste para girar · toque para pausar';
+  $('dtag').textContent = p ? 'Pausado · toque para continuar' : 'Toque para pausar';
 });
-$('vAnim').addEventListener('click', () => { view = 'anim'; drawStep(); });
-$('vFoto').addEventListener('click', () => { view = 'foto'; drawStep(); });
 $('list').addEventListener('click', ev => {
   const b = ev.target.closest('button'); if (!b) return;
   st.step[cur.k] = +b.dataset.i; drawStep();
@@ -1016,14 +1008,14 @@ $('bioBack').addEventListener('click', () => location.hash = '');
 // k = palavras-chave; a = resposta (texto ou função que usa os dados da pessoa)
 const KB = [
  // ---------- como o app funciona
- { k: 'como funciona app usar comecar inicio tutorial', a: () => `O app tem 4 partes principais:\n• <b>Treino</b>: siga os músculos na ordem (Dia 1 a Dia 4). Em cada exercício tem a animação 3D, as séries, a carga e as repetições. Ao terminar, toque em TERMINEI e o músculo fica cinza.\n• <b>Meus dados</b>: peso, altura, idade, objetivo e medidas.\n• <b>Alimentação e água</b>: meta de calorias do dia, diário do que você comeu, cardápio e água.\n• <b>Esteira</b>: quantas calorias queimar e com qual velocidade e tempo.\nNo fim da semana e do mês, veja tudo em <a href="#evolucao">Minha evolução</a>.` },
+ { k: 'como funciona app usar comecar inicio tutorial', a: () => `O app tem 4 partes principais:\n• <b>Treino</b>: siga os músculos na ordem (Dia 1 a Dia 4). Em cada exercício tem as fotos do movimento, as séries, a carga e as repetições. Ao terminar, toque em TERMINEI e o músculo fica cinza.\n• <b>Meus dados</b>: peso, altura, idade, objetivo e medidas.\n• <b>Alimentação e água</b>: meta de calorias do dia, diário do que você comeu, cardápio e água.\n• <b>Esteira</b>: quantas calorias queimar e com qual velocidade e tempo.\nNo fim da semana e do mês, veja tudo em <a href="#evolucao">Minha evolução</a>.` },
  { k: 'ordem treino dia 1 2 3 4 divisao empurrar puxar pernas core', a: 'A ordem é: <b>Dia 1 Empurrar</b> (peito, ombros, tríceps), <b>Dia 2 Puxar</b> (costas, trapézio, bíceps, antebraço), <b>Dia 3 Pernas</b> (quadríceps, posterior, glúteos, panturrilha) e <b>Dia 4 Core</b> (lombar e abdômen). Os músculos grandes vêm antes dos pequenos. Ao terminar o último, tudo é liberado e o ciclo recomeça.' },
  { k: 'cinza refazer liberar terminei concluido ciclo recomeca', a: 'Músculo cinza = já treinado neste ciclo. Para refazer, toque nele. Quando você termina o último músculo, o app libera todos de novo e começa o próximo ciclo sozinho.' },
  { k: 'carga peso salvar anotar kg quanto peso colocar exercicio sugestao', a: () => `Em cada exercício, use − e + para ajustar a <b>carga</b> e as <b>repetições</b>. Fica salvo no seu aparelho com o histórico.${st.perfil && st.perfil.peso ? ' Como você já preencheu seus dados, aparece uma <b>sugestão de carga</b> com o botão "Usar".' : ' Preencha <a href="#perfil">Meus dados</a> para receber uma sugestão de carga em cada exercício.'} Comece pela sugestão: se não conseguir fazer as repetições com boa postura, diminua; se sobrar muita força, aumente aos poucos.` },
  { k: 'evolucao grafico semana mes relatorio fecha', a: 'Em <a href="#evolucao">Minha evolução</a> você vê o relatório da <b>semana</b> (fecha no domingo) e do <b>mês</b>: dias treinados, volume (carga × repetições × séries), maior carga, evolução de cada exercício, calorias, esteira e seu corpo (peso, gordura e massa magra). Use as setas para ver semanas e meses anteriores.' },
  { k: 'offline internet sem internet instalar celular tela inicial app', a: 'Depois de abrir uma vez com internet, o app fica salvo no aparelho e funciona sem internet. Para instalar: no Android, toque em "Instalar app"; no iPhone, Compartilhar → "Adicionar à Tela de Início".' },
  { k: 'dados salvos privacidade perder apagar backup outro celular', a: 'Tudo fica salvo só neste aparelho e navegador: ninguém mais vê. Se você limpar os dados do navegador ou trocar de celular, o histórico não vai junto.' },
- { k: 'animacao 3d girar pausar foto real cor vermelho laranja musculo', a: 'Na animação, o músculo <b>vermelho</b> é o principal e o <b>laranja</b> é o secundário; a linha azul mostra o caminho do movimento. Arraste para girar o boneco e toque para pausar. Em "Foto real" você vê o exercício feito por uma pessoa.' },
+ { k: 'foto real fotos animacao como fazer exercicio pausar movimento', a: 'Cada exercício mostra duas fotos reais que se alternam: o começo e o fim do movimento. Toque na foto para pausar. Embaixo aparecem a parte do músculo que trabalha e a dica de execução.' },
  // ---------- metas pessoais
  { k: 'quantas calorias comer meta caloria dia preciso comer', a: () => { const m = metaDia(); return m ? `Sua meta é de <b>${fmtN(m.kcal)} kcal</b> e <b>${m.prot} g de proteína</b> por dia (${m.txt}). Hoje você já registrou ${fmtN(comidoEm(hoje()).kcal)} kcal. Veja em <a href="#comida">Alimentação</a>.` : 'Preencha idade, peso, altura e objetivo em <a href="#perfil">Meus dados</a> que eu calculo quantas calorias você precisa por dia.'; } },
  { k: 'proteina quanto proteina gramas', a: () => { const m = metaDia(); return `${m ? `Sua meta é de <b>${m.prot} g de proteína</b> por dia. ` : ''}Para ganhar ou manter músculo, o comum é de 1,6 a 2,2 g por kg de peso. Boas fontes: frango, ovo, carne magra, peixe, atum, iogurte, queijo branco, feijão e whey. Divida entre as refeições (20 a 40 g em cada).`; } },
@@ -1076,8 +1068,8 @@ function responder(q) {
   return 'Ainda não sei responder isso direitinho. Posso ajudar com: como usar o app, calorias e proteína, água, esteira, bioimpedância, cardápio, séries e cargas, ganhar músculo ou secar. Tente perguntar de outro jeito, por exemplo: "quantas calorias eu preciso comer?"';
 }
 const SUG = ['Quantas calorias eu preciso comer?', 'Quanto tempo de esteira?', 'Como usar o app?', 'Quanta água beber?', 'Como ficar definido?', 'Quando aumentar a carga?', 'O que é gordura visceral?', 'O que comer no pós-treino?'];
-function msg(t, quem) { const d = document.createElement('div'); d.className = 'msg ' + quem; d.innerHTML = t; $('chatMsgs').appendChild(d); $('chatMsgs').scrollTop = 1e9; }
-function perguntar(q) { if (!q.trim()) return; msg(q.replace(/</g, '&lt;'), 'eu'); setTimeout(() => msg(responder(q), 'ia'), 250); }
+var msg = function (t, quem) { const d = document.createElement('div'); d.className = 'msg ' + quem; d.innerHTML = t; $('chatMsgs').appendChild(d); $('chatMsgs').scrollTop = 1e9; };
+var perguntar = function (q) { if (!q.trim()) return; msg(q.replace(/</g, '&lt;'), 'eu'); setTimeout(() => msg(responder(q), 'ia'), 250); };
 $('chatBtn').addEventListener('click', () => { $('chat').hidden = false; $('chatBtn').hidden = true;
   if (!$('chatMsgs').children.length) msg(`Oi${st.perfil && st.perfil.peso ? '' : ''}! Sou o assistente do app. Pergunte o que quiser sobre treino, alimentação, esteira, água, bioimpedância ou como usar o app.`, 'ia');
   $('chatSug').innerHTML = SUG.map(s => `<button>${s}</button>`).join(''); setTimeout(() => $('chatIn').focus(), 100); });
@@ -1187,6 +1179,45 @@ addEventListener('keydown', ev => { if ($('intro').hidden) return; if (ev.key ==
 document.querySelectorAll('.s-chart i').forEach((x, k) => x.style.setProperty('--i', k));
 $('introBtn').addEventListener('click', iAbre);
 if (!st.introVisto && !location.hash) setTimeout(iAbre, 400);
+
+// ---- voz no assistente: falar a pergunta (reconhecimento de voz) e ouvir a resposta (leitura em voz alta) ----
+let vozLigada = st.vozAssist !== false, vozPt = null;
+function escolheVoz() {
+  const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
+  const pt = vs.filter(v => /^pt(-|_)?BR/i.test(v.lang)), pt2 = pt.length ? pt : vs.filter(v => /^pt/i.test(v.lang));
+  const nota = v => (/natural|neural|online/i.test(v.name) ? 4 : 0) + (/google/i.test(v.name) ? 3 : 0) + (/francisca|thalita|antonio|luciana|daniel/i.test(v.name) ? 2 : 0) + (v.localService ? 0 : 1);
+  vozPt = pt2.sort((a, b) => nota(b) - nota(a))[0] || null;
+}
+if (window.speechSynthesis) { escolheVoz(); speechSynthesis.onvoiceschanged = escolheVoz; }
+function falar(html) {
+  if (!window.speechSynthesis) return;
+  const txt = html.replace(/<[^>]+>/g, ' ').replace(/[•📄🍽️🏃💪💧📅😉🔥✓]/g, ' ').replace(/kcal/g, 'quilocalorias').replace(/(\d),(\d)/g, '$1 vírgula $2').replace(/ km\/h/g, ' quilômetros por hora').replace(/ ml\b/g, ' mililitros').replace(/(\d) g\b/g, '$1 gramas').replace(/(\d) kg\b/g, '$1 quilos').replace(/\s+/g, ' ').trim();
+  speechSynthesis.cancel();
+  // divide em frases para soar mais natural e não travar em textos longos
+  txt.split(/(?<=[.!?:])\s+/).forEach(fr => { const u = new SpeechSynthesisUtterance(fr); u.lang = 'pt-BR'; if (vozPt) u.voice = vozPt; u.rate = 1.02; u.pitch = 1; speechSynthesis.speak(u); });
+}
+const _msg = msg;
+msg = function (t, quem) { _msg(t, quem); if (quem === 'ia') { const d = $('chatMsgs').lastElementChild; if (window.speechSynthesis) { const b = document.createElement('button'); b.className = 'ouvir'; b.textContent = '▶ Ouvir'; b.onclick = () => falar(t); d.appendChild(document.createElement('br')); d.appendChild(b); } } };
+const _perguntar = perguntar;
+perguntar = function (q, porVoz) { if (!q.trim()) return; msg(q.replace(/</g, '&lt;'), 'eu'); setTimeout(() => { const r = responder(q); msg(r, 'ia'); if (vozLigada || porVoz) falar(r); }, 250); };
+$('chatVoz').setAttribute('aria-pressed', String(vozLigada));
+$('chatVoz').addEventListener('click', () => { vozLigada = !vozLigada; st.vozAssist = vozLigada; save(); $('chatVoz').setAttribute('aria-pressed', String(vozLigada)); if (!vozLigada && window.speechSynthesis) speechSynthesis.cancel(); toast(vozLigada ? 'Respostas em voz alta ligadas' : 'Respostas em voz alta desligadas'); });
+$('chatX').addEventListener('click', () => { if (window.speechSynthesis) speechSynthesis.cancel(); });
+const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (!Rec) { $('chatMic').addEventListener('click', () => toast('Seu navegador não permite ditado por voz. No Android use o Chrome; no iPhone, o Safari.')); }
+else {
+  let rec = null, ouvindo = false;
+  $('chatMic').addEventListener('click', () => {
+    if (ouvindo && rec) { rec.stop(); return; }
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    rec = new Rec(); rec.lang = 'pt-BR'; rec.interimResults = true; rec.maxAlternatives = 1;
+    rec.onstart = () => { ouvindo = true; $('chatMic').classList.add('ouvindo'); $('chatIn').placeholder = 'Ouvindo… pode falar'; };
+    rec.onresult = ev => { const r = [...ev.results].map(x => x[0].transcript).join(' '); $('chatIn').value = r; if (ev.results[ev.results.length - 1].isFinal) { rec.stop(); perguntar(r, true); $('chatIn').value = ''; } };
+    rec.onerror = ev => { toast(ev.error === 'not-allowed' ? 'Permita o uso do microfone para falar com o assistente.' : ev.error === 'network' ? 'O ditado por voz precisa de internet.' : 'Não entendi. Tente de novo.'); };
+    rec.onend = () => { ouvindo = false; $('chatMic').classList.remove('ouvindo'); $('chatIn').placeholder = 'Digite ou toque no 🎤 para falar'; };
+    try { rec.start(); } catch (e) {}
+  });
+}
 // ---- tela "Minha evolução": relatórios da semana e do mês ----
 let pTipo = 'sem', pOff = 0;
 const dia = d => { const x = new Date(d + 'T12:00:00'); return x; };

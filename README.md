@@ -1,86 +1,95 @@
 # Treino por Músculo 💪
 
-App de celular (web) que mostra **como fazer cada exercício de academia** com **animações 3D**. O músculo que está sendo trabalhado aparece colorido e brilhando, com o nome de cada parte do músculo ao lado.
+App de celular (web) para treinar e se cuidar em um lugar só:
 
-A pessoa escolhe o músculo, segue os exercícios em sequência até o fim e toca em **TERMINEI**. O músculo fica cinza na lista. Quando todos são concluídos, o app libera tudo de novo e começa um novo ciclo de treino, sem fim.
+- **treino por músculo** com fotos reais de cada exercício;
+- **carga e repetições** salvas, com sugestão de carga;
+- **dieta** com meta de calorias, diário, cardápio e foto da tabela nutricional;
+- **água**, **esteira** e **bioimpedância em PDF**;
+- **gráficos de evolução** da semana e do mês;
+- **assistente com voz** para tirar dúvidas.
+
+Tudo funciona sem internet depois da primeira vez.
 
 🔗 **Ver o app funcionando:** https://dida0982.github.io/treino-por-musculo/
 
+> Versão beta: o app ainda está em desenvolvimento.
+
 <p align="center">
-  <img src="prints/01_inicio.png" width="260" alt="Tela inicial com os músculos na ordem de treino">
-  <img src="prints/02_treino_3d.png" width="260" alt="Animação 3D da rosca direta com os músculos destacados">
-  <img src="prints/03_ciclo_completo.png" width="260" alt="Tela de ciclo completo">
+  <img src="prints/00_video_intro.png" width="200" alt="Vídeo animado de introdução">
+  <img src="prints/01_inicio.png" width="200" alt="Tela inicial com a ordem de treino">
+  <img src="prints/02_exercicio.png" width="200" alt="Exercício com fotos, séries, carga e repetições">
+  <img src="prints/03_alimentacao.png" width="200" alt="Meta de calorias do dia e água">
+</p>
+<p align="center">
+  <img src="prints/04_esteira.png" width="200" alt="Esteira com velocidade, inclinação e tempo">
+  <img src="prints/05_evolucao.png" width="200" alt="Relatório de evolução do mês">
+  <img src="prints/06_assistente.png" width="200" alt="Assistente de dúvidas">
 </p>
 
 ## O que o app faz
 
-- **13 grupos musculares e 72 exercícios:** peito, ombros, tríceps, costas, trapézio, bíceps, antebraço, quadríceps, posterior de coxa, glúteos, panturrilha, lombar e abdômen.
-- **Ordem de treino pronta:** os músculos vêm divididos em dias.
+### Treino
+- **13 grupos musculares e 72 exercícios**, com **fotos reais** que se alternam mostrando o começo e o fim do movimento (toque para pausar). Cada exercício também mostra a parte do músculo trabalhada, as séries e a dica de execução.
+- **Ordem de treino pronta**, dividida em dias. Os músculos grandes vêm antes dos pequenos, e o próximo aparece marcado como **PRÓXIMO**.
   - Dia 1, Empurrar: peito, ombros e tríceps.
   - Dia 2, Puxar: costas, trapézio, bíceps e antebraço.
   - Dia 3, Pernas: quadríceps, posterior, glúteos e panturrilha.
   - Dia 4, Core: lombar e abdômen.
+- **Ciclo infinito**: ao tocar em **TERMINEI**, o músculo fica cinza. Quando os 13 terminam, tudo é liberado de novo e o app conta os ciclos.
+- **Carga e repetições**: ajuste com − e +. Fica salvo com histórico e mini gráfico. O app **sugere a carga inicial** de cada exercício pelo peso, altura, sexo e tempo de treino da pessoa.
 
-  Em cada dia, os músculos grandes vêm antes dos pequenos. O próximo músculo aparece marcado como **PRÓXIMO**.
-- **Ciclo infinito:** ao terminar o último músculo, o app libera todos de novo e conta quantos ciclos você já completou.
-- **Animação 3D de cada exercício:**
-  - Músculo principal em vermelho e secundário em laranja, com brilho que pulsa no esforço.
-  - Nome de cada parte trabalhada (por exemplo, bíceps cabeça curta e cabeça longa).
-  - Linha azul mostrando a trajetória do movimento.
-  - Ritmo de academia: sobe em 1 segundo, segura e desce devagar.
-  - Dá para arrastar para girar o boneco e tocar para pausar.
-- **Pegada certa em cada exercício:** a posição da mão muda qual parte do músculo trabalha, então o app mostra pegada supinada, pronada, neutra, aberta ou fechada conforme o exercício. Os pesos ficam firmes na mão, com o dedão fechado sobre a barra.
-- **Aparelhos desenhados:** banco, leg press, hack, cabos com polia, corda, puxador em V, barra fixa, mesa flexora e outros.
-- **Foto real:** para cada exercício também há fotos reais de início e fim do movimento.
-- **Carga e repetições salvas:** em cada exercício a pessoa ajusta o peso (kg) e as repetições com − e +. Tudo fica salvo no aparelho, com histórico e um mini gráfico da evolução.
-- **Sugestão de carga:** com peso, altura, sexo e tempo de treino, o app sugere uma carga inicial para cada exercício (botão "Usar").
-- **Minha evolução:** relatórios da semana (fecha no domingo) e do mês, com dias treinados, volume (carga × repetições × séries), repetições, maior carga, comparação com o período anterior, evolução de cada exercício e o corpo da pessoa no período: peso, % de gordura, massa magra e cintura.
-- **Meus dados:** idade, peso, altura, objetivo (perder gordura, manter ou ganhar músculo seco), dias de treino e medidas com fita métrica. O app estima IMC, % de gordura (método da Marinha dos EUA ou balança de bioimpedância) e massa magra.
-- **Alimentação e água:**
-  - Meta diária de calorias e proteína calculada pela idade, peso, altura, sexo, treinos e objetivo (fórmula de Mifflin-St Jeor).
-  - Diário: a pessoa anota o que comeu em cada refeição, escolhendo entre alimentos comuns ou digitando as calorias. Um gráfico mostra quanto já comeu e quanto falta no dia.
-  - Cardápio sugerido: 3 opções de café da manhã, almoço, lanche e jantar, com porções ajustadas à meta.
-  - Água: meta em ml pelo peso, botões de copo e quanto falta até a hora de dormir, no ritmo seguro.
-- **Esteira:** meta de calorias para queimar na esteira de acordo com o objetivo e a gordura da pessoa, com a velocidade, a inclinação e o tempo necessários (fórmulas do ACSM) e o gráfico da semana.
-- **Bioimpedância em PDF:** a pessoa envia o PDF do exame (InBody, Tanita, Omron e outros). O app lê no próprio aparelho peso, % de gordura, músculo esquelético, massa magra, água, gordura visceral e taxa metabólica basal, compara com o exame anterior e monta o plano: objetivo (secar ou ganhar músculo seco), dieta, esteira, treino e água. Leitura feita com [pdf.js](https://mozilla.github.io/pdf.js/) (Apache 2.0); nada é enviado para servidor.
-- **Assistente de dúvidas:** um chat dentro do app que responde sobre como usar o app, treino, alimentação, esteira, água, bioimpedância e saúde, usando os dados da própria pessoa (meta de calorias, proteína, água, esteira). Funciona sem internet. Para sinais de alerta (dor no peito, desmaio) orienta procurar atendimento, e não recomenda anabolizantes nem práticas perigosas.
-- **Foto da tabela nutricional:** a pessoa fotografa a tabela da embalagem; o app lê no próprio celular (OCR com [Tesseract.js](https://tesseract.projectnaptha.com/), Apache 2.0) a porção, as calorias e a proteína, inclusive no modelo novo de tabela (100 g e porção). Ela informa quanto comeu e o app calcula e lança no diário, guardando o produto para usar de novo. Uma ilustração animada em 3 passos ensina a achar a tabela, tirar a foto e para que ela serve.
-- **Vídeo de introdução:** na primeira vez que abre, um vídeo animado de 1 minuto (10 cenas, com pausar, voltar e pular) explica como usar o app inteiro. Dá para rever pelo botão "Vídeo: como usar o app".
-- **Funciona sem internet:** na primeira vez que a pessoa abre o link, o app salva tudo no aparelho (cerca de 10 MB, uma vez só). Depois disso ele abre e funciona normalmente sem internet, inclusive as animações 3D e as fotos. Também dá para instalar como aplicativo na tela inicial.
-- **Séries, dicas e progresso:** cada exercício mostra o número de séries e uma dica de execução. O progresso fica salvo no próprio celular.
+### Meus dados e bioimpedância
+- Idade, peso, altura, sexo, objetivo e dias de treino. Os objetivos são **perder gordura**, **manter** ou **ganhar músculo seco**.
+- Com as medidas de fita métrica, o app estima o IMC, a % de gordura (método da Marinha dos EUA) e a massa magra.
+- **Bioimpedância em PDF** (InBody, Tanita, Omron e outros): o app lê no próprio aparelho o peso, a % de gordura, o músculo esquelético, a massa magra, a água, a gordura visceral e a taxa metabólica basal. Depois compara com o exame anterior e monta o plano: objetivo, dieta, esteira, treino e água.
 
-<p align="center"><img src="prints/04_exercicios.jpg" width="820" alt="Exemplos de exercícios em 3D"></p>
+### Alimentação e água
+- **Meta do dia** de calorias e proteína, calculada pela fórmula de Mifflin-St Jeor (ou pela taxa metabólica da bioimpedância), pelos treinos e pelo objetivo. Um gráfico mostra quanto já comeu e quanto falta.
+- **Diário**: escolha entre alimentos comuns ou digite as calorias.
+- **📷 Foto da tabela nutricional**: o app lê a porção, as calorias e a proteína (inclusive na tabela nova, com 100 g e porção). A pessoa informa quanto comeu e ele calcula e lança no diário. Uma **ilustração animada em 3 passos** ensina a achar a tabela e tirar a foto.
+- **Cardápio sugerido**: 3 opções de café da manhã, almoço, lanche e jantar, com porções ajustadas à meta.
+- **Água**: meta em ml pelo peso e quanto falta até a hora de dormir, sempre num ritmo seguro.
+
+### Esteira
+- Meta de calorias para queimar de acordo com o objetivo e a gordura da pessoa.
+- O app mostra **velocidade, inclinação e quantos minutos** para bater a meta (fórmulas do ACSM).
+- Gráfico da semana.
+
+### Minha evolução
+- Relatório da **semana** (fecha no domingo) e do **mês**: dias treinados, volume (carga × repetições × séries), repetições, maior carga, comparação com o período anterior, evolução de cada exercício, média de calorias e esteira.
+- Também mostra o **corpo no período**: peso, gordura, massa magra e cintura.
+
+### Assistente com voz
+- Chat que responde sobre o app, treino, dieta, esteira, água, bioimpedância e saúde, usando as metas da própria pessoa.
+- Dá para **falar a pergunta** pelo microfone e **ouvir a resposta** em voz alta (voz em português do próprio celular).
+- Em sinais de alerta (dor no peito, desmaio, ficar sem comer, anabolizantes), orienta procurar ajuda.
+
+### Outros
+- **Vídeo animado de introdução** (1 minuto, 10 cenas) na primeira vez que abre. Dá para rever pela tela inicial.
+- **Funciona sem internet** e pode ser instalado na tela inicial (PWA).
+- **Privacidade**: tudo fica salvo só no aparelho da pessoa. O PDF e as fotos são lidos no próprio celular.
 
 ## Como usar no dia a dia
 
-1. Abra o link no celular uma vez com internet e espere aparecer "Pronto para usar sem internet". Se quiser, toque em "Instalar app" (Android) ou use Compartilhar → "Adicionar à Tela de Início" (iPhone). A partir daí ele funciona até na academia sem sinal.
-2. Toque no músculo marcado como **PRÓXIMO**.
-3. Veja a animação e faça as séries. Marque as séries tocando nas bolinhas.
-4. Toque em **Próximo exercício** até chegar em **TERMINEI ✓**.
-5. O app leva você direto para o próximo músculo da ordem.
-6. Quando o ciclo acabar, ele recomeça sozinho.
-
-Um músculo cinza já foi treinado. Se quiser refazer um músculo fora da ordem, toque nele para liberar de novo.
-
-<p align="center"><img src="prints/05_grupos.png" width="820" alt="Imagens de capa de cada grupo muscular"></p>
+1. Abra o link no celular com internet e espere aparecer "Pronto para usar sem internet". Se quiser, toque em "Instalar app" (Android) ou use Compartilhar → "Adicionar à Tela de Início" (iPhone).
+2. Preencha **Meus dados** ou envie sua **bioimpedância**.
+3. Treine seguindo o músculo marcado como **PRÓXIMO**, anotando carga e repetições.
+4. Registre o que comeu, a água e a esteira ao longo do dia.
+5. No domingo e no fim do mês, veja seus gráficos em **Minha evolução**.
 
 ## Como funciona por dentro
 
 | Parte | O que faz |
 |---|---|
-| `index.html` | Telas do app, ordem de treino, ciclo e progresso salvo (`localStorage`) |
-| `poses.js` | Posição inicial e final de cada um dos 72 exercícios, pegadas e aparelhos |
-| `fig.js` | Motor de poses: ângulos das articulações, cinemática inversa e limites anatômicos (cotovelo e joelho não dobram para o lado errado) |
-| `viewer3d.js` | Visualizador 3D com three.js: esqueleto de 163 ossos, mãos com dedos, pesos e aparelhos, brilho (bloom) e rótulos |
-| `muscles.js` | 24 partes musculares e quais delas cada exercício trabalha |
-| `sw.js` e `manifest.webmanifest` | Modo sem internet: salvam o app no aparelho na primeira visita e permitem instalar na tela inicial |
-| `bodydata.js` | Corpo 3D (53 mil vértices) com as áreas de cada músculo marcadas |
-| `ferramentas/` | Scripts usados para gerar o corpo, conferir as poses e renderizar as imagens |
-
-Algumas verificações automáticas usadas no projeto:
-
-- `ferramentas/check.js` confere que nenhuma pose tem articulação em posição impossível.
-- Os testes de tela com Playwright conferem o fluxo completo: abrir o músculo, terminar, ver o card cinza e recomeçar o ciclo.
+| `index.html` | Todas as telas e a lógica do app (HTML, CSS e JavaScript puro, sem framework) |
+| `img/` | Fotos reais dos exercícios (free-exercise-db, domínio público) |
+| `poses.js`, `fig.js`, `muscles.js` | Dados dos exercícios (tipo de peso, pegada, músculos) |
+| `sw.js`, `manifest.webmanifest` | Modo sem internet e instalação na tela inicial |
+| `lib/pdf.min.js` | Leitura do PDF da bioimpedância |
+| `lib/ocr/` | Leitura da foto da tabela nutricional (baixado só quando usado) |
+| `ferramentas/` | Scripts de geração e teste (`template.html` gera o `index.html`) |
+| `viewer3d.js`, `bodydata.js`, `thumbs/` | Visualizador 3D de uma versão anterior (guardado no repositório, não é mais usado nas telas) |
 
 ### Rodar no computador
 
@@ -93,18 +102,16 @@ python -m http.server 8000
 
 ## Tecnologias e créditos (tudo gratuito)
 
-- [three.js](https://threejs.org/) (MIT): renderização 3D.
-- [MakeHuman](http://www.makehumancommunity.org/) (CC0): malha e esqueleto do corpo humano.
+- HTML, CSS e JavaScript puro; Python nas ferramentas.
+- [free-exercise-db](https://github.com/yuhonas/free-exercise-db) (domínio público): exercícios e fotos reais.
+- [pdf.js](https://mozilla.github.io/pdf.js/) (Apache 2.0): leitura de PDF.
 - [Tesseract.js](https://github.com/naptha/tesseract.js) (Apache 2.0): leitura da foto da tabela nutricional.
-- [pdf.js](https://mozilla.github.io/pdf.js/) (Apache 2.0): leitura do PDF da bioimpedância.
-- [free-exercise-db](https://github.com/yuhonas/free-exercise-db) (domínio público): lista de exercícios e fotos reais.
-- HTML, CSS e JavaScript puro, sem framework. Python foi usado nas ferramentas de geração.
+- Web Speech API do navegador: ditado e leitura em voz alta.
 
-## Próximos passos
+## Aviso
 
-- Vídeos com acabamento mais realista, gerados por IA local (ComfyUI + Wan 2.2), respeitando a temperatura do PC.
-- Mais aparelhos detalhados e mais exercícios por músculo.
+As metas, estimativas e o plano automático são orientações gerais. Eles não substituem nutricionista, médico ou profissional de educação física.
 
 ---
 
-Feito por **Guilherme Barros** · Backend + IA
+Feito por **Guilherme Barros** · Backend + IA · [portfólio](https://dida0982.github.io/)
