@@ -1,0 +1,22 @@
+# nome, porção, kcal, proteína(g), categoria
+FOODS = [
+("Arroz branco cozido","4 colheres de sopa (100 g)",128,2.5,"carbo"),("Arroz integral cozido","4 colheres de sopa (100 g)",124,2.6,"carbo"),
+("Feijão carioca cozido","1 concha (100 g)",76,4.8,"leg"),("Feijão preto cozido","1 concha (100 g)",77,4.5,"leg"),("Lentilha cozida","1 concha (100 g)",93,6.3,"leg"),
+("Peito de frango grelhado","1 filé (100 g)",159,32,"prot"),("Carne (patinho) grelhada","1 bife (100 g)",219,35.9,"prot"),("Carne moída refogada","100 g",212,26.7,"prot"),
+("Tilápia grelhada","1 filé (100 g)",128,26,"prot"),("Atum em lata (água)","1 lata (120 g)",140,30,"prot"),("Sardinha em lata","1 lata (84 g)",170,20,"prot"),
+("Ovo cozido","1 unidade",70,6.3,"prot"),("Ovo mexido","2 ovos",180,12.5,"prot"),("Ovo frito","1 unidade",90,6.3,"prot"),("Omelete simples","2 ovos",190,13,"prot"),
+("Pão francês","1 unidade",135,4,"carbo"),("Pão integral","2 fatias",120,5,"carbo"),("Tapioca","1 média (2 colheres de goma)",140,0,"carbo"),("Cuscuz de milho","1 pedaço (100 g)",112,2.2,"carbo"),
+("Aveia em flocos","2 colheres de sopa (30 g)",117,4.3,"carbo"),("Granola","3 colheres de sopa (30 g)",130,3,"carbo"),("Batata-doce cozida","1 média (150 g)",116,0.9,"carbo"),
+("Batata inglesa cozida","1 média (150 g)",78,1.8,"carbo"),("Mandioca cozida","1 pedaço (100 g)",125,0.6,"carbo"),("Macarrão cozido","1 prato raso (100 g)",157,5.8,"carbo"),
+("Banana","1 unidade",90,1.1,"fruta"),("Maçã","1 unidade",70,0.3,"fruta"),("Mamão","1 fatia",45,0.5,"fruta"),("Laranja","1 unidade",60,1,"fruta"),("Morango","10 unidades",30,0.7,"fruta"),("Abacate","2 colheres de sopa (100 g)",96,1.2,"gord"),
+("Leite integral","1 copo (200 ml)",120,6,"lat"),("Leite desnatado","1 copo (200 ml)",70,6,"lat"),("Iogurte natural","1 pote (170 g)",100,7,"lat"),("Queijo minas frescal","2 fatias (30 g)",80,5.2,"lat"),
+("Queijo muçarela","2 fatias (30 g)",95,6.8,"lat"),("Requeijão","1 colher de sopa",50,1.5,"lat"),("Presunto","2 fatias",50,6,"prot"),("Peito de peru","2 fatias",40,6,"prot"),
+("Whey protein","1 dose (30 g)",120,24,"prot"),("Pasta de amendoim","1 colher de sopa",95,4,"gord"),("Castanhas","1 punhado (30 g)",180,4.5,"gord"),("Azeite","1 colher de sopa",108,0,"gord"),
+("Manteiga","1 colher de chá",36,0,"gord"),("Salada de folhas","1 prato",15,1,"veg"),("Tomate","1 unidade",20,1,"veg"),("Brócolis cozido","1 xícara (100 g)",25,2.1,"veg"),
+("Cenoura","1 média (100 g)",34,1,"veg"),("Legumes refogados","1 xícara",60,2,"veg"),("Café sem açúcar","1 xícara",2,0,"beb"),("Café com açúcar","1 xícara",40,0,"beb"),
+("Suco de laranja natural","1 copo (200 ml)",90,1.4,"beb"),("Refrigerante","1 lata (350 ml)",140,0,"beb"),("Cerveja","1 lata (350 ml)",150,1.6,"beb"),
+("Açaí com granola","1 copo (300 ml)",330,4,"doce"),("Chocolate ao leite","1 barra pequena (25 g)",135,1.8,"doce"),("Bolo simples","1 fatia",250,4,"doce"),
+("Pão de queijo","1 médio",75,1.5,"lanche"),("Coxinha","1 unidade",250,8,"lanche"),("Pizza","1 fatia",280,12,"lanche"),("Hambúrguer (lanche)","1 unidade",500,25,"lanche"),
+("Sanduíche natural","1 unidade",300,15,"lanche"),("Biscoito cream cracker","5 unidades",120,2.5,"lanche"),("Feijoada","1 concha (200 g)",300,18,"prot"),
+("Farofa","2 colheres de sopa",110,0.6,"carbo"),("Strogonoff de frango","1 porção (150 g)",240,18,"prot"),("Frango à parmegiana","1 porção (150 g)",390,30,"prot"),
+]

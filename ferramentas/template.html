@@ -82,6 +82,10 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   <p class="sub">Siga a ordem: comece no 1 e vá até o 13. Um músculo cinza já foi treinado. Quando terminar o último, tudo é liberado e o ciclo recomeça.</p>
   <div class="prog"><div class="bar"><i id="pbar" style="width:0"></i></div><b id="ptxt">0 de 13</b></div>
   <span class="cyc" id="cyc"></span>
+  <div class="duo"><a class="evoBtn" href="#evolucao">📈 Minha evolução <small>gráficos da semana e do mês</small></a>
+  <a class="evoBtn" href="#perfil">⚖️ Meus dados <small id="perfRes">altura, peso e medidas</small></a>
+  <a class="evoBtn" href="#aerobico">🏃 Esteira <small id="aerRes">calorias para queimar hoje</small></a>
+  <a class="evoBtn" href="#comida">🍽️ Alimentação e água <small id="comRes">o que comer, calorias e água</small></a></div>
   <div class="off" id="off" hidden role="status"><span class="ico" id="offI">⤓</span><span class="tx2"><span id="offT">Preparando para funcionar sem internet…</span><span class="pb" id="offPb"><i id="offP"></i></span></span><button id="inst" hidden>Instalar app</button></div>
   <div class="beta" role="note"><b>BETA</b><span>Esta é uma versão beta: o app ainda está em desenvolvimento e as animações continuam sendo melhoradas.</span></div>
  </header>
@@ -127,6 +131,88 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .info h3{font-size:34px}
 .chip{display:inline-block;margin:8px 0 10px;padding:5px 11px;border-radius:99px;background:var(--c);color:#fff;font-size:14px;font-weight:600}
 .sets{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
+.evoBtn.wide{grid-column:1/-1}
+.meta .ring{display:flex;align-items:center;gap:16px}
+.meta .ring svg{flex:none}
+.meta .ring .big{font-family:"Barlow Condensed";font-size:34px;line-height:1}
+.meta .ring small{display:block;color:var(--mut);font-size:13px}
+.barra{height:10px;border-radius:9px;background:#2b2e35;overflow:hidden;margin:6px 0 2px}.barra i{display:block;height:100%;border-radius:9px}
+.aerTipos{display:block}
+.esteira{display:flex;flex-direction:column;gap:10px}
+.esteira label{display:flex;align-items:center;justify-content:space-between;font-weight:700}
+.esteira label span{display:flex;align-items:center;gap:8px;color:var(--mut);font-weight:600}
+.esteira label b{font:700 24px "Barlow Condensed",sans-serif;color:var(--ink);min-width:44px;text-align:center}
+.esteira button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#14161a;color:var(--ink);font-size:22px;font-weight:700}
+.aerTipos button{border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-height:44px;background:#14161a;color:var(--ink);font-weight:600}
+.aerTipos button.on{border-color:var(--acc);background:#2a3010}
+#aerMin button{border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-height:44px;font-weight:700;background:#14161a;color:var(--ink)}
+#aerMin button.menos{color:var(--mut)}
+.agua .copos{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.agua .copos button{border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-height:44px;font-weight:700;background:#14161a;color:var(--ink)}
+.agua .copos button.menos{color:var(--mut)}
+.agua .gota{display:flex;align-items:center;gap:16px}
+.agua select{height:36px;border-radius:10px;border:1px solid var(--line);background:#14161a;color:var(--ink);padding:0 8px}
+.addf{display:flex;flex-direction:column;gap:10px}
+.addf select,.addf input{height:46px;border-radius:12px;border:1px solid var(--line);background:#14161a;color:var(--ink);padding:0 12px;font-size:16px}
+.addf .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.addf .row3 label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut)}
+.refb{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:12px}
+.refb h3{display:flex;justify-content:space-between;margin:0 0 6px;font-size:16px}.refb h3 small{color:var(--mut);font-weight:600}
+.item{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.item:first-of-type{border-top:0}.item span{flex:1}.item small{color:var(--mut)}
+.item button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--mut);font-size:16px}
+.opc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.opc h4{margin:0 0 6px;font-size:15px;display:flex;justify-content:space-between}.opc h4 small{color:var(--mut);font-weight:600}
+.opc ul{margin:0 0 10px;padding-left:18px;font-size:14px;line-height:1.55}.opc li small{color:var(--mut)}
+.opc button{border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-height:40px;font-weight:700;background:#fff;color:#111}
+.refT{font-family:"Barlow Condensed";font-size:24px;margin:18px 0 8px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pform{display:flex;flex-direction:column;gap:12px;margin:12px 0}
+.pform>label{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-weight:700;flex-wrap:wrap}
+.pform label small,.pform h3 small{display:block;font-weight:400;color:var(--mut);font-size:12px}
+.pform>label span{display:flex;align-items:center;gap:6px;color:var(--mut);font-weight:600}
+.pform input[type=number]{width:96px;height:44px;border-radius:12px;border:1px solid var(--line);background:#14161a;color:var(--ink);text-align:center;font:700 20px "Barlow Condensed",sans-serif}
+.pform fieldset{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0;background:var(--card)}
+.pform legend{font-weight:700;padding:0 4px}
+.pform .opts{display:flex;flex-wrap:wrap;gap:8px}
+.pform .opts label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-height:44px}
+.pform .opts small{color:var(--mut);font-size:12px}
+.pform h3{margin:6px 0 0;font-size:16px}
+.salvar{min-height:52px;border-radius:14px;border:0;background:var(--acc);color:#111;font-weight:800;font-size:17px}
+.nota{color:var(--mut);font-size:13px;line-height:1.45;margin:0}
+.sug{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:14px;flex-wrap:wrap}
+.sug b{font-size:16px}.sug small{display:block;color:var(--mut);font-size:12px}
+.sug button{border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-height:40px;font-weight:700;background:#fff;color:#111}
+.sug a{color:var(--ink)}
+.evoBtn{display:flex;flex-direction:column;margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--ink);text-decoration:none;font-weight:700;font-size:17px}
+.evoBtn small{font-weight:400;color:var(--mut);font-size:13px}
+#aerobico .wtop,#perfil .wtop,#comida .wtop,#evo .wtop{display:flex;align-items:center;gap:12px;padding:16px 0 10px}#evo .wtop h2{font-family:"Barlow Condensed";font-size:30px;margin:0}
+#aerobico .back,#perfil .back,#comida .back,#evo .back{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:24px}
+.pnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0}
+.pnav div{text-align:center}.pnav b{display:block;font-size:17px}.pnav small{color:var(--mut);font-size:13px}
+.pnav button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px}
+.pnav button:disabled{opacity:.35}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.kpi small{display:block;color:var(--mut);font-size:12px}.kpi b{font-family:"Barlow Condensed";font-size:28px;line-height:1.1}
+.kpi i{font-style:normal;font-size:13px;font-weight:700}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
+.chart h3{margin:0 0 10px;font-size:16px}.chart h3 small{display:block;font-weight:400;color:var(--mut);font-size:12px}
+.exr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
+.exr:first-child{border-top:0}.exr b{font-size:15px}.exr small{color:var(--mut);font-size:12px;grid-column:1}
+.exr svg{grid-row:1/3;grid-column:2}
+.vazio{color:var(--mut);font-size:14px;line-height:1.5}
+.load{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 14px}
+.load .top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.load label{font-weight:700}.load label small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.load .ctl{display:flex;align-items:center;gap:6px}
+.load .ctl button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#24272d;color:var(--ink);font-size:22px;font-weight:700}
+.load .ctl input{width:78px;height:44px;border-radius:12px;border:2px solid var(--c);background:transparent;color:var(--ink);text-align:center;font:700 22px "Barlow Condensed",sans-serif}
+.load .ctl span{color:var(--mut);font-weight:600}
+.load .hist{display:flex;align-items:flex-end;gap:10px;margin-top:10px;flex-wrap:wrap}
+.load .hist svg{flex:none}
+.load .hist .last{font-size:13px;color:var(--mut);line-height:1.4}
+.load .hist .last b{color:var(--ink)}
 .sets b{font-family:"Barlow Condensed";font-size:26px;margin-right:6px}
 .sets button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);font-weight:700;color:var(--mut)}
 .sets button.on{background:var(--c);border-color:var(--c);color:#fff}
@@ -142,6 +228,78 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .list button.cur{border-color:var(--c);opacity:1}
 .list img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#16181d}
 </style>
+<main id="perfil" class="wrap" hidden>
+ <div class="wtop"><button class="back" id="perBack" aria-label="Voltar">‹</button><h2>Meus dados</h2></div>
+ <p class="sub">Com seus dados, o app sugere a carga de cada exercício e acompanha seu corpo na tela de evolução. Tudo fica salvo só neste aparelho.</p>
+ <form id="perForm" class="pform">
+  <label>Peso <span><input id="pfPeso" type="number" inputmode="decimal" step="0.1" min="30" max="300" required> kg</span></label>
+  <label>Idade <span><input id="pfIdade" type="number" inputmode="numeric" step="1" min="14" max="99" required> anos</span></label>
+  <label>Altura <span><input id="pfAlt" type="number" inputmode="numeric" step="1" min="120" max="230" required> cm</span></label>
+  <fieldset><legend>Sexo</legend><div class="opts"><label><input type="radio" name="sexo" value="m" checked> Masculino</label><label><input type="radio" name="sexo" value="f"> Feminino</label></div></fieldset>
+  <fieldset><legend>Há quanto tempo você treina?</legend><div class="opts">
+   <label><input type="radio" name="nivel" value="ini" checked> Começando <small>até 6 meses</small></label>
+   <label><input type="radio" name="nivel" value="int"> Intermediário <small>6 meses a 2 anos</small></label>
+   <label><input type="radio" name="nivel" value="ava"> Avançado <small>mais de 2 anos</small></label></div></fieldset>
+  <fieldset><legend>Seu objetivo</legend><div class="opts">
+   <label><input type="radio" name="obj" value="perder"> Perder gordura</label>
+   <label><input type="radio" name="obj" value="manter" checked> Manter</label>
+   <label><input type="radio" name="obj" value="ganhar"> Ganhar músculo seco <small>sem acumular gordura</small></label></div></fieldset>
+  <fieldset><legend>Quantos dias por semana você treina?</legend><div class="opts">
+   <label><input type="radio" name="dias" value="2"> 1 a 2</label><label><input type="radio" name="dias" value="4" checked> 3 a 4</label><label><input type="radio" name="dias" value="6"> 5 a 6</label></div></fieldset>
+  <h3>Medidas <small>opcional, com fita métrica — servem para estimar gordura e massa magra</small></h3>
+  <label>Cintura <small>na altura do umbigo</small><span><input id="pfCin" type="number" inputmode="decimal" step="0.5" min="40" max="200"> cm</span></label>
+  <label>Pescoço <small>logo abaixo do pomo de adão</small><span><input id="pfPes" type="number" inputmode="decimal" step="0.5" min="20" max="70"> cm</span></label>
+  <label id="pfQuaL" hidden>Quadril <small>na parte mais larga</small><span><input id="pfQua" type="number" inputmode="decimal" step="0.5" min="50" max="200"> cm</span></label>
+  <label>% de gordura da balança <small>se você tiver balança de bioimpedância</small><span><input id="pfBf" type="number" inputmode="decimal" step="0.1" min="3" max="60"> %</span></label>
+  <button type="submit" class="salvar">Salvar e registrar hoje</button>
+  <p class="nota">Dica: pese-se e meça-se sempre no mesmo horário (de manhã, em jejum) uma vez por semana. Assim a comparação da semana e do mês fica justa.</p>
+ </form>
+ <section class="chart" id="perRes"></section>
+</main>
+<main id="comida" class="wrap" hidden>
+ <div class="wtop"><button class="back" id="comBack" aria-label="Voltar">‹</button><h2>Alimentação</h2></div>
+ <div class="seg" role="tablist"><button id="tDia" class="on">Diário de hoje</button><button id="tCard">Cardápio sugerido</button></div>
+ <div id="painelDia">
+  <div class="pnav"><button id="dAnt" aria-label="Dia anterior">‹</button><div><b id="dTit"></b><small id="dSub"></small></div><button id="dProx" aria-label="Próximo dia">›</button></div>
+  <section class="chart meta" id="metaBox"></section>
+  <section class="chart agua" id="aguaBox"></section>
+  <section class="chart"><h3>Adicionar o que você comeu</h3>
+   <form id="addForm" class="addf">
+    <select id="aRef" aria-label="Refeição"><option value="cafe">Café da manhã</option><option value="almoco">Almoço</option><option value="lanche">Lanche</option><option value="jantar">Jantar</option></select>
+    <input id="aNome" list="alimentos" placeholder="Digite o alimento (ex.: arroz)" aria-label="Alimento" autocomplete="off" required>
+    <datalist id="alimentos"></datalist>
+    <div class="row3"><label>Porções<input id="aQtd" type="number" inputmode="decimal" min="0.5" step="0.5" value="1"></label><label>kcal<input id="aKcal" type="number" inputmode="numeric" min="0" step="1" required></label><label>Proteína (g)<input id="aProt" type="number" inputmode="decimal" min="0" step="0.5"></label></div>
+    <small id="aPorc" class="nota"></small>
+    <button type="submit" class="salvar">Adicionar</button>
+   </form></section>
+  <div id="refeicoes"></div>
+ </div>
+ <div id="painelCard" hidden>
+  <p class="sub" id="cardIntro"></p>
+  <div id="cardapio"></div>
+  <p class="nota">Sugestões gerais de alimentação saudável, ajustadas à sua meta. Não substituem a orientação de um nutricionista, principalmente se você tiver alguma condição de saúde, alergia ou restrição alimentar.</p>
+ </div>
+</main>
+<main id="aerobico" class="wrap" hidden>
+ <div class="wtop"><button class="back" id="aerBack" aria-label="Voltar">‹</button><h2>Esteira</h2></div>
+ <section class="chart meta" id="aerBox"></section>
+ <section class="chart"><h3>Registrar esteira de hoje</h3>
+  <div class="opts aerTipos" id="aerTipos"></div>
+  <div class="copos" id="aerMin" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button data-min="10">+ 10 min</button><button data-min="20">+ 20 min</button><button data-min="30">+ 30 min</button><button data-min="-10" class="menos">− 10</button></div>
+  <div id="aerLista" style="margin-top:10px"></div>
+ </section>
+ <section class="chart"><h3>Semana <small>calorias queimadas na esteira</small></h3><div id="aerSem"></div></section>
+ <p class="nota">Moderado = dá para conversar, mas não para cantar. Gasto calculado pelas fórmulas do ACSM; é uma estimativa (o visor da esteira pode mostrar um número diferente). Se tiver alguma condição de saúde (coração, pressão, articulações), converse com seu médico antes de aumentar o aeróbico.</p>
+</main>
+<main id="evo" class="wrap" hidden>
+ <div class="wtop"><button class="back" id="evoBack" aria-label="Voltar">‹</button><h2>Minha evolução</h2></div>
+ <div class="seg" role="tablist"><button id="pSem" class="on">Semana</button><button id="pMes">Mês</button></div>
+ <div class="pnav"><button id="pAnt" aria-label="Período anterior">‹</button><div><b id="pTit"></b><small id="pSt"></small></div><button id="pProx" aria-label="Próximo período">›</button></div>
+ <div class="kpis" id="kpis"></div>
+<section class="chart"><h3>Seu corpo no período <small>peso, gordura e massa magra estimadas pelos registros em "Meus dados"</small></h3><div id="corpoEvo"></div></section>
+ <section class="chart"><h3>Volume por dia <small>carga × repetições × séries</small></h3><div id="chVol"></div></section>
+ <section class="chart"><h3>Exercícios no período <small>carga e repetições do início ao fim</small></h3><div id="exEvo"></div></section>
+</main>
 <main id="work" class="wrap" hidden>
  <div class="top"><button class="back" id="back" aria-label="Voltar">‹</button><h2 id="wName"></h2><span id="wStep"></span></div>
  <div class="dots" id="dots"></div>
@@ -153,6 +311,14 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   <h3 id="eName"></h3>
   <span class="chip" id="ePart"></span>
   <div class="sets" id="sets"></div>
+  <div class="load" id="load">
+   <div class="top"><label for="kg">Carga <small id="kgHint">anote o peso que você usou</small></label>
+    <div class="ctl"><button id="kgMinus" aria-label="Diminuir carga">−</button><input id="kg" type="number" inputmode="decimal" min="0" step="0.5" placeholder="0" aria-label="Carga em kg"><span>kg</span><button id="kgPlus" aria-label="Aumentar carga">+</button></div></div>
+   <div class="top" style="margin-top:10px"><label for="reps">Repetições <small>por série</small></label>
+    <div class="ctl"><button id="rpMinus" aria-label="Diminuir repetições">−</button><input id="reps" type="number" inputmode="numeric" min="0" step="1" placeholder="0" aria-label="Repetições por série"><span>rep</span><button id="rpPlus" aria-label="Aumentar repetições">+</button></div></div>
+   <div class="hist" id="kgHist"></div>
+   <div class="sug" id="sug"></div>
+  </div>
   <p class="tip"><strong>Dica de execução</strong><span id="eTip"></span></p>
  </section>
  <div class="nav"><button id="prev">Voltar</button><button id="next">Próximo exercício</button></div>
@@ -173,7 +339,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 {
 const DATA = __DATA__;
 const KEY = 'treino-musculo-v1';
-let st = {done:{}, step:{}, sets:{}, cycle:0};
+let st = {done:{}, step:{}, sets:{}, cycle:0, carga:{}};
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) st = Object.assign(st, s); } catch(e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {} };
 const $ = id => document.getElementById(id);
@@ -190,6 +356,9 @@ const DAYS = [['Dia 1 · Empurrar', 'peito, ombros e tríceps', ['peito', 'ombro
   ['Dia 3 · Pernas', 'quadríceps, posterior, glúteos e panturrilha', ['quadriceps', 'posterior', 'gluteos', 'panturrilha']], ['Dia 4 · Core', 'lombar e abdômen', ['lombar', 'abdomen']]];
 const nextUp = () => DATA.find(m => !st.done[m.k]);
 function renderHome() {
+  { const el = document.getElementById('aerRes'); if (el) el.textContent = `hoje: ${fmtN(aerKcal(hoje()))} de ${metaAer().kcal} kcal`; }
+  { const m = metaDia(), c = comidoEm(hoje()), el = document.getElementById('comRes'); if (el) el.textContent = (m ? `hoje: ${fmtN(c.kcal)} de ${fmtN(m.kcal)} kcal` : 'o que comer, calorias e água') + ` · água ${fmtN((aguaCfg().dias[hoje()] || 0))} de ${fmtN(metaAgua())} ml`; }
+  { const p = st.perfil; const el = document.getElementById('perfRes'); if (el) el.textContent = p && p.peso ? `${fmtKg(p.peso)} kg · ${p.alt} cm` : 'altura, peso e medidas'; }
   const nx = nextUp();
   const card = m => `
     <button class="m${st.done[m.k] ? ' ok' : ''}${nx === m ? ' next' : ''}" style="--c:${m.c}" data-k="${m.k}">
@@ -211,6 +380,11 @@ function toast(t) {
 }
 
 function show(k) {
+  $('evo').hidden = true; $('perfil').hidden = true; $('comida').hidden = true; $('aerobico').hidden = true;
+  if (k === 'aerobico') { if (fig) fig.stop(); fig = null; cur = null; $('work').hidden = true; $('home').hidden = true; $('aerobico').hidden = false; renderAer(); scrollTo(0, 0); return; }
+  if (k === 'comida') { if (fig) fig.stop(); fig = null; cur = null; $('work').hidden = true; $('home').hidden = true; $('comida').hidden = false; diaSel = hoje(); renderComida(); scrollTo(0, 0); return; }
+  if (k === 'perfil') { if (fig) fig.stop(); fig = null; cur = null; $('work').hidden = true; $('home').hidden = true; $('perfil').hidden = false; renderPerfil(); scrollTo(0, 0); return; }
+  if (k === 'evolucao') { if (fig) fig.stop(); fig = null; cur = null; $('work').hidden = true; $('home').hidden = true; $('evo').hidden = false; renderEvo(); scrollTo(0, 0); return; }
   const m = DATA.find(x => x.k === k);
   if (!m) { if (fig) fig.stop(); fig = null; cur = null; $('work').hidden = true; $('home').hidden = false; renderHome(); return; }
   cur = m;
@@ -220,6 +394,43 @@ function show(k) {
   $('list').innerHTML = m.ex.map((e, i) => `<button data-i="${i}" aria-label="${e.n}"><img src="thumbs/${e.id}.jpg?v=20261219b" alt="" loading="lazy"></button>`).join('');
   drawStep();
   scrollTo(0, 0);
+}
+
+// ---- carga (peso) por exercício, salva no aparelho com histórico ----
+const hoje = () => { const x = new Date(); return new Date(x.getTime() - x.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+const fmtKg = v => (Math.round(v * 10) / 10).toString().replace('.', ',');
+const fmtData = d => d.slice(8, 10) + '/' + d.slice(5, 7);
+function cargaDe(id) { st.carga = st.carga || {}; return st.carga[id] || (st.carga[id] = { kg: null, reps: null, hist: [] }); }
+function regHoje(id) { // registro do dia: cria se ainda não existe, copiando carga e repetições atuais
+  const c = cargaDe(id), d = hoje(); let r = c.hist[c.hist.length - 1];
+  if (!r || r.d !== d) { r = { d, kg: c.kg || 0, reps: c.reps || 0 }; c.hist.push(r); if (c.hist.length > 400) c.hist.splice(0, c.hist.length - 400); }
+  return r;
+}
+function setReps(id, v) { const c = cargaDe(id); v = Math.max(0, Math.round(v)); c.reps = v; regHoje(id).reps = v; save(); drawKg(id); }
+function setSeries(id, n) { const r = regHoje(id); r.sets = n; save(); }
+function passoKg(id) { const h = (POSES[id] || {}).hold; return h === 'db' || h === 'plate' ? 1 : 2.5; }
+function setKg(id, v) {
+  const c = cargaDe(id); v = Math.max(0, Math.round(v * 10) / 10); c.kg = v;
+  regHoje(id).kg = v; save(); drawKg(id);
+}
+function drawKg(id) {
+  const c = cargaDe(id), h = (POSES[id] || {}).hold;
+  if (document.activeElement !== $('kg')) $('kg').value = c.kg == null ? '' : c.kg;
+  if (document.activeElement !== $('reps')) $('reps').value = c.reps == null ? '' : c.reps;
+  $('kgHint').textContent = h === 'db' ? 'peso de cada halter' : h === 'bb' ? 'peso total da barra com anilhas' : h ? 'peso usado no exercício' : 'deixe 0 se for só o peso do corpo';
+  const hs = c.hist.slice(-8);
+  if (!hs.length) { $('kgHist').innerHTML = '<span class="last">Ajuste a carga com − e +. Ela fica salva neste aparelho e você acompanha a evolução aqui.</span>'; return; }
+  const ant = c.hist.length > 1 ? c.hist[c.hist.length - 2] : null, at = c.hist[c.hist.length - 1];
+  const dif = ant ? at.kg - ant.kg : 0;
+  const seta = !ant ? '' : dif > 0 ? ` <b style="color:#4ade80">▲ +${fmtKg(dif)} kg</b>` : dif < 0 ? ` <b style="color:#f87171">▼ ${fmtKg(dif)} kg</b>` : ' <b>= mesma carga</b>';
+  let svg = '';
+  if (hs.length > 1) {
+    const W = 120, H = 34, mx = Math.max(...hs.map(x => x.kg)), mn = Math.min(...hs.map(x => x.kg)), rg = mx - mn || 1;
+    const pts = hs.map((x, k) => [4 + k * (W - 8) / (hs.length - 1), H - 4 - (x.kg - mn) / rg * (H - 8)]);
+    svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><polyline points="${pts.map(p => p.join(',')).join(' ')}" fill="none" stroke="var(--c)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>${pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="2.6" fill="var(--c)"/>`).join('')}</svg>`;
+  }
+  $('kgHist').innerHTML = svg + `<span class="last">Hoje: <b>${fmtKg(at.kg)} kg</b>${seta}${ant ? `<br>Antes: ${fmtKg(ant.kg)} kg em ${fmtData(ant.d)}` : ''}<br>${c.hist.length} registro${c.hist.length > 1 ? 's' : ''} salvos</span>`;
+  if (at.d !== hoje()) $('kgHist').querySelector('.last').innerHTML = `Última vez: <b>${fmtKg(at.kg)} kg</b> em ${fmtData(at.d)}${ant ? `<br>Antes: ${fmtKg(ant.kg)} kg em ${fmtData(ant.d)}` : ''}`;
 }
 
 function drawStep() {
@@ -241,6 +452,7 @@ function drawStep() {
   const total = parseInt(e.s) || 3, sk = m.k + ':' + i, done = st.sets[sk] || 0;
   $('sets').innerHTML = `<b>${e.s}</b>` + Array.from({length: total}, (_, j) =>
     `<button data-s="${j}" class="${j < done ? 'on' : ''}" aria-label="Série ${j + 1}">${j + 1}</button>`).join('');
+  drawKg(e.id); drawSug(e.id);
   [...$('list').children].forEach((b, j) => b.classList.toggle('cur', j === i));
   $('list').children[i]?.scrollIntoView({block: 'nearest', inline: 'center', behavior: 'smooth'});
   $('prev').textContent = i === 0 ? 'Sair' : 'Voltar';
@@ -294,16 +506,359 @@ $('list').addEventListener('click', ev => {
   const b = ev.target.closest('button'); if (!b) return;
   st.step[cur.k] = +b.dataset.i; drawStep();
 });
+const exAtual = () => cur && cur.ex[st.step[cur.k] || 0];
+$('kgMinus').addEventListener('click', () => { const e = exAtual(); if (!e) return; const c = cargaDe(e.id); setKg(e.id, (c.kg || 0) - passoKg(e.id)); });
+$('kgPlus').addEventListener('click', () => { const e = exAtual(); if (!e) return; const c = cargaDe(e.id); setKg(e.id, (c.kg || 0) + passoKg(e.id)); });
+$('rpMinus').addEventListener('click', () => { const e = exAtual(); if (!e) return; setReps(e.id, (cargaDe(e.id).reps || 0) - 1); });
+$('rpPlus').addEventListener('click', () => { const e = exAtual(); if (!e) return; const c = cargaDe(e.id); setReps(e.id, c.reps == null ? 10 : c.reps + 1); });
+$('reps').addEventListener('change', () => { const e = exAtual(); if (!e) return; const v = parseInt($('reps').value); if (!isNaN(v)) setReps(e.id, v); });
+$('kg').addEventListener('change', () => { const e = exAtual(); if (!e) return; const v = parseFloat(String($('kg').value).replace(',', '.')); if (!isNaN(v)) setKg(e.id, v); });
 $('sets').addEventListener('click', ev => {
   const b = ev.target.closest('button'); if (!b) return;
   const i = st.step[cur.k] || 0, sk = cur.k + ':' + i, j = +b.dataset.s;
   st.sets[sk] = (st.sets[sk] || 0) === j + 1 ? j : j + 1;
+  { const e = exAtual(); if (e) setSeries(e.id, st.sets[sk]); }
   drawStep();
 });
 addEventListener('keydown', ev => {
   if (!cur || !$('fin').hidden) return;
   if (ev.key === 'ArrowRight') go(1); if (ev.key === 'ArrowLeft') go(-1);
 });
+
+
+// ---- perfil (peso, altura, medidas) e sugestão de carga ----
+// fração do peso corporal para ~10 repetições com boa técnica (referência: homem intermediário)
+// "m" = por halter/por mão; 0 = só o peso do corpo
+const RAZAO = {
+  'Barbell_Bench_Press_-_Medium_Grip': .75, Incline_Dumbbell_Press: [.22, 'm'], Decline_Dumbbell_Bench_Press: [.25, 'm'], Dumbbell_Flyes: [.12, 'm'], Low_Cable_Crossover: [.12, 'm'],
+  'Wide-Grip_Lat_Pulldown': .6, Bent_Over_Barbell_Row: .6, Seated_Cable_Rows: .55, 'One-Arm_Dumbbell_Row': [.3, 'm'], 'Straight-Arm_Pulldown': .25,
+  Standing_Military_Press: .45, Arnold_Dumbbell_Press: [.15, 'm'], Side_Lateral_Raise: [.07, 'm'], Front_Dumbbell_Raise: [.08, 'm'], 'Seated_Bent-Over_Rear_Delt_Raise': [.06, 'm'], Face_Pull: .22,
+  Barbell_Curl: .3, Incline_Dumbbell_Curl: [.1, 'm'], Preacher_Curl: .25, Concentration_Curls: [.1, 'm'], Hammer_Curls: [.14, 'm'], 'Wide-Grip_Standing_Barbell_Curl': .27, 'Cable_Hammer_Curls_-_Rope_Attachment': .25,
+  'Close-Grip_Barbell_Bench_Press': .6, Lying_Triceps_Press: .3, Cable_Rope_Overhead_Triceps_Extension: .25, Triceps_Pushdown: .3, 'Triceps_Pushdown_-_Rope_Attachment': .25, Tricep_Dumbbell_Kickback: [.07, 'm'],
+  'Seated_Palm-Up_Barbell_Wrist_Curl': .2, 'Palms-Down_Wrist_Curl_Over_A_Bench': .12, Reverse_Barbell_Curl: .22, Farmers_Walk: [.4, 'm'], Cable_Crunch: .4,
+  Barbell_Full_Squat: .9, Front_Barbell_Squat: .7, Leg_Press: 1.8, Hack_Squat: 1.0, Dumbbell_Lunges: [.2, 'm'], Leg_Extensions: .5,
+  Romanian_Deadlift: .8, Lying_Leg_Curls: .35, Seated_Leg_Curl: .4, 'Stiff-Legged_Dumbbell_Deadlift': [.3, 'm'], Good_Morning: .4,
+  Barbell_Hip_Thrust: 1.0, Barbell_Glute_Bridge: .8, Split_Squat_with_Dumbbells: [.18, 'm'], 'One-Legged_Cable_Kickback': .1,
+  Standing_Calf_Raises: 1.0, Seated_Calf_Raise: .6, Calf_Press_On_The_Leg_Press_Machine: 1.4, Barbell_Shrug: .9, Dumbbell_Shrug: [.35, 'm'],
+  Upright_Barbell_Row: .35, Reverse_Flyes: [.06, 'm'], Barbell_Deadlift: 1.1,
+};
+const NIVEL = { ini: .5, int: 1, ava: 1.35 };
+function bfNavy(p) { // estimativa de % de gordura pelo método da Marinha dos EUA (fita métrica)
+  const h = p.alt, w = p.cin, n = p.pes, q = p.qua;
+  if (!h || !w || !n || w <= n) return null;
+  const v = p.sexo === 'f' ? (q ? 495 / (1.29579 - .35004 * Math.log10(w + q - n) + .221 * Math.log10(h)) - 450 : null)
+                           : 495 / (1.0324 - .19077 * Math.log10(w - n) + .15456 * Math.log10(h)) - 450;
+  return v && v > 2 && v < 65 ? v : null;
+}
+const bfDe = p => p.bf || bfNavy(p);
+function sugestao(id) {
+  const p = st.perfil; if (!p || !p.peso || !p.alt) return null;
+  const r = RAZAO[id]; if (r == null) return { corpo: true };
+  const [fr, porMao] = Array.isArray(r) ? r : [r, null];
+  // peso de referência: quem tem mais gordura não fica mais forte por isso, então limita pelo IMC 25
+  const ref = Math.min(p.peso, 25 * (p.alt / 100) ** 2);
+  let kg = ref * fr * NIVEL[p.nivel || 'ini'] * (p.sexo === 'f' ? .65 : 1);
+  const passo = porMao ? 1 : 2.5; kg = Math.max(passo, Math.round(kg / passo) * passo);
+  return { kg, porMao };
+}
+function drawSug(id) {
+  const s = sugestao(id), e = exAtual();
+  if (!s) { $('sug').innerHTML = '<span>Quer uma sugestão de carga? <a href="#perfil">Preencha seus dados</a> (peso e altura).</span>'; return; }
+  if (s.corpo) { $('sug').innerHTML = `<span><b>Peso do corpo</b><small>Faça ${e ? e.s : ''} com boa técnica. Ficou fácil? Aumente as repetições ou deixe o movimento mais lento.</small></span>`; return; }
+  $('sug').innerHTML = `<span>Sugestão para começar: <b>${fmtKg(s.kg)} kg${s.porMao ? ' em cada mão' : ''}</b><small>Estimativa pelo seu peso e nível. Se não conseguir fazer todas as repetições com boa postura, diminua; se sobrar muita força, aumente aos poucos.</small></span><button id="usarSug">Usar</button>`;
+  $('usarSug').onclick = () => setKg(id, s.kg);
+}
+function corpoHist() { st.corpo = st.corpo || []; return st.corpo; }
+function renderPerfil() {
+  const p = st.perfil || {};
+  $('pfIdade').value = p.idade || '';
+  document.querySelectorAll('[name=obj]').forEach(r => r.checked = r.value === (p.obj || 'manter'));
+  document.querySelectorAll('[name=dias]').forEach(r => r.checked = r.value === String(p.dias || 4));
+  $('pfPeso').value = p.peso || ''; $('pfAlt').value = p.alt || ''; $('pfCin').value = p.cin || ''; $('pfPes').value = p.pes || ''; $('pfQua').value = p.qua || ''; $('pfBf').value = p.bf || '';
+  document.querySelectorAll('[name=sexo]').forEach(r => r.checked = r.value === (p.sexo || 'm'));
+  document.querySelectorAll('[name=nivel]').forEach(r => r.checked = r.value === (p.nivel || 'ini'));
+  $('pfQuaL').hidden = (p.sexo || 'm') !== 'f';
+  const H = corpoHist();
+  if (!p.peso) { $('perRes').innerHTML = '<p class="vazio">Preencha e salve para ver seu resumo.</p>'; return; }
+  const imc = p.peso / (p.alt / 100) ** 2, bf = bfDe(p);
+  const faixa = imc < 18.5 ? 'abaixo do peso' : imc < 25 ? 'peso adequado' : imc < 30 ? 'sobrepeso' : 'obesidade';
+  $('perRes').innerHTML = `<h3>Seu resumo <small>atualizado em ${fmtData(H.length ? H[H.length - 1].d : hoje())}</small></h3>
+    <div class="kpis"><div class="kpi"><small>Peso</small><b>${fmtKg(p.peso)} kg</b></div><div class="kpi"><small>IMC</small><b>${fmtKg(imc)}</b><small>${faixa}</small></div>
+    <div class="kpi"><small>Gordura estimada</small><b>${bf ? fmtKg(bf) + '%' : '—'}</b><small>${bf ? (p.bf ? 'da balança' : 'pela fita métrica') : 'preencha as medidas'}</small></div>
+    <div class="kpi"><small>Massa magra estimada</small><b>${bf ? fmtKg(p.peso * (1 - bf / 100)) + ' kg' : '—'}</b></div></div>
+    ${(() => { const m = metaDia(); return m ? `<p class="nota" style="color:var(--ink)">Sua meta diária: <b>${fmtN(m.kcal)} kcal</b> e <b>${m.prot} g de proteína</b> (${m.txt}). Acompanhe em <a href="#comida" style="color:var(--ink)">Alimentação</a>.</p>` : ''; })()}
+    <p class="nota">O IMC e a gordura pela fita métrica são estimativas. Para uma avaliação precisa, procure um profissional de educação física ou nutricionista.</p>`;
+}
+document.querySelectorAll('[name=sexo]').forEach(r => r.addEventListener('change', () => { $('pfQuaL').hidden = r.value !== 'f' || !r.checked; }));
+$('perForm').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const num = id => { const v = parseFloat(String($(id).value).replace(',', '.')); return isNaN(v) ? null : v; };
+  const p = { idade: num('pfIdade'), obj: document.querySelector('[name=obj]:checked').value, dias: +document.querySelector('[name=dias]:checked').value,
+    peso: num('pfPeso'), alt: num('pfAlt'), cin: num('pfCin'), pes: num('pfPes'), qua: num('pfQua'), bf: num('pfBf'),
+    sexo: document.querySelector('[name=sexo]:checked').value, nivel: document.querySelector('[name=nivel]:checked').value };
+  st.perfil = p;
+  const H = corpoHist(), d = hoje(), reg = { d, peso: p.peso, cin: p.cin, bf: bfDe(p) };
+  if (H.length && H[H.length - 1].d === d) H[H.length - 1] = reg; else H.push(reg);
+  save(); renderPerfil(); toast('Dados salvos e registrados hoje'); scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+});
+$('perBack').addEventListener('click', () => location.hash = '');
+
+// ---- alimentação: meta do dia, diário e cardápio sugerido ----
+const FOODS = [["Arroz branco cozido", "4 colheres de sopa (100 g)", 128, 2.5, "carbo"], ["Arroz integral cozido", "4 colheres de sopa (100 g)", 124, 2.6, "carbo"], ["Feijão carioca cozido", "1 concha (100 g)", 76, 4.8, "leg"], ["Feijão preto cozido", "1 concha (100 g)", 77, 4.5, "leg"], ["Lentilha cozida", "1 concha (100 g)", 93, 6.3, "leg"], ["Peito de frango grelhado", "1 filé (100 g)", 159, 32, "prot"], ["Carne (patinho) grelhada", "1 bife (100 g)", 219, 35.9, "prot"], ["Carne moída refogada", "100 g", 212, 26.7, "prot"], ["Tilápia grelhada", "1 filé (100 g)", 128, 26, "prot"], ["Atum em lata (água)", "1 lata (120 g)", 140, 30, "prot"], ["Sardinha em lata", "1 lata (84 g)", 170, 20, "prot"], ["Ovo cozido", "1 unidade", 70, 6.3, "prot"], ["Ovo mexido", "2 ovos", 180, 12.5, "prot"], ["Ovo frito", "1 unidade", 90, 6.3, "prot"], ["Omelete simples", "2 ovos", 190, 13, "prot"], ["Pão francês", "1 unidade", 135, 4, "carbo"], ["Pão integral", "2 fatias", 120, 5, "carbo"], ["Tapioca", "1 média (2 colheres de goma)", 140, 0, "carbo"], ["Cuscuz de milho", "1 pedaço (100 g)", 112, 2.2, "carbo"], ["Aveia em flocos", "2 colheres de sopa (30 g)", 117, 4.3, "carbo"], ["Granola", "3 colheres de sopa (30 g)", 130, 3, "carbo"], ["Batata-doce cozida", "1 média (150 g)", 116, 0.9, "carbo"], ["Batata inglesa cozida", "1 média (150 g)", 78, 1.8, "carbo"], ["Mandioca cozida", "1 pedaço (100 g)", 125, 0.6, "carbo"], ["Macarrão cozido", "1 prato raso (100 g)", 157, 5.8, "carbo"], ["Banana", "1 unidade", 90, 1.1, "fruta"], ["Maçã", "1 unidade", 70, 0.3, "fruta"], ["Mamão", "1 fatia", 45, 0.5, "fruta"], ["Laranja", "1 unidade", 60, 1, "fruta"], ["Morango", "10 unidades", 30, 0.7, "fruta"], ["Abacate", "2 colheres de sopa (100 g)", 96, 1.2, "gord"], ["Leite integral", "1 copo (200 ml)", 120, 6, "lat"], ["Leite desnatado", "1 copo (200 ml)", 70, 6, "lat"], ["Iogurte natural", "1 pote (170 g)", 100, 7, "lat"], ["Queijo minas frescal", "2 fatias (30 g)", 80, 5.2, "lat"], ["Queijo muçarela", "2 fatias (30 g)", 95, 6.8, "lat"], ["Requeijão", "1 colher de sopa", 50, 1.5, "lat"], ["Presunto", "2 fatias", 50, 6, "prot"], ["Peito de peru", "2 fatias", 40, 6, "prot"], ["Whey protein", "1 dose (30 g)", 120, 24, "prot"], ["Pasta de amendoim", "1 colher de sopa", 95, 4, "gord"], ["Castanhas", "1 punhado (30 g)", 180, 4.5, "gord"], ["Azeite", "1 colher de sopa", 108, 0, "gord"], ["Manteiga", "1 colher de chá", 36, 0, "gord"], ["Salada de folhas", "1 prato", 15, 1, "veg"], ["Tomate", "1 unidade", 20, 1, "veg"], ["Brócolis cozido", "1 xícara (100 g)", 25, 2.1, "veg"], ["Cenoura", "1 média (100 g)", 34, 1, "veg"], ["Legumes refogados", "1 xícara", 60, 2, "veg"], ["Café sem açúcar", "1 xícara", 2, 0, "beb"], ["Café com açúcar", "1 xícara", 40, 0, "beb"], ["Suco de laranja natural", "1 copo (200 ml)", 90, 1.4, "beb"], ["Refrigerante", "1 lata (350 ml)", 140, 0, "beb"], ["Cerveja", "1 lata (350 ml)", 150, 1.6, "beb"], ["Açaí com granola", "1 copo (300 ml)", 330, 4, "doce"], ["Chocolate ao leite", "1 barra pequena (25 g)", 135, 1.8, "doce"], ["Bolo simples", "1 fatia", 250, 4, "doce"], ["Pão de queijo", "1 médio", 75, 1.5, "lanche"], ["Coxinha", "1 unidade", 250, 8, "lanche"], ["Pizza", "1 fatia", 280, 12, "lanche"], ["Hambúrguer (lanche)", "1 unidade", 500, 25, "lanche"], ["Sanduíche natural", "1 unidade", 300, 15, "lanche"], ["Biscoito cream cracker", "5 unidades", 120, 2.5, "lanche"], ["Feijoada", "1 concha (200 g)", 300, 18, "prot"], ["Farofa", "2 colheres de sopa", 110, 0.6, "carbo"], ["Strogonoff de frango", "1 porção (150 g)", 240, 18, "prot"], ["Frango à parmegiana", "1 porção (150 g)", 390, 30, "prot"]].map(([n, p, k, pr, c]) => ({ n, p, k, pr, c }));
+const FOOD = Object.fromEntries(FOODS.map(f => [f.n, f]));
+const REFS = [['cafe', 'Café da manhã', .25], ['almoco', 'Almoço', .35], ['lanche', 'Lanche', .12], ['jantar', 'Jantar', .28]];
+function metaDia() {
+  const p = st.perfil; if (!p || !p.peso || !p.alt || !p.idade) return null;
+  const tmb = 10 * p.peso + 6.25 * p.alt - 5 * p.idade + (p.sexo === 'f' ? -161 : 5); // Mifflin-St Jeor
+  const fat = { 2: 1.375, 4: 1.55, 6: 1.725 }[p.dias || 4];
+  let kcal = tmb * fat, txt = 'para manter o peso';
+  if (p.obj === 'perder') { kcal *= .85; txt = 'para perder gordura aos poucos'; }
+  if (p.obj === 'ganhar') { kcal *= 1.07; txt = 'para ganhar músculo seco: só um pouco acima do gasto, com bastante proteína'; }
+  kcal = Math.max(kcal, p.sexo === 'f' ? 1300 : 1600); // nunca sugerir menos que isso
+  const ref = Math.min(p.peso, 25 * (p.alt / 100) ** 2);
+  return { kcal: Math.round(kcal / 10) * 10, prot: Math.round(ref * (p.obj === 'manter' ? 1.6 : p.obj === 'ganhar' ? 2.0 : 1.8)), txt };
+}
+let diaSel = null;
+const diario = () => { st.comida = st.comida || {}; return st.comida; };
+function comidoEm(d) { const L = diario()[d] || []; return { kcal: L.reduce((a, x) => a + x.kcal, 0), prot: L.reduce((a, x) => a + (x.prot || 0), 0), L }; }
+function renderComida() {
+  diaSel = diaSel || hoje();
+  const m = metaDia(), c = comidoEm(diaSel);
+  $('dTit').textContent = diaSel === hoje() ? 'Hoje' : fmtData(diaSel);
+  const dd = new Date(diaSel + 'T12:00:00'); $('dSub').textContent = ['domingo','segunda','terça','quarta','quinta','sexta','sábado'][dd.getDay()];
+  $('dProx').disabled = diaSel >= hoje();
+  if (!m) { $('metaBox').innerHTML = `<h3>Sua meta do dia</h3><p class="vazio">Preencha idade, peso, altura e objetivo em <a href="#perfil" style="color:var(--ink)">Meus dados</a> para o app calcular quanto você precisa comer por dia. Enquanto isso, você já pode anotar o que comeu.</p><p><b>${fmtN(c.kcal)} kcal</b> registradas neste dia.</p>`; }
+  else {
+    const pc = Math.min(1, c.kcal / m.kcal), falta = m.kcal - c.kcal, R = 42, C = 2 * Math.PI * R;
+    const corA = c.kcal > m.kcal * 1.1 ? '#f87171' : '#d7ff3a';
+    $('metaBox').innerHTML = `<h3>Sua meta do dia <small>${m.txt}</small></h3><div class="ring">
+      <svg width="104" height="104" viewBox="0 0 104 104" role="img" aria-label="${fmtN(c.kcal)} de ${fmtN(m.kcal)} kcal"><circle cx="52" cy="52" r="${R}" fill="none" stroke="#2b2e35" stroke-width="12"/><circle cx="52" cy="52" r="${R}" fill="none" stroke="${corA}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C * pc} ${C}" transform="rotate(-90 52 52)"/><text x="52" y="57" text-anchor="middle" font-size="18" font-weight="700" fill="currentColor">${Math.round(c.kcal / m.kcal * 100)}%</text></svg>
+      <div><div class="big">${fmtN(c.kcal)} <small style="display:inline">de ${fmtN(m.kcal)} kcal</small></div><small>${falta >= 0 ? `Faltam <b style="color:var(--ink)">${fmtN(falta)} kcal</b> para a meta de hoje` : `Você passou <b style="color:#f87171">${fmtN(-falta)} kcal</b> da meta`}</small></div></div>
+      <div style="margin-top:12px;font-size:14px">Proteína: <b>${fmtKg(c.prot)} g</b> de ${m.prot} g<div class="barra"><i style="width:${Math.min(100, c.prot / m.prot * 100)}%;background:#60a5fa"></i></div></div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px;font-size:12px;color:var(--mut)">${REFS.map(([k, n, f]) => { const v = c.L.filter(x => x.ref === k).reduce((a, x) => a + x.kcal, 0); return `<div>${n.split(' ')[0]}<div class="barra"><i style="width:${Math.min(100, v / (m.kcal * f) * 100)}%;background:#a78bfa"></i></div>${fmtN(v)}/${fmtN(m.kcal * f)}</div>`; }).join('')}</div>`;
+  }
+  renderAgua();
+  $('refeicoes').innerHTML = REFS.map(([k, n]) => { const L = c.L.map((x, i) => ({ ...x, i })).filter(x => x.ref === k); const tot = L.reduce((a, x) => a + x.kcal, 0);
+    return `<div class="refb"><h3>${n}<small>${fmtN(tot)} kcal</small></h3>${L.length ? L.map(x => `<div class="item"><span>${x.nome}<br><small>${x.qtd !== 1 ? fmtKg(x.qtd) + ' × ' : ''}${x.porcao || ''}</small></span><small>${fmtN(x.kcal)} kcal${x.prot ? ' · ' + fmtKg(x.prot) + ' g prot.' : ''}</small><button data-del="${x.i}" aria-label="Remover ${x.nome}">✕</button></div>`).join('') : '<small class="nota">Nada registrado ainda.</small>'}</div>`; }).join('');
+  const hr = new Date().getHours(); if (!$('aRef').dataset.mexeu) $('aRef').value = hr < 10 ? 'cafe' : hr < 15 ? 'almoco' : hr < 18 ? 'lanche' : 'jantar';
+}
+function addComida(ref, nome, qtd, kcal, prot, porcao) {
+  const D = diario(); (D[diaSel] = D[diaSel] || []).push({ ref, nome, qtd, kcal: Math.round(kcal), prot: Math.round((prot || 0) * 10) / 10, porcao });
+  const dias = Object.keys(D).sort(); while (dias.length > 120) delete D[dias.shift()];
+  save(); renderComida();
+}
+$('alimentos').innerHTML = FOODS.map(f => `<option value="${f.n}">${f.p} · ${f.k} kcal</option>`).join('');
+const preencher = () => { const f = FOOD[$('aNome').value.trim()], q = parseFloat($('aQtd').value) || 1;
+  if (f) { $('aKcal').value = Math.round(f.k * q); $('aProt').value = Math.round(f.pr * q * 10) / 10; $('aPorc').textContent = `1 porção = ${f.p}`; } else $('aPorc').textContent = 'Alimento fora da lista: informe as calorias (veja na embalagem).'; };
+$('aNome').addEventListener('change', preencher); $('aNome').addEventListener('input', () => { if (FOOD[$('aNome').value.trim()]) preencher(); });
+$('aQtd').addEventListener('input', () => { if (FOOD[$('aNome').value.trim()]) preencher(); });
+$('aRef').addEventListener('change', () => $('aRef').dataset.mexeu = '1');
+$('addForm').addEventListener('submit', ev => { ev.preventDefault(); const nome = $('aNome').value.trim(), f = FOOD[nome], q = parseFloat($('aQtd').value) || 1;
+  addComida($('aRef').value, nome, q, parseFloat($('aKcal').value) || 0, parseFloat($('aProt').value) || 0, f ? f.p : '');
+  $('aNome').value = ''; $('aKcal').value = ''; $('aProt').value = ''; $('aQtd').value = 1; $('aPorc').textContent = ''; toast('Adicionado'); });
+$('refeicoes').addEventListener('click', ev => { const b = ev.target.closest('[data-del]'); if (!b) return; diario()[diaSel].splice(+b.dataset.del, 1); save(); renderComida(); });
+$('dAnt').addEventListener('click', () => { const d = new Date(diaSel + 'T12:00:00'); d.setDate(d.getDate() - 1); diaSel = iso(d); renderComida(); });
+$('dProx').addEventListener('click', () => { if (diaSel >= hoje()) return; const d = new Date(diaSel + 'T12:00:00'); d.setDate(d.getDate() + 1); diaSel = iso(d); renderComida(); });
+// cardápio sugerido: 3 opções por refeição, porções ajustadas à meta
+const CARD = {
+  cafe: [[['Pão francês', 1], ['Ovo mexido', 1], ['Banana', 1], ['Café sem açúcar', 1]], [['Tapioca', 1], ['Queijo minas frescal', 1], ['Ovo cozido', 1], ['Mamão', 1]], [['Aveia em flocos', 1], ['Iogurte natural', 1], ['Banana', 1], ['Pasta de amendoim', 1]]],
+  almoco: [[['Arroz branco cozido', 1.5], ['Feijão carioca cozido', 1], ['Peito de frango grelhado', 1.5], ['Salada de folhas', 1], ['Azeite', .5]], [['Arroz integral cozido', 1.5], ['Feijão preto cozido', 1], ['Carne (patinho) grelhada', 1], ['Legumes refogados', 1]], [['Batata-doce cozida', 1.5], ['Tilápia grelhada', 1.5], ['Brócolis cozido', 1], ['Salada de folhas', 1], ['Azeite', .5]]],
+  lanche: [[['Iogurte natural', 1], ['Granola', 1], ['Morango', 1]], [['Pão integral', 1], ['Peito de peru', 1], ['Queijo minas frescal', 1]], [['Whey protein', 1], ['Banana', 1]]],
+  jantar: [[['Omelete simples', 1], ['Salada de folhas', 1], ['Pão integral', 1]], [['Arroz branco cozido', 1], ['Feijão carioca cozido', 1], ['Carne moída refogada', 1], ['Legumes refogados', 1]], [['Cuscuz de milho', 1], ['Ovo cozido', 2], ['Salada de folhas', 1], ['Tomate', 1]]],
+};
+const AJUSTA = new Set(['carbo', 'leg', 'fruta']);
+function opcao(itens, alvo) {
+  // ajusta todas as porções juntas (proporção do prato se mantém), sem exagerar em nenhum item
+  const base = itens.reduce((a, [n, q]) => a + FOOD[n].k * q, 0);
+  const fator = Math.min(1.8, Math.max(.6, alvo / base));
+  return itens.map(([n, q]) => { const f = FOOD[n]; const livre = f.c === 'veg' || f.c === 'beb'; const qq = livre ? q : Math.max(.5, Math.round(q * fator * 2) / 2); return { n, q: qq, f, kcal: f.k * qq, prot: f.pr * qq }; });
+}
+function renderCard() {
+  const m = metaDia();
+  $('cardIntro').innerHTML = m ? `Cardápio montado para <b>${fmtN(m.kcal)} kcal</b> e cerca de <b>${m.prot} g de proteína</b> por dia (${m.txt}). Escolha uma opção em cada refeição; toque em "Comi isso" para lançar no diário.` : 'Preencha seus dados em <a href="#perfil" style="color:var(--ink)">Meus dados</a> para o cardápio ser ajustado à sua meta. Abaixo, as porções são para uma dieta de 2.000 kcal.';
+  const total = m ? m.kcal : 2000;
+  $('cardapio').innerHTML = REFS.map(([k, n, f]) => `<h3 class="refT">${n} <small style="font:400 14px Archivo,sans-serif;color:var(--mut)">cerca de ${fmtN(total * f)} kcal</small></h3>` + CARD[k].map((itens, j) => {
+    const o = opcao(itens, total * f), kc = o.reduce((a, x) => a + x.kcal, 0), pr = o.reduce((a, x) => a + x.prot, 0);
+    return `<div class="opc"><h4>Opção ${j + 1}<small>${fmtN(kc)} kcal · ${Math.round(pr)} g prot.</small></h4><ul>${o.map(x => `<li>${x.n} <small>— ${x.q !== 1 ? fmtKg(x.q) + ' × ' : ''}${x.f.p}</small></li>`).join('')}</ul><button data-comi="${k}:${j}">Comi isso</button></div>`; }).join('')).join('');
+}
+$('cardapio').addEventListener('click', ev => { const b = ev.target.closest('[data-comi]'); if (!b) return; const [k, j] = b.dataset.comi.split(':'); const m = metaDia(), total = m ? m.kcal : 2000, f = REFS.find(r => r[0] === k)[2];
+  diaSel = hoje(); opcao(CARD[k][+j], total * f).forEach(x => { const D = diario(); (D[diaSel] = D[diaSel] || []).push({ ref: k, nome: x.n, qtd: x.q, kcal: Math.round(x.kcal), prot: Math.round(x.prot * 10) / 10, porcao: x.f.p }); });
+  save(); toast('Lançado no diário de hoje'); });
+$('tDia').addEventListener('click', () => { $('tDia').classList.add('on'); $('tCard').classList.remove('on'); $('painelDia').hidden = false; $('painelCard').hidden = true; renderComida(); });
+$('tCard').addEventListener('click', () => { $('tCard').classList.add('on'); $('tDia').classList.remove('on'); $('painelDia').hidden = true; $('painelCard').hidden = false; renderCard(); });
+$('comBack').addEventListener('click', () => location.hash = '');
+
+// ---- água: meta do dia e ritmo até a hora de dormir ----
+const aguaCfg = () => { st.agua = st.agua || { dormir: 23, acordar: 7, dias: {} }; st.agua.dias = st.agua.dias || {}; return st.agua; };
+function metaAgua() { const p = st.perfil; const base = p && p.peso ? p.peso * 35 : 2500; return Math.round((base + 500) / 50) * 50; } // 35 ml/kg + 500 ml pelo treino
+function renderAgua() {
+  const A = aguaCfg(), d = diaSel || hoje(), tom = A.dias[d] || 0, meta = metaAgua(), falta = Math.max(0, meta - tom);
+  const agora = new Date(), h = agora.getHours() + agora.getMinutes() / 60, ehHoje = d === hoje();
+  const ac = A.acordar, dor = A.dormir > ac ? A.dormir : A.dormir + 24, hh = h < ac ? h + 24 : h;
+  const frac = Math.min(1, Math.max(0, (hh - ac) / (dor - ac))), devia = Math.round(meta * frac / 50) * 50;
+  const horasRest = Math.max(0, dor - hh);
+  let ritmo = '';
+  const porHora = horasRest > .25 ? falta / horasRest : Infinity;
+  if (ehHoje && falta > 0 && porHora > 500) ritmo = `Faltam <b>${fmtN(falta)} ml</b>. Não tente tomar tudo de uma vez: beba no máximo uns <b>500 ml por hora</b>, aos goles, e compense amanhã começando cedo.`;
+  else if (ehHoje && falta > 0) ritmo = horasRest > .25 ? `Faltam <b>${fmtN(falta)} ml</b> até as ${String(A.dormir).padStart(2, '0')}h: cerca de <b>${fmtN(Math.ceil(falta / horasRest / 50) * 50)} ml por hora</b> (${Math.ceil(falta / horasRest / 250 * 10) / 10} copo${falta / horasRest > 250 ? 's' : ''} de 250 ml).` : `Faltam <b>${fmtN(falta)} ml</b> e já está perto da hora de dormir. Beba um pouco agora e compense amanhã cedo.`;
+  else if (falta <= 0) ritmo = '<b style="color:#4ade80">Meta de água batida! 💧</b>';
+  else ritmo = `Faltaram ${fmtN(falta)} ml neste dia.`;
+  const atraso = ehHoje && tom < devia - 250 ? `<br><small>Pelo horário, o ideal era já ter tomado uns ${fmtN(devia)} ml.</small>` : '';
+  const pc = Math.min(1, tom / meta);
+  const opt = (sel, a, b) => Array.from({ length: b - a + 1 }, (_, k) => a + k).map(x => `<option value="${x % 24}" ${x % 24 === sel ? 'selected' : ''}>${String(x % 24).padStart(2, '0')}h</option>`).join('');
+  $('aguaBox').innerHTML = `<h3>Água <small>meta: ${fmtN(meta)} ml${st.perfil && st.perfil.peso ? ' (35 ml por kg + 500 ml pelo treino)' : ' (preencha seu peso para ajustar)'}</small></h3>
+    <div class="gota"><svg width="64" height="84" viewBox="0 0 64 84" role="img" aria-label="${fmtN(tom)} de ${fmtN(meta)} ml"><defs><clipPath id="cg"><path d="M32 4 C32 4 6 36 6 54 a26 26 0 0 0 52 0 C58 36 32 4 32 4z"/></clipPath></defs>
+      <path d="M32 4 C32 4 6 36 6 54 a26 26 0 0 0 52 0 C58 36 32 4 32 4z" fill="#1b2a3a"/><rect x="0" y="${84 - 80 * pc}" width="64" height="84" fill="#38bdf8" clip-path="url(#cg)"/>
+      <path d="M32 4 C32 4 6 36 6 54 a26 26 0 0 0 52 0 C58 36 32 4 32 4z" fill="none" stroke="#38bdf8" stroke-width="2"/></svg>
+      <div><div class="big" style="font-family:'Barlow Condensed';font-size:32px;line-height:1">${fmtN(tom)} <small style="display:inline;color:var(--mut);font:400 14px Archivo,sans-serif">de ${fmtN(meta)} ml</small></div>
+      <div class="barra" style="width:200px;max-width:100%"><i style="width:${pc * 100}%;background:#38bdf8"></i></div><small style="color:var(--mut);font-size:13px;line-height:1.45;display:block">${ritmo}${atraso}</small></div></div>
+    <div class="copos"><button data-ml="200">+ 200 ml</button><button data-ml="300">+ 300 ml</button><button data-ml="500">+ 500 ml</button><button data-ml="-200" class="menos">− 200</button></div>
+    <div style="margin-top:10px;font-size:13px;color:var(--mut);display:flex;gap:10px;align-items:center;flex-wrap:wrap">Acordo às <select id="hAc" aria-label="Hora que acorda">${opt(A.acordar, 4, 12)}</select> e durmo às <select id="hDo" aria-label="Hora que dorme">${opt(A.dormir, 19, 27)}</select></div>`;
+}
+$('aguaBox').addEventListener('click', ev => { const b = ev.target.closest('[data-ml]'); if (!b) return; const A = aguaCfg(), d = diaSel || hoje(); A.dias[d] = Math.max(0, (A.dias[d] || 0) + +b.dataset.ml);
+  const ks = Object.keys(A.dias).sort(); while (ks.length > 120) delete A.dias[ks.shift()]; save(); renderAgua(); });
+$('aguaBox').addEventListener('change', ev => { const A = aguaCfg(); if (ev.target.id === 'hAc') A.acordar = +ev.target.value; if (ev.target.id === 'hDo') A.dormir = +ev.target.value; save(); renderAgua(); });
+
+// ---- aeróbico na esteira: meta de calorias conforme a situação da pessoa ----
+const aerDados = () => { st.aer = st.aer || {}; return st.aer; };
+const esteira = () => { st.esteira = st.esteira || { vel: 5.5, inc: 6 }; return st.esteira; };
+function kcalMin(vel, inc, peso) { // equações do ACSM (caminhada até 7,5 km/h; acima, corrida)
+  const S = vel * 1000 / 60, G = inc / 100;
+  const vo2 = vel <= 7.5 ? .1 * S + 1.8 * S * G + 3.5 : .2 * S + .9 * S * G + 3.5;
+  return vo2 * peso / 1000 * 5;
+}
+function metaAer() {
+  const p = st.perfil || {}, o = p.obj || 'manter', bf = bfDe(p), alto = bf && bf > (p.sexo === 'f' ? 32 : 25);
+  if (o === 'perder') return alto ? { kcal: 400, txt: 'Você está com gordura acima do ideal: queimar uns 400 kcal na esteira por dia, junto com a dieta, acelera a definição.' }
+                                  : { kcal: 300, txt: 'Para secar e ficar definido: uns 300 kcal na esteira por dia, junto com a dieta.' };
+  if (o === 'ganhar') return { kcal: 150, txt: 'Para ganhar músculo seco: pouco aeróbico (uns 150 kcal), só para o coração e para não acumular gordura.' };
+  return { kcal: 220, txt: 'Para manter e cuidar do coração: uns 220 kcal na esteira por dia.' };
+}
+const aerHoje = d => (aerDados()[d] || []).reduce((a, x) => a + x.min, 0);
+const aerKcal = d => (aerDados()[d] || []).reduce((a, x) => a + (x.kcal || 0), 0);
+function renderAer() {
+  const m = metaAer(), d = hoje(), E = esteira(), peso = (st.perfil || {}).peso || 75, L = aerDados()[d] || [];
+  const feito = aerKcal(d), falta = Math.max(0, m.kcal - feito), km = kcalMin(E.vel, E.inc, peso), minFalta = Math.ceil(falta / km);
+  const pc = Math.min(1, feito / m.kcal), R = 42, C = 2 * Math.PI * R;
+  $('aerBox').innerHTML = `<h3>Meta de hoje na esteira <small>${m.txt}</small></h3><div class="ring"><svg width="104" height="104" viewBox="0 0 104 104" role="img" aria-label="${fmtN(feito)} de ${m.kcal} kcal"><circle cx="52" cy="52" r="${R}" fill="none" stroke="#2b2e35" stroke-width="12"/><circle cx="52" cy="52" r="${R}" fill="none" stroke="#fb923c" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C * pc} ${C}" transform="rotate(-90 52 52)"/><text x="52" y="57" text-anchor="middle" font-size="18" font-weight="700" fill="currentColor">${Math.round(pc * 100)}%</text></svg>
+    <div><div class="big">${fmtN(feito)} <small style="display:inline">de ${m.kcal} kcal</small></div><small>${falta ? `Faltam <b style="color:var(--ink)">${fmtN(falta)} kcal</b>: cerca de <b style="color:var(--ink)">${minFalta} min</b> a ${fmtKg(E.vel)} km/h com ${fmtKg(E.inc)}% de inclinação` : '<b style="color:#4ade80">Meta de esteira de hoje batida! 🔥</b>'}${!st.perfil ? '<br>Preencha seus dados para a meta seguir o seu peso e objetivo.' : ''}</small></div></div>
+    <h3 style="margin-top:14px">Como queimar ${m.kcal} kcal hoje <small>escolha um jeito; o tempo é para a meta do dia inteira</small></h3>
+    ${[['Caminhada inclinada', 'melhor para secar sem perder músculo', 5.5, 8], ['Caminhada rápida', 'mais leve para as articulações', 6, 3], ['Trote leve', 'mais rápido, exige mais condicionamento', 8, 1]].map(([n, dsc, v, i]) => {
+      const mins = Math.ceil(m.kcal / kcalMin(v, i, peso)); const sel = E.vel === v && E.inc === i;
+      return `<div class="item"><span><b>${n}</b><br><small>${fmtKg(v)} km/h · ${i}% de inclinação — ${dsc}</small></span><small style="text-align:right"><b style="color:var(--ink);font-size:16px">${mins} min</b></small><button data-plano="${v}:${i}" aria-label="Usar ${n}" style="width:auto;padding:0 10px;${sel ? 'border-color:#fb923c;color:#fb923c' : ''}">${sel ? '✓' : 'Usar'}</button></div>`; }).join('')}`;
+  $('aerTipos').innerHTML = `<div class="esteira"><label>Velocidade<span><button data-ev="-0.5" aria-label="Menos velocidade">−</button><b>${fmtKg(E.vel)}</b> km/h<button data-ev="0.5" aria-label="Mais velocidade">+</button></span></label>
+    <label>Inclinação<span><button data-ei="-1" aria-label="Menos inclinação">−</button><b>${fmtKg(E.inc)}</b> %<button data-ei="1" aria-label="Mais inclinação">+</button></span></label>
+    <small class="nota">Com essa regulagem você gasta cerca de <b style="color:var(--ink)">${fmtKg(km)} kcal por minuto</b>. Boa opção para queimar gordura sem perder músculo: caminhada rápida (5 a 6 km/h) com 6 a 10% de inclinação.</small></div>`;
+  $('aerLista').innerHTML = L.length ? L.map((x, i) => `<div class="item"><span>Esteira ${fmtKg(x.vel)} km/h · ${fmtKg(x.inc)}%</span><small>${x.min} min · ${fmtN(x.kcal)} kcal</small><button data-adel="${i}" aria-label="Remover">✕</button></div>`).join('') : '<small class="nota">Regule a esteira acima e toque nos minutos que você fez.</small>';
+  const [s0] = periodo('sem', 0); let tot = 0, totM = 0; const SEM = ['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+  const cols = SEM.map((n, k) => { const x = new Date(s0); x.setDate(s0.getDate() + k); const v = aerKcal(iso(x)); tot += v; totM += aerHoje(iso(x)); return { n, v, hoje: iso(x) === d }; });
+  const mx = Math.max(m.kcal, ...cols.map(c => c.v));
+  $('aerSem').innerHTML = `<svg viewBox="0 0 340 130" width="100%" role="img" aria-label="Calorias na esteira na semana">${cols.map((c, k) => { const h = c.v / mx * 90, X = 12 + k * 46; return `<rect x="${X}" y="${110 - h}" width="30" height="${Math.max(h, c.v ? 2 : 0)}" rx="4" fill="${c.hoje ? '#fb923c' : '#fdba74'}"/>${c.v ? `<text x="${X + 15}" y="${104 - h}" text-anchor="middle" font-size="11" fill="#a1a1aa">${fmtN(c.v)}</text>` : ''}<text x="${X + 15}" y="126" text-anchor="middle" font-size="11" fill="#a1a1aa">${c.n}</text>`; }).join('')}<line x1="8" x2="336" y1="${110 - m.kcal / mx * 90}" y2="${110 - m.kcal / mx * 90}" stroke="#fb923c" stroke-dasharray="4 4"/></svg>
+    <p style="margin:6px 0 0;font-size:14px">Semana: <b>${fmtN(tot)} kcal</b> queimadas em <b>${totM} min</b> de esteira. A linha tracejada é a sua meta diária.</p>`;
+}
+$('aerBox').addEventListener('click', ev => { const b = ev.target.closest('[data-plano]'); if (!b) return; const [v, i] = b.dataset.plano.split(':').map(Number); const E = esteira(); E.vel = v; E.inc = i; save(); renderAer(); });
+$('aerTipos').addEventListener('click', ev => { const E = esteira(), b = ev.target.closest('[data-ev],[data-ei]'); if (!b) return;
+  if (b.dataset.ev) E.vel = Math.min(16, Math.max(2, E.vel + +b.dataset.ev)); else E.inc = Math.min(15, Math.max(0, E.inc + +b.dataset.ei)); save(); renderAer(); });
+$('aerMin').addEventListener('click', ev => { const b = ev.target.closest('[data-min]'); if (!b) return; const D = aerDados(), d = hoje(), L = (D[d] = D[d] || []), v = +b.dataset.min, E = esteira(), peso = (st.perfil || {}).peso || 75;
+  const ult = L[L.length - 1];
+  if (v > 0) { if (ult && ult.vel === E.vel && ult.inc === E.inc) ult.min += v; else L.push({ vel: E.vel, inc: E.inc, min: v }); }
+  else if (ult) { ult.min += v; if (ult.min <= 0) L.pop(); }
+  L.forEach(x => x.kcal = kcalMin(x.vel, x.inc, peso) * x.min);
+  const ks = Object.keys(D).sort(); while (ks.length > 120) delete D[ks.shift()]; save(); renderAer(); });
+$('aerLista').addEventListener('click', ev => { const b = ev.target.closest('[data-adel]'); if (!b) return; aerDados()[hoje()].splice(+b.dataset.adel, 1); save(); renderAer(); });
+$('aerBack').addEventListener('click', () => location.hash = '');
+// ---- tela "Minha evolução": relatórios da semana e do mês ----
+let pTipo = 'sem', pOff = 0;
+const dia = d => { const x = new Date(d + 'T12:00:00'); return x; };
+const iso = x => new Date(x.getTime() - x.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+function periodo(tipo, off) {
+  const h = new Date(); h.setHours(12, 0, 0, 0);
+  if (tipo === 'sem') { const s = new Date(h); s.setDate(h.getDate() - ((h.getDay() + 6) % 7) + 7 * off); const e = new Date(s); e.setDate(s.getDate() + 6); return [s, e]; }
+  const s = new Date(h.getFullYear(), h.getMonth() + off, 1, 12); const e = new Date(h.getFullYear(), h.getMonth() + off + 1, 0, 12); return [s, e];
+}
+const nomeEx = {}; DATA.forEach(m => m.ex.forEach(e => nomeEx[e.id] = { n: e.n, s: parseInt(e.s) || 3, c: m.c }));
+function registros(s, e) {
+  const a = iso(s), b = iso(e), out = [];
+  for (const [id, c] of Object.entries(st.carga || {})) for (const r of c.hist || []) if (r.d >= a && r.d <= b) out.push({ id, ...r });
+  return out;
+}
+const vol = r => (r.kg || 0) * (r.reps || 0) * (r.sets || (nomeEx[r.id] || {}).s || 3);
+const fmtN = v => Math.round(v).toLocaleString('pt-BR');
+function renderEvo() {
+  $('pSem').classList.toggle('on', pTipo === 'sem'); $('pMes').classList.toggle('on', pTipo === 'mes');
+  const [s, e] = periodo(pTipo, pOff), [ps, pe] = periodo(pTipo, pOff - 1);
+  const MES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  $('pTit').textContent = pTipo === 'sem' ? `Semana de ${fmtData(iso(s))} a ${fmtData(iso(e))}` : `${MES[s.getMonth()]} de ${s.getFullYear()}`;
+  const fechado = iso(e) < hoje();
+  $('pSt').textContent = fechado ? '✓ Relatório fechado' : pTipo === 'sem' ? `Em andamento · fecha no domingo (${fmtData(iso(e))})` : `Em andamento · fecha em ${fmtData(iso(e))}`;
+  $('pProx').disabled = pOff >= 0;
+  const R = registros(s, e), P = registros(ps, pe);
+  const dias = new Set(R.map(r => r.d)).size, V = R.reduce((a, r) => a + vol(r), 0), VP = P.reduce((a, r) => a + vol(r), 0);
+  const reps = R.reduce((a, r) => a + (r.reps || 0) * (r.sets || (nomeEx[r.id] || {}).s || 3), 0);
+  const maior = R.reduce((a, r) => (r.kg || 0) > a.kg ? { kg: r.kg, id: r.id } : a, { kg: 0, id: null });
+  const pct = VP ? Math.round((V - VP) / VP * 100) : null;
+  const tagPct = pct == null ? '' : `<i style="color:${pct >= 0 ? '#4ade80' : '#f87171'}">${pct >= 0 ? '▲ +' : '▼ '}${pct}% vs ${pTipo === 'sem' ? 'semana' : 'mês'} anterior</i>`;
+  $('kpis').innerHTML = `<div class="kpi"><small>Dias treinados</small><b>${dias}</b></div>
+    <div class="kpi"><small>Volume total</small><b>${fmtN(V)} kg</b>${tagPct}</div>
+    <div class="kpi"><small>Repetições feitas</small><b>${fmtN(reps)}</b></div>
+    ${(() => { const ds = Object.keys(st.aer || {}).filter(d => d >= iso(s) && d <= iso(e)); const mins = ds.reduce((a, d) => a + aerHoje(d), 0); const kc = ds.reduce((a, d) => a + aerKcal(d), 0); return mins ? `<div class="kpi" style="grid-column:1/-1"><small>Esteira no período</small><b>${fmtN(kc)} kcal</b><small>${mins} min</small></div>` : ''; })()}
+    ${(() => { const ds = Object.keys(st.comida || {}).filter(d => d >= iso(s) && d <= iso(e) && st.comida[d].length); if (!ds.length) return ''; const md = ds.reduce((a, d) => a + comidoEm(d).kcal, 0) / ds.length, mt = metaDia(); return `<div class="kpi" style="grid-column:1/-1"><small>Média de calorias por dia (${ds.length} dia${ds.length > 1 ? 's' : ''} registrados)</small><b>${fmtN(md)} kcal</b>${mt ? `<small>meta: ${fmtN(mt.kcal)} kcal</small>` : ''}</div>`; })()}
+    <div class="kpi"><small>Maior carga</small><b>${maior.id ? fmtKg(maior.kg) + ' kg' : '—'}</b>${maior.id ? `<small>${nomeEx[maior.id].n}</small>` : ''}</div>`;
+
+  // corpo: primeiro e último registro dentro do período (ou o último antes dele como ponto de partida)
+  {
+    const H = corpoHist(), a = iso(s), b = iso(e);
+    const dentro = H.filter(r => r.d >= a && r.d <= b), antes = H.filter(r => r.d < a);
+    const ini = antes.length ? antes[antes.length - 1] : dentro[0], fim = dentro[dentro.length - 1];
+    let html;
+    if (!fim || !ini || ini === fim && !antes.length) {
+      html = `<p class="vazio">${fim ? 'Você tem 1 registro neste período. ' : ''}Registre seu peso (e, se quiser, as medidas) em <a href="#perfil" style="color:var(--ink)">Meus dados</a> pelo menos no começo e no fim da ${pTipo === 'sem' ? 'semana' : 'mês'} para ver a comparação.</p>`;
+    } else {
+      const dp = fim.peso - ini.peso, temBf = ini.bf && fim.bf;
+      const gIni = temBf ? ini.peso * ini.bf / 100 : null, gFim = temBf ? fim.peso * fim.bf / 100 : null;
+      const mIni = temBf ? ini.peso - gIni : null, mFim = temBf ? fim.peso - gFim : null;
+      const cor = (v, bom) => `<i style="color:${v === 0 ? 'var(--mut)' : (v > 0) === bom ? '#4ade80' : '#f87171'}">${v > 0 ? '+' : ''}${fmtKg(v)} kg</i>`;
+      const pts = [ini, ...dentro.filter(r => r !== ini)];
+      let svg = '';
+      if (pts.length > 1) { const W = 300, Hh = 60, mx = Math.max(...pts.map(x => x.peso)), mn = Math.min(...pts.map(x => x.peso)), rg = mx - mn || 1;
+        const P2 = pts.map((x, k) => [10 + k * (W - 20) / (pts.length - 1), Hh - 10 - (x.peso - mn) / rg * (Hh - 20)]);
+        svg = `<svg viewBox="0 0 ${W} ${Hh}" width="100%" aria-hidden="true"><polyline points="${P2.map(q => q.join(',')).join(' ')}" fill="none" stroke="#d7ff3a" stroke-width="2.5"/>${P2.map((q, k) => `<circle cx="${q[0]}" cy="${q[1]}" r="3" fill="#d7ff3a"><title>${fmtData(pts[k].d)}: ${fmtKg(pts[k].peso)} kg</title></circle>`).join('')}</svg>`; }
+      html = `<div class="kpis"><div class="kpi"><small>Peso</small><b>${fmtKg(fim.peso)} kg</b>${cor(dp, null) .replace(/color:[^"]+/, 'color:var(--ink)')}<small>de ${fmtKg(ini.peso)} kg em ${fmtData(ini.d)}</small></div>
+        <div class="kpi"><small>Gordura</small><b>${temBf ? fmtKg(fim.bf) + '%' : '—'}</b>${temBf ? cor(gFim - gIni, false) : '<small>registre as medidas</small>'}</div>
+        <div class="kpi"><small>Massa magra (músculo, ossos, água)</small><b>${temBf ? fmtKg(mFim) + ' kg' : '—'}</b>${temBf ? cor(mFim - mIni, true) : ''}</div>
+        <div class="kpi"><small>Cintura</small><b>${fim.cin ? fmtKg(fim.cin) + ' cm' : '—'}</b>${fim.cin && ini.cin ? `<i style="color:${fim.cin <= ini.cin ? '#4ade80' : '#f87171'}">${fim.cin - ini.cin > 0 ? '+' : ''}${fmtKg(fim.cin - ini.cin)} cm</i>` : ''}</div></div>${svg}
+        <p class="nota">${temBf ? 'Gordura e massa magra são estimativas feitas a partir das suas medidas (ou da balança). Pequenas variações de uma semana podem ser só água; o mais confiável é olhar a tendência do mês.' : 'Para ver quanto você ganhou de músculo e perdeu de gordura, registre também cintura e pescoço (ou o % de gordura da balança) em Meus dados.'}</p>`;
+    }
+    $('corpoEvo').innerHTML = html;
+  }
+  // gráfico de barras: volume por dia
+  const ndias = Math.round((e - s) / 864e5) + 1, porDia = [];
+  for (let k = 0; k < ndias; k++) { const d = new Date(s); d.setDate(s.getDate() + k); const di = iso(d); porDia.push({ d: di, v: R.filter(r => r.d === di).reduce((a, r) => a + vol(r), 0) }); }
+  const W = 340, H = 150, mx = Math.max(1, ...porDia.map(x => x.v)), bw = (W - 20) / ndias;
+  const SEM = ['D','S','T','Q','Q','S','S'];
+  const bars = porDia.map((x, k) => { const h = x.v / mx * (H - 34), X = 10 + k * bw; const lab = pTipo === 'sem' ? SEM[dia(x.d).getDay()] : ((k + 1) % 5 === 1 || ndias - k === 1 ? String(k + 1) : '');
+    return `<rect x="${X + bw * .15}" y="${H - 20 - h}" width="${bw * .7}" height="${Math.max(h, x.v ? 2 : 0)}" rx="3" fill="${x.d === hoje() ? '#d7ff3a' : '#60a5fa'}"><title>${fmtData(x.d)}: ${fmtN(x.v)} kg</title></rect>
+      ${pTipo === 'sem' && x.v ? `<text x="${X + bw / 2}" y="${H - 24 - h}" text-anchor="middle" font-size="10" fill="#a1a1aa">${fmtN(x.v)}</text>` : ''}
+      <text x="${X + bw / 2}" y="${H - 5}" text-anchor="middle" font-size="11" fill="#a1a1aa">${lab}</text>`; }).join('');
+  $('chVol').innerHTML = V ? `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Volume por dia">${bars}</svg>` : '<p class="vazio">Nenhum treino registrado neste período. Durante o treino, anote a carga e as repetições de cada exercício e marque as séries: o gráfico se monta sozinho.</p>';
+  // exercícios: carga e repetições do primeiro ao último registro do período
+  const porEx = {}; R.sort((a, b) => a.d < b.d ? -1 : 1).forEach(r => (porEx[r.id] = porEx[r.id] || []).push(r));
+  const linhas = Object.entries(porEx).map(([id, rs]) => {
+    const a = rs[0], b = rs[rs.length - 1], dk = (b.kg || 0) - (a.kg || 0), dr = (b.reps || 0) - (a.reps || 0);
+    const sinal = (v, u) => v > 0 ? `<span style="color:#4ade80">+${u === 'kg' ? fmtKg(v) : v} ${u}</span>` : v < 0 ? `<span style="color:#f87171">${u === 'kg' ? fmtKg(v) : v} ${u}</span>` : '';
+    let svg = '';
+    if (rs.length > 1) { const w = 90, h = 30, mxk = Math.max(...rs.map(x => x.kg || 0)), mnk = Math.min(...rs.map(x => x.kg || 0)), rg = mxk - mnk || 1;
+      const pts = rs.map((x, k) => `${4 + k * (w - 8) / (rs.length - 1)},${h - 4 - ((x.kg || 0) - mnk) / rg * (h - 8)}`).join(' ');
+      svg = `<svg width="${w}" height="${h}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${nomeEx[id].c}" stroke-width="2.5" stroke-linejoin="round"/></svg>`; }
+    return `<div class="exr"><b>${nomeEx[id] ? nomeEx[id].n : id}</b>${svg}<small>${fmtKg(a.kg || 0)} kg × ${a.reps || 0} → <b style="color:var(--ink)">${fmtKg(b.kg || 0)} kg × ${b.reps || 0}</b> ${sinal(dk, 'kg')} ${sinal(dr, 'rep')} · ${rs.length} dia${rs.length > 1 ? 's' : ''}</small></div>`;
+  }).join('');
+  $('exEvo').innerHTML = linhas || '<p class="vazio">Os exercícios que você registrar aparecem aqui, com a carga e as repetições do começo ao fim do período.</p>';
+}
+$('evoBack').addEventListener('click', () => location.hash = '');
+$('pSem').addEventListener('click', () => { pTipo = 'sem'; pOff = 0; renderEvo(); });
+$('pMes').addEventListener('click', () => { pTipo = 'mes'; pOff = 0; renderEvo(); });
+$('pAnt').addEventListener('click', () => { pOff--; renderEvo(); });
+$('pProx').addEventListener('click', () => { if (pOff < 0) { pOff++; renderEvo(); } });
 const route = () => { $('fin').hidden = true; show(location.hash.slice(1)); };
 addEventListener('hashchange', route);
 const start = d => { if (d && d.done) st = Object.assign(st, d); route(); };

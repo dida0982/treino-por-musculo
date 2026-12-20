@@ -32,6 +32,16 @@ A pessoa escolhe o músculo, segue os exercícios em sequência até o fim e toc
 - **Pegada certa em cada exercício:** a posição da mão muda qual parte do músculo trabalha, então o app mostra pegada supinada, pronada, neutra, aberta ou fechada conforme o exercício. Os pesos ficam firmes na mão, com o dedão fechado sobre a barra.
 - **Aparelhos desenhados:** banco, leg press, hack, cabos com polia, corda, puxador em V, barra fixa, mesa flexora e outros.
 - **Foto real:** para cada exercício também há fotos reais de início e fim do movimento.
+- **Carga e repetições salvas:** em cada exercício a pessoa ajusta o peso (kg) e as repetições com − e +. Tudo fica salvo no aparelho, com histórico e um mini gráfico da evolução.
+- **Sugestão de carga:** com peso, altura, sexo e tempo de treino, o app sugere uma carga inicial para cada exercício (botão "Usar").
+- **Minha evolução:** relatórios da semana (fecha no domingo) e do mês, com dias treinados, volume (carga × repetições × séries), repetições, maior carga, comparação com o período anterior, evolução de cada exercício e o corpo da pessoa no período: peso, % de gordura, massa magra e cintura.
+- **Meus dados:** idade, peso, altura, objetivo (perder gordura, manter ou ganhar músculo seco), dias de treino e medidas com fita métrica. O app estima IMC, % de gordura (método da Marinha dos EUA ou balança de bioimpedância) e massa magra.
+- **Alimentação e água:**
+  - Meta diária de calorias e proteína calculada pela idade, peso, altura, sexo, treinos e objetivo (fórmula de Mifflin-St Jeor).
+  - Diário: a pessoa anota o que comeu em cada refeição, escolhendo entre alimentos comuns ou digitando as calorias. Um gráfico mostra quanto já comeu e quanto falta no dia.
+  - Cardápio sugerido: 3 opções de café da manhã, almoço, lanche e jantar, com porções ajustadas à meta.
+  - Água: meta em ml pelo peso, botões de copo e quanto falta até a hora de dormir, no ritmo seguro.
+- **Esteira:** meta de calorias para queimar na esteira de acordo com o objetivo e a gordura da pessoa, com a velocidade, a inclinação e o tempo necessários (fórmulas do ACSM) e o gráfico da semana.
 - **Funciona sem internet:** na primeira vez que a pessoa abre o link, o app salva tudo no aparelho (cerca de 10 MB, uma vez só). Depois disso ele abre e funciona normalmente sem internet, inclusive as animações 3D e as fotos. Também dá para instalar como aplicativo na tela inicial.
 - **Séries, dicas e progresso:** cada exercício mostra o número de séries e uma dica de execução. O progresso fica salvo no próprio celular.
 
