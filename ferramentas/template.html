@@ -107,6 +107,19 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
  </header>
  <div class="grid" id="grid"></div>
  <div class="foot"><span>Demonstrações: free-exercise-db (domínio público)</span><button class="ghost" id="resetAll">Refazer todos</button></div>
+ <section class="dev fb" id="fbBox">
+  <h2>💬 Sua opinião sobre o app</h2>
+  <p>O que poderia melhorar? Achou algum erro? Tem uma ideia? Sua sugestão vai direto para o desenvolvedor.</p>
+  <form id="fbForm" class="pform" style="margin:0">
+   <div class="estrelas" role="radiogroup" aria-label="Nota para o app"><button type="button" data-nota="1" aria-label="1 estrela">★</button><button type="button" data-nota="2" aria-label="2 estrelas">★</button><button type="button" data-nota="3" aria-label="3 estrelas">★</button><button type="button" data-nota="4" aria-label="4 estrelas">★</button><button type="button" data-nota="5" aria-label="5 estrelas">★</button></div>
+   <select id="fbTipo" aria-label="Tipo de comentário"><option>Sugestão de melhoria</option><option>Encontrei um erro</option><option>Ideia de nova função</option><option>Elogio</option></select>
+   <textarea id="fbMsg" rows="4" maxlength="2000" placeholder="Escreva aqui sua sugestão…" aria-label="Sua sugestão" required></textarea>
+   <input id="fbNome" maxlength="80" placeholder="Seu nome (opcional)" aria-label="Seu nome">
+   <input id="fbContato" maxlength="120" placeholder="E-mail ou WhatsApp para resposta (opcional)" aria-label="Contato para resposta">
+   <button type="submit" class="salvar">Enviar sugestão</button>
+   <p class="nota" id="fbStatus" role="status"></p>
+  </form>
+ </section>
  <section class="dev">
   <h2>Feito por Guilherme Barros</h2>
   <p>Desenvolvo qualquer tipo de software: sites, aplicativos, sistemas, automações e soluções com inteligência artificial. O que você conseguir imaginar, eu executo.</p>
@@ -264,6 +277,9 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .opc ul{margin:0 0 10px;padding-left:18px;font-size:14px;line-height:1.55}.opc li small{color:var(--mut)}
 .opc button{border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-height:40px;font-weight:700;background:#fff;color:#111}
 .refT{font-family:"Barlow Condensed";font-size:24px;margin:18px 0 8px}
+.fb select,.fb textarea,.fb input{width:100%;box-sizing:border-box;border-radius:12px;border:1px solid var(--line);background:#14161a;color:var(--ink);padding:12px;font:16px Archivo,sans-serif}
+.fb select,.fb input{height:48px;padding:0 12px}
+.estrelas{display:flex;gap:6px}.estrelas button{width:44px;height:44px;border:0;background:transparent;font-size:30px;color:#3f4248;line-height:1}.estrelas button.on{color:#facc15}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pform{display:flex;flex-direction:column;gap:12px;margin:12px 0}
 .pform>label{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-weight:700;flex-wrap:wrap}
@@ -1014,6 +1030,7 @@ const KB = [
  { k: 'carga peso salvar anotar kg quanto peso colocar exercicio sugestao', a: () => `Em cada exercício, use − e + para ajustar a <b>carga</b> e as <b>repetições</b>. Fica salvo no seu aparelho com o histórico.${st.perfil && st.perfil.peso ? ' Como você já preencheu seus dados, aparece uma <b>sugestão de carga</b> com o botão "Usar".' : ' Preencha <a href="#perfil">Meus dados</a> para receber uma sugestão de carga em cada exercício.'} Comece pela sugestão: se não conseguir fazer as repetições com boa postura, diminua; se sobrar muita força, aumente aos poucos.` },
  { k: 'evolucao grafico semana mes relatorio fecha', a: 'Em <a href="#evolucao">Minha evolução</a> você vê o relatório da <b>semana</b> (fecha no domingo) e do <b>mês</b>: dias treinados, volume (carga × repetições × séries), maior carga, evolução de cada exercício, calorias, esteira e seu corpo (peso, gordura e massa magra). Use as setas para ver semanas e meses anteriores.' },
  { k: 'offline internet sem internet instalar celular tela inicial app', a: 'Depois de abrir uma vez com internet, o app fica salvo no aparelho e funciona sem internet. Para instalar: no Android, toque em "Instalar app"; no iPhone, Compartilhar → "Adicionar à Tela de Início".' },
+ { k: 'sugestao comentario reclamacao opiniao melhorar erro bug falar desenvolvedor contato', a: 'No fim da tela inicial tem a área <b>"Sua opinião sobre o app"</b>: dê uma nota, escolha o tipo (sugestão, erro, ideia ou elogio), escreva e toque em Enviar. Vai direto para o desenvolvedor.' },
  { k: 'dados salvos privacidade perder apagar backup outro celular', a: 'Tudo fica salvo só neste aparelho e navegador: ninguém mais vê. Se você limpar os dados do navegador ou trocar de celular, o histórico não vai junto.' },
  { k: 'foto real fotos animacao como fazer exercicio pausar movimento', a: 'Cada exercício mostra duas fotos reais que se alternam: o começo e o fim do movimento. Toque na foto para pausar. Embaixo aparecem a parte do músculo que trabalha e a dica de execução.' },
  // ---------- metas pessoais
@@ -1218,6 +1235,32 @@ else {
     try { rec.start(); } catch (e) {}
   });
 }
+
+// ---- sugestões dos clientes: enviadas por e-mail ao desenvolvedor (com fila se estiver sem internet) ----
+const FB_URL = 'https://formsubmit.co/ajax/' + ['dida0982', 'gmail.com'].join('@'); // montado em partes para dificultar robôs de spam
+let fbNota = 0;
+document.querySelector('.estrelas').addEventListener('click', ev => { const b = ev.target.closest('[data-nota]'); if (!b) return; fbNota = +b.dataset.nota; [...document.querySelectorAll('.estrelas button')].forEach((x, i) => x.classList.toggle('on', i < fbNota)); });
+async function fbEnviaFila() {
+  st.fbFila = st.fbFila || []; if (!st.fbFila.length || !navigator.onLine) return;
+  for (const item of [...st.fbFila]) {
+    try {
+      const r = await fetch(FB_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({
+        _subject: `Treino por músculo: ${item.tipo}${item.nota ? ' (' + item.nota + '★)' : ''}`, _template: 'table', _captcha: 'false',
+        Tipo: item.tipo, Nota: item.nota ? item.nota + ' de 5' : 'sem nota', Mensagem: item.msg, Nome: item.nome || '-', Contato: item.contato || '-', Data: item.d, Aparelho: navigator.userAgent.slice(0, 120) }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || j.success === 'false' || j.success === false) break;
+      st.fbFila = st.fbFila.filter(x => x !== item); save();
+    } catch (e) { break; }
+  }
+}
+$('fbForm').addEventListener('submit', async ev => {
+  ev.preventDefault(); const msg = $('fbMsg').value.trim(); if (!msg) return;
+  st.fbFila = (st.fbFila || []).concat([{ tipo: $('fbTipo').value, nota: fbNota, msg, nome: $('fbNome').value.trim(), contato: $('fbContato').value.trim(), d: new Date().toLocaleString('pt-BR') }]); save();
+  $('fbStatus').textContent = 'Enviando…'; await fbEnviaFila();
+  $('fbStatus').textContent = (st.fbFila || []).length ? 'Obrigado! Sua sugestão foi guardada e será enviada assim que houver internet.' : 'Obrigado! Sua sugestão foi enviada. 💚';
+  $('fbMsg').value = ''; fbNota = 0; document.querySelectorAll('.estrelas button').forEach(x => x.classList.remove('on'));
+});
+addEventListener('online', fbEnviaFila); setTimeout(fbEnviaFila, 3000);
 // ---- tela "Minha evolução": relatórios da semana e do mês ----
 let pTipo = 'sem', pOff = 0;
 const dia = d => { const x = new Date(d + 'T12:00:00'); return x; };

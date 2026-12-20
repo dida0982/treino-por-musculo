@@ -66,6 +66,7 @@ Tudo funciona sem internet depois da primeira vez.
 - Em sinais de alerta (dor no peito, desmaio, ficar sem comer, anabolizantes), orienta procurar ajuda.
 
 ### Outros
+- **Sua opinião sobre o app**: no fim da tela inicial, os clientes dão uma nota de 1 a 5, escolhem o tipo (sugestão, erro, ideia ou elogio) e escrevem. A mensagem chega no e-mail do desenvolvedor pelo [FormSubmit](https://formsubmit.co) (gratuito). Sem internet, ela fica guardada e é enviada depois.
 - **Vídeo animado de introdução** (1 minuto, 10 cenas) na primeira vez que abre. Dá para rever pela tela inicial.
 - **Funciona sem internet** e pode ser instalado na tela inicial (PWA).
 - **Privacidade**: tudo fica salvo só no aparelho da pessoa. O PDF e as fotos são lidos no próprio celular.
