@@ -42,6 +42,8 @@ A pessoa escolhe o músculo, segue os exercícios em sequência até o fim e toc
   - Cardápio sugerido: 3 opções de café da manhã, almoço, lanche e jantar, com porções ajustadas à meta.
   - Água: meta em ml pelo peso, botões de copo e quanto falta até a hora de dormir, no ritmo seguro.
 - **Esteira:** meta de calorias para queimar na esteira de acordo com o objetivo e a gordura da pessoa, com a velocidade, a inclinação e o tempo necessários (fórmulas do ACSM) e o gráfico da semana.
+- **Bioimpedância em PDF:** a pessoa envia o PDF do exame (InBody, Tanita, Omron e outros). O app lê no próprio aparelho peso, % de gordura, músculo esquelético, massa magra, água, gordura visceral e taxa metabólica basal, compara com o exame anterior e monta o plano: objetivo (secar ou ganhar músculo seco), dieta, esteira, treino e água. Leitura feita com [pdf.js](https://mozilla.github.io/pdf.js/) (Apache 2.0); nada é enviado para servidor.
+- **Assistente de dúvidas:** um chat dentro do app que responde sobre como usar o app, treino, alimentação, esteira, água, bioimpedância e saúde, usando os dados da própria pessoa (meta de calorias, proteína, água, esteira). Funciona sem internet. Para sinais de alerta (dor no peito, desmaio) orienta procurar atendimento, e não recomenda anabolizantes nem práticas perigosas.
 - **Funciona sem internet:** na primeira vez que a pessoa abre o link, o app salva tudo no aparelho (cerca de 10 MB, uma vez só). Depois disso ele abre e funciona normalmente sem internet, inclusive as animações 3D e as fotos. Também dá para instalar como aplicativo na tela inicial.
 - **Séries, dicas e progresso:** cada exercício mostra o número de séries e uma dica de execução. O progresso fica salvo no próprio celular.
 
@@ -91,6 +93,7 @@ python -m http.server 8000
 
 - [three.js](https://threejs.org/) (MIT): renderização 3D.
 - [MakeHuman](http://www.makehumancommunity.org/) (CC0): malha e esqueleto do corpo humano.
+- [pdf.js](https://mozilla.github.io/pdf.js/) (Apache 2.0): leitura do PDF da bioimpedância.
 - [free-exercise-db](https://github.com/yuhonas/free-exercise-db) (domínio público): lista de exercícios e fotos reais.
 - HTML, CSS e JavaScript puro, sem framework. Python foi usado nas ferramentas de geração.
 
