@@ -1,0 +1,106 @@
+#peito|Peito|#ef4444
+Dynamic_Chest_Stretch|Abrir e fechar os braços|m|0|Braços esticados na frente do corpo. Abra o máximo que conseguir e volte, como uma palma grande. Comece devagar e aumente aos poucos.
+Elbows_Back|Cotovelos para trás|p|0|Em pé, mãos na parte baixa das costas. Puxe os cotovelos para trás, como se fossem se encostar, e estufe o peito.
+Chest_And_Front_Of_Shoulder_Stretch|Bastão por cima da cabeça|m|0|Segure um bastão com as mãos bem afastadas e leve por cima da cabeça até atrás, com os braços altos. Se doer o ombro, afaste mais as mãos.
+Chest_Stretch_on_Stability_Ball|Peito na bola|p|1|De quatro apoios, apoie o cotovelo na bola, com o braço aberto ao lado. Desça o tronco em direção ao chão até sentir o peito abrir.
+Behind_Head_Chest_Stretch|Mãos na cabeça com ajuda|d|0|Sentado, mãos atrás da cabeça. O parceiro segura seus cotovelos e puxa para trás bem devagar. Avise quando chegar no limite.
+#ombros|Ombros|#f59e0b
+Arm_Circles|Círculos com os braços|m|0|Braços abertos na altura dos ombros. Faça círculos pequenos por 10 segundos e depois inverta o sentido.
+Elbow_Circles|Círculos com os cotovelos|m|0|Mãos nos ombros e cotovelos apontando para fora. Desenhe círculos grandes com os cotovelos, sem prender a respiração.
+Shoulder_Circles|Rolar os ombros|m|0|Braços soltos. Role os ombros para a frente, para cima, para trás e para baixo. Depois inverta.
+Shoulder_Stretch|Braço cruzado na frente|p|1|Cruze um braço esticado na frente do peito e puxe com o outro braço. Mantenha o ombro baixo, longe da orelha.
+Side_Wrist_Pull|Puxar o punho cruzado|p|1|Cruze o braço na frente do corpo, segure o punho com a outra mão e puxe, subindo até a altura do ombro. Puxe leve.
+Upward_Stretch|Mãos para o alto|p|0|Estique os braços acima da cabeça, com as palmas juntas. Empurre para cima e um pouco para trás, com as costas retas.
+Round_The_World_Shoulder_Stretch|Bastão atrás do corpo|p|0|Segure o bastão atrás do quadril, com as mãos afastadas. Levante os braços para trás devagar, até onde for confortável.
+Chair_Upper_Body_Stretch|Inclinar na cadeira|p|0|Sente na ponta da cadeira e segure o encosto atrás de você. Estique os braços e leve o tronco para a frente.
+Seated_Front_Deltoid|Braços para trás com ajuda|d|0|Sentado, braços esticados. O parceiro segura seus punhos e leva os braços para trás bem devagar. Avise quando chegar no limite.
+#triceps|Tríceps|#ec4899
+Triceps_Stretch|Mão atrás da cabeça|p|1|Leve a mão atrás da cabeça, com o cotovelo apontando para cima. Com a outra mão, puxe o cotovelo de leve.
+Tricep_Side_Stretch|Braço por cima do ombro|p|1|Passe o braço na frente do corpo, por cima do ombro oposto. Empurre o cotovelo com a outra mão até sentir atrás do braço.
+Overhead_Triceps|Cotovelo para cima com ajuda|d|1|Sentado, braço para cima e cotovelo dobrado, com a mão nas costas. O parceiro segura o cotovelo e o punho e aprofunda devagar.
+#costas|Costas|#3b82f6
+Dynamic_Back_Stretch|Balanço dos braços|m|0|Em pé, braços esticados. Balance os dois para a frente e para cima, subindo um pouco mais a cada vez.
+Middle_Back_Stretch|Girar o tronco em pé|p|1|Mãos na cintura e pés afastados. Gire o tronco para um lado, sem mexer os pés, e segure.
+Upper_Back_Stretch|Empurrar as mãos à frente|p|0|Entrelace os dedos e empurre as mãos para a frente, arredondando a parte de cima das costas.
+One_Arm_Against_Wall|Braço na parede|p|1|Apoie o braço dobrado na parede ou no batente, acima da cabeça. Incline o corpo até sentir a lateral das costas.
+One_Handed_Hang|Pendurar com uma mão|p|1|Segure a barra fixa com uma mão e deixe parte do peso pendurar. Os pés ficam sempre apoiados no chão ou em um degrau.
+Side-Lying_Floor_Stretch|Deitado de lado|p|1|Deitado de lado, estique o braço de cima além da cabeça e puxe o punho de leve, alongando toda a lateral.
+Chair_Lower_Back_Stretch|Inclinar de lado na cadeira|p|1|Sentado, passe um braço por cima da cabeça e incline para o lado. Segure na cadeira com a outra mão.
+Spinal_Stretch|Girar na cadeira|m|1|Sentado, mãos atrás da cabeça. Gire o tronco de leve e depois incline, levando o cotovelo para dentro do joelho. Sem tranco.
+Overhead_Lat|Lateral com ajuda|d|1|Sentado, braço para cima e cotovelo dobrado. O parceiro apoia o braço e o punho e aprofunda devagar.
+#trapezio|Pescoço e trapézio|#8b5cf6
+Side_Neck_Stretch|Cabeça para o lado|p|1|Ombros relaxados. Incline a cabeça em direção ao ombro e ajude com a mão, só com o peso dela. Nunca puxe forte.
+Chin_To_Chest_Stretch|Queixo no peito|p|0|Sentado, mãos atrás da cabeça. Leve o queixo ao peito devagar, deixando só o peso dos braços agir.
+#biceps|Bíceps|#a855f7
+Standing_Biceps_Stretch|Mãos juntas atrás do corpo|p|0|Entrelace as mãos atrás das costas, estique os braços e vire as palmas para baixo. Levante os braços até sentir o bíceps.
+Seated_Biceps|Braços para trás com ajuda|d|0|Sentado, braços esticados para trás. O parceiro segura os punhos e sobe os braços bem devagar.
+#antebraco|Antebraço|#14b8a6
+Wrist_Circles|Círculos com os punhos|m|0|Braços abertos e parados. Gire só os punhos, para um lado e depois para o outro. Ótimo antes de pegar peso.
+Kneeling_Forearm_Stretch|Mãos no chão|p|0|Ajoelhado, palmas no chão e dedos apontando para os joelhos. Leve o corpo para trás sem tirar as palmas do chão.
+#quadriceps|Quadríceps e frente do quadril|#f97316
+Standing_Hip_Flexors|Avanço curto em pé|p|1|Um pé à frente e o outro atrás. Dobre os joelhos, tire o calcanhar de trás do chão e empurre o quadril para a frente.
+Kneeling_Hip_Flexor|Avanço com joelho no chão|p|1|Joelho de trás no colchonete e pé da frente firme. Leve o peso para a frente até sentir a frente do quadril.
+Standing_Elevated_Quad_Stretch|Pé no banco|p|1|De costas para um banco, apoie o peito do pé nele. Dobre um pouco a perna de apoio, sem passar o joelho da ponta do pé.
+On_Your_Side_Quad_Stretch|Deitado de lado|p|1|Deitado de lado, segure o pé de cima e leve o calcanhar ao glúteo. Empurre o quadril para a frente.
+All_Fours_Quad_Stretch|Quatro apoios segurando o pé|p|1|De quatro apoios, segure um pé atrás com a mão e leve o quadril em direção ao chão.
+On-Your-Back_Quad_Stretch|No banco com a perna para fora|p|1|Deitado no banco, deixe uma perna cair para o lado e segure o pé. Barriga firme, sem arquear a lombar.
+Quad_Stretch|De lado com faixa|p|1|Deitado de lado, prenda uma faixa ou cinto no pé de cima. Puxe por cima do ombro até sentir a frente da coxa.
+Intermediate_Hip_Flexor_and_Quad_Stretch|De bruços com faixa|p|1|De bruços, com a faixa no pé. Puxe com as duas mãos até o joelho sair um pouco do chão.
+Lying_Prone_Quadriceps|De bruços com ajuda|d|1|De bruços, dobre um joelho. O parceiro empurra o pé em direção ao glúteo bem devagar.
+#posterior|Posterior de coxa|#eab308
+Front_Leg_Raises|Balanço de perna|m|1|Segure em uma cadeira e balance a perna esticada para a frente e para trás. Aumente a altura aos poucos.
+90_90_Hamstring|Esticar o joelho deitado|m|1|Deitado, segure a coxa na vertical. Estique o joelho para o alto, pare um instante e dobre de novo.
+Chair_Leg_Extended_Stretch|Perna esticada na cadeira|m|1|Sentado, segure no assento. Levante uma perna esticada, leve para o lado e volte devagar.
+Worlds_Greatest_Stretch|Avanço completo|p|1|Dê um passo longo à frente e desça. Depois leve o cotovelo para perto do pé da frente. Por fim, estique a perna da frente.
+Standing_Toe_Touches|Tocar os pés em pé|p|0|Incline o tronco para a frente e deixe os braços caírem. Se a lombar incomodar, dobre um pouco os joelhos.
+Runners_Stretch|Alongamento do corredor|p|1|Uma perna à frente e a outra atrás, mãos ao lado do pé. Suba o quadril para esticar a perna da frente.
+Seated_Floor_Hamstring_Stretch|Sentado com uma perna|p|1|Uma perna esticada e a outra dobrada. Incline a partir do quadril e alcance o tornozelo, com as costas retas.
+The_Straddle|Pernas abertas|p|0|Sentado com as pernas em V. Apoie as mãos no chão e leve o tronco para a frente.
+Upper_Back-Leg_Grab|Abraçar as coxas|p|0|Sentado com as pernas juntas, incline e abrace as coxas por baixo. Leve o peito em direção aos joelhos.
+Leg-Up_Hamstring_Stretch|Deitado, perna para cima|p|1|Deitado, estique uma perna para o teto e puxe em sua direção. Se for difícil, dobre a outra perna e apoie o pé no chão.
+Hamstring_Stretch|Deitado com faixa|p|1|Deitado, prenda a faixa na sola do pé e suba a perna esticada. A outra perna fica no chão.
+Seated_Hamstring_and_Calf_Stretch|Sentado com faixa|p|1|Sentado, prenda a faixa no pé e puxe a ponta em sua direção. Alonga a coxa e a panturrilha juntas.
+Standing_Hamstring_and_Calf_Stretch|Em pé com faixa|p|1|Pé da frente com a faixa, joelho esticado. Dobre a perna de trás, incline e puxe a ponta do pé.
+Lying_Hamstring|Deitado com ajuda|d|1|Deitado, o parceiro apoia sua perna esticada e sobe bem devagar.
+Seated_Hamstring|Sentado com ajuda|d|0|Sentado com as pernas esticadas. O parceiro empurra suas costas para a frente, bem de leve.
+#adutores|Virilha (parte interna da coxa)|#d946ef
+Side_Leg_Raises|Balanço de perna para o lado|m|1|Segure em uma cadeira e balance a perna para o lado e de volta, cruzando na frente da outra.
+Groiners|Salto para o apoio|m|0|Na posição de flexão, traga os dois pés para perto das mãos e volte. É intenso: se preferir, leve um pé de cada vez.
+Groin_and_Back_Stretch|Borboleta com o tronco|m|0|Sentado, solas dos pés juntas e mãos atrás da cabeça. Curve o tronco, levando os cotovelos para dentro das coxas, e volte.
+Side_Lying_Groin_Stretch|Perna para o alto, de lado|p|1|Deitado de lado, suba a perna de cima e segure atrás do joelho ou no pé. Puxe em direção ao ombro.
+Intermediate_Groin_Stretch|Perna aberta com faixa|p|1|Deitado, com a faixa no pé, abra a perna para o lado e puxe de leve.
+Lying_Bent_Leg_Groin|Borboleta com ajuda|d|0|Deitado, solas dos pés juntas. O parceiro empurra os joelhos em direção ao chão, bem devagar.
+Adductor_Groin|Pernas abertas com ajuda|d|0|Deitado, pernas para o alto. O parceiro segura seus pés e abre as pernas devagar.
+#gluteos|Glúteos e quadril|#f43f5e
+Standing_Hip_Circles|Círculos com o joelho|m|1|Segure em um apoio e suba o joelho a 90 graus. Desenhe um círculo grande, abrindo o quadril.
+Windmills|Cruzar a perna deitado|m|0|Deitado de braços abertos. Cruze uma perna em direção à mão oposta, volte e troque, com controle.
+Ankle_On_The_Knee|Tornozelo no joelho|p|1|Deitado, apoie o tornozelo no joelho oposto e puxe a coxa de baixo em direção ao peito.
+One_Knee_To_Chest|Um joelho no peito|p|1|Deitado, puxe um joelho em direção ao peito, segurando atrás dele. A outra perna fica esticada.
+Knee_Across_The_Body|Joelho cruzado|p|1|Deitado, leve o joelho dobrado para o outro lado do corpo. O ombro oposto continua no chão.
+IT_Band_and_Glute_Stretch|Perna cruzada com faixa|p|1|Deitado, com a faixa no pé, cruze a perna esticada para o outro lado e puxe de leve.
+Seated_Glute|Sentado com ajuda|d|1|Sentado, tornozelo sobre o joelho oposto. O parceiro empurra suas costas para a frente, de leve.
+Lying_Glute|Deitado com ajuda|d|1|Deitado, joelho dobrado para cima. O parceiro segura o joelho e o tornozelo e aprofunda devagar.
+Lying_Crossover|Joelho cruzado com ajuda|d|1|Deitado, cruze o joelho para o lado. O parceiro segura o ombro no chão e guia a perna devagar.
+#panturrilha|Panturrilha e tornozelo|#06b6d4
+Ankle_Circles|Círculos com o tornozelo|m|1|Segure em um apoio, tire um pé do chão e desenhe círculos com a ponta do pé.
+Calf_Stretch_Hands_Against_Wall|Mãos na parede|p|1|Um pé à frente e o outro atrás. Empurre a parede com o calcanhar de trás no chão e o joelho esticado.
+Calf_Stretch_Elbows_Against_Wall|Antebraços na parede|p|0|Apoie os antebraços na parede e incline o corpo inteiro. Os calcanhares ficam no chão.
+Standing_Soleus_And_Achilles_Stretch|Joelhos dobrados|p|1|Um pé um pouco à frente. Dobre os dois joelhos sem tirar o calcanhar de trás do chão. Pega a parte baixa da panturrilha.
+Standing_Gastrocnemius_Calf_Stretch|Calcanhar no degrau|p|1|Calcanhar no degrau e joelho esticado. Incline e puxe a ponta do pé em sua direção.
+Seated_Calf_Stretch|Sentado puxando a ponta do pé|p|1|Sentado, uma perna esticada. Puxe a ponta do pé com a mão ou com uma toalha.
+Peroneals_Stretch|Faixa, pé para dentro|p|1|Sentado, com a faixa no pé, puxe virando a sola para dentro. Alonga a lateral da canela.
+Posterior_Tibialis_Stretch|Faixa, pé para fora|p|1|Sentado, com a faixa no pé, puxe virando a sola para fora. Alonga a parte interna da canela.
+#lombar|Lombar|#64748b
+Standing_Pelvic_Tilt|Encaixar o quadril|m|0|Em pé, joelhos soltos. Leve o quadril para a frente e para trás devagar, encaixando o bumbum no final.
+Cat_Stretch|Gato|p|0|De quatro apoios, puxe a barriga para dentro e arredonde as costas, soltando a cabeça.
+Childs_Pose|Postura da criança|p|0|Ajoelhado, sente sobre os calcanhares e leve a testa ao chão. Respire fundo. Evite se tiver problema no joelho.
+Hug_Knees_To_Chest|Abraçar os joelhos|p|0|Deitado, puxe os dois joelhos em direção aos ombros, segurando atrás das coxas.
+Dancers_Stretch|Torção sentado|p|1|Sentado, cruze uma perna por cima da outra e gire o tronco para o lado da perna de cima.
+Hug_A_Ball|Abraçar a bola|p|0|Sentado com a bola entre as pernas, abrace e solte as costas. Mantenha os pés firmes no chão.
+Pyramid|Deitar sobre a bola|p|0|Apoie a barriga e o quadril na bola, com mãos e pés no chão. Solte o peso e respire.
+#abdomen|Abdômen e laterais|#22c55e
+Overhead_Stretch|Palmas para o teto|p|0|Em pé, entrelace os dedos e empurre as palmas para o teto. Mantenha os ombros baixos.
+Standing_Lateral_Stretch|Inclinar de lado em pé|p|1|Uma mão no quadril e a outra atrás da cabeça. Incline o tronco para o lado da mão que está no quadril.
+Seated_Overhead_Stretch|Inclinar de lado sentado|p|1|Sentado com as solas dos pés juntas. Uma mão no chão, a outra atrás da cabeça, e incline para o lado.
+Lower_Back_Curl|Cobra leve|m|0|De bruços, suba o peito devagar, sem empurrar com as mãos, e desça. Suba só até onde a lombar ficar confortável.
+One_Half_Locust|Meio arco|p|1|De bruços, segure um pé atrás e suba de leve o pé e o peito. Pule este se tiver dor na lombar.

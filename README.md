@@ -2,7 +2,9 @@
 
 App de celular (web) para treinar e se cuidar em um lugar só:
 
-- **treino por músculo** com fotos reais de cada exercício;
+- **7 tipos de treino** (corpo todo, ABC, ABCD, ABCDE e outros), com fotos reais de cada exercício;
+- **timer de descanso** entre as séries e **tempo total** do treino;
+- **92 alongamentos** com fotos, para 14 partes do corpo;
 - **carga e repetições** salvas, com sugestão de carga;
 - **dieta** com meta de calorias, diário, cardápio e foto da tabela nutricional;
 - **água**, **esteira** e **bioimpedância em PDF**;
@@ -15,29 +17,58 @@ Tudo funciona sem internet depois da primeira vez.
 
 > Versão beta: o app ainda está em desenvolvimento.
 
+## Prints do app
+
 <p align="center">
-  <img src="prints/00_video_intro.png" width="200" alt="Vídeo animado de introdução">
-  <img src="prints/01_inicio.png" width="200" alt="Tela inicial com a ordem de treino">
-  <img src="prints/02_exercicio.png" width="200" alt="Exercício com fotos, séries, carga e repetições">
-  <img src="prints/03_alimentacao.png" width="200" alt="Meta de calorias do dia e água">
+  <img src="prints/01_inicio.png" width="200" alt="Tela inicial com o tipo de treino escolhido">
+  <img src="prints/02_tipos_de_treino.png" width="200" alt="Escolha do tipo de treino, com a semana de cada um">
+  <img src="prints/03_treinos_da_semana.png" width="200" alt="Treinos da semana, com o próximo marcado e aviso de descanso do músculo">
+  <img src="prints/04_exercicio.png" width="200" alt="Exercício com fotos, tempo de treino e atalho para alongar">
 </p>
 <p align="center">
-  <img src="prints/04_esteira.png" width="200" alt="Esteira com velocidade, inclinação e tempo">
-  <img src="prints/05_evolucao.png" width="200" alt="Relatório de evolução do mês">
-  <img src="prints/06_assistente.png" width="200" alt="Assistente de dúvidas">
+  <img src="prints/05_descanso.png" width="200" alt="Timer de 1 minuto de descanso entre as séries">
+  <img src="prints/05_descanso_fim.png" width="200" alt="Fim do descanso: o cartão muda de cor e chama para a próxima série">
+  <img src="prints/06_treino_concluido.png" width="200" alt="Treino concluído, com o tempo total">
+  <img src="prints/10_alongamento.png" width="200" alt="Alongamentos por parte do corpo">
+</p>
+<p align="center">
+  <img src="prints/11_alongar_peito.png" width="200" alt="Alongamento de peito com fotos e contagem de 20 segundos">
+  <img src="prints/07_alimentacao.png" width="200" alt="Meta de calorias do dia e água">
+  <img src="prints/08_esteira.png" width="200" alt="Esteira com velocidade, inclinação e tempo">
+  <img src="prints/09_evolucao.png" width="200" alt="Relatório de evolução do mês">
+</p>
+<p align="center">
+  <img src="prints/12_assistente.png" width="200" alt="Assistente de dúvidas">
+  <img src="prints/00_video_intro.png" width="200" alt="Vídeo animado de introdução">
 </p>
 
 ## O que o app faz
 
 ### Treino
 - **13 grupos musculares e 72 exercícios**, com **fotos reais** que se alternam mostrando o começo e o fim do movimento (toque para pausar). Cada exercício também mostra a parte do músculo trabalhada, as séries e a dica de execução.
-- **Ordem de treino pronta**, dividida em dias. Os músculos grandes vêm antes dos pequenos, e o próximo aparece marcado como **PRÓXIMO**.
-  - Dia 1, Empurrar: peito, ombros e tríceps.
-  - Dia 2, Puxar: costas, trapézio, bíceps e antebraço.
-  - Dia 3, Pernas: quadríceps, posterior, glúteos e panturrilha.
-  - Dia 4, Core: lombar e abdômen.
-- **Ciclo infinito**: ao tocar em **TERMINEI**, o músculo fica cinza. Quando os 13 terminam, tudo é liberado de novo e o app conta os ciclos.
+- **7 tipos de treino.** A pessoa escolhe pela quantidade de dias que consegue treinar e pode trocar quando quiser, sem perder o histórico:
+
+  | Tipo | Dias por semana | Exercícios por dia | Cada músculo na semana |
+  |---|---|---|---|
+  | Corpo todo (AB) | 2 a 3 | 7 | 2 a 3 vezes |
+  | ABC: empurrar, puxar e pernas | 3 | 7 | 1 vez |
+  | ABCD: dois músculos por dia | 4 | 6 a 7 | 1 vez |
+  | Superior e inferior | 4 | 6 a 7 | 2 vezes |
+  | ABCDE: uma parte do corpo por dia | 5 | 6 a 7 | 1 vez |
+  | Empurrar, puxar, pernas + superior e inferior | 5 | 6 a 7 | 2 vezes |
+  | Completo por músculo (13 músculos) | 4 | 11 a 21 | 1 vez |
+
+- **Aviso de descanso do músculo**: o app olha o que foi treinado e avisa quando um músculo grande ainda não completou 2 dias de descanso.
+- **Ciclo infinito**: ao tocar em **TERMINEI**, o treino fica cinza e o próximo aparece marcado. Quando todos terminam, tudo é liberado de novo.
+- **Descanso entre as séries**: timer de 1 minuto com contagem grande. No fim, o cartão muda de cor, toca um som e mostra a próxima série.
+- **Tempo de treino**: a pessoa toca em Iniciar e, no final, em Parar. O app mostra quanto durou, as séries e os exercícios do dia e a comparação com o treino anterior. Continua contando mesmo se o app for fechado.
 - **Carga e repetições**: ajuste com − e +. Fica salvo com histórico e mini gráfico. O app **sugere a carga inicial** de cada exercício pelo peso, altura, sexo e tempo de treino da pessoa.
+
+### Alongamento
+- **92 alongamentos em 14 partes do corpo** (peito, ombros, tríceps, costas, pescoço, bíceps, antebraço, quadríceps, posterior, virilha, glúteos, panturrilha, lombar e abdômen), com fotos do começo e do fim e a explicação de como fazer.
+- Cada um mostra se é **em movimento** (bom antes do treino), **parado** ou **em dupla** (melhores depois).
+- **Contagem de 20 segundos**, que avisa a hora de trocar de lado.
+- Na tela do treino, um atalho leva aos alongamentos dos músculos do dia.
 
 ### Meus dados e bioimpedância
 - Idade, peso, altura, sexo, objetivo e dias de treino. Os objetivos são **perder gordura**, **manter** ou **ganhar músculo seco**.
@@ -75,9 +106,10 @@ Tudo funciona sem internet depois da primeira vez.
 
 1. Abra o link no celular com internet e espere aparecer "Pronto para usar sem internet". Se quiser, toque em "Instalar app" (Android) ou use Compartilhar → "Adicionar à Tela de Início" (iPhone).
 2. Preencha **Meus dados** ou envie sua **bioimpedância**.
-3. Treine seguindo o músculo marcado como **PRÓXIMO**, anotando carga e repetições.
-4. Registre o que comeu, a água e a esteira ao longo do dia.
-5. No domingo e no fim do mês, veja seus gráficos em **Minha evolução**.
+3. Escolha seu **tipo de treino** e siga o treino marcado como **PRÓXIMO**. Toque em **Iniciar** para contar o tempo, anote carga e repetições e use o **descanso de 1 minuto** entre as séries.
+4. Alongue os músculos do dia em **Alongamento**.
+5. Registre o que comeu, a água e a esteira ao longo do dia.
+6. No domingo e no fim do mês, veja seus gráficos em **Minha evolução**.
 
 ## Como funciona por dentro
 
@@ -85,11 +117,12 @@ Tudo funciona sem internet depois da primeira vez.
 |---|---|
 | `index.html` | Todas as telas e a lógica do app (HTML, CSS e JavaScript puro, sem framework) |
 | `img/` | Fotos reais dos exercícios (free-exercise-db, domínio público) |
+| `img/along/` | Fotos dos alongamentos: um arquivo por parte do corpo, uma linha por alongamento |
 | `poses.js`, `fig.js`, `muscles.js` | Dados dos exercícios (tipo de peso, pegada, músculos) |
 | `sw.js`, `manifest.webmanifest` | Modo sem internet e instalação na tela inicial |
 | `lib/pdf.min.js` | Leitura do PDF da bioimpedância |
 | `lib/ocr/` | Leitura da foto da tabela nutricional (baixado só quando usado) |
-| `ferramentas/` | Scripts de geração e teste (`template.html` gera o `index.html`) |
+| `ferramentas/` | Scripts de geração e teste (`template.html` gera o `index.html`; `alongamentos.txt` e `alongamentos.py` geram a seção de alongamento) |
 | `viewer3d.js`, `bodydata.js`, `thumbs/` | Visualizador 3D de uma versão anterior (guardado no repositório, não é mais usado nas telas) |
 
 ### Rodar no computador
@@ -104,14 +137,22 @@ python -m http.server 8000
 ## Tecnologias e créditos (tudo gratuito)
 
 - HTML, CSS e JavaScript puro; Python nas ferramentas.
-- [free-exercise-db](https://github.com/yuhonas/free-exercise-db) (domínio público): exercícios e fotos reais.
+- [free-exercise-db](https://github.com/yuhonas/free-exercise-db) (domínio público): exercícios, alongamentos e fotos reais.
 - [pdf.js](https://mozilla.github.io/pdf.js/) (Apache 2.0): leitura de PDF.
 - [Tesseract.js](https://github.com/naptha/tesseract.js) (Apache 2.0): leitura da foto da tabela nutricional.
 - Web Speech API do navegador: ditado e leitura em voz alta.
 
+## Base dos treinos
+
+- [ACSM, diretriz de treino de força de 2026](https://acsm.org/resistance-training-guideline/): séries por semana e frequência.
+- [Ramos-Campo e colegas, 2024](https://pubmed.ncbi.nlm.nih.gov/38595233/): treino dividido e de corpo inteiro com o mesmo volume.
+- [Tempo de recuperação após o treino, 2017](https://pubmed.ncbi.nlm.nih.gov/28965198/): descanso do músculo.
+- [Nunes e colegas, 2021](https://pubmed.ncbi.nlm.nih.gov/32077380/): ordem dos exercícios.
+- [ACSM, flexibilidade](https://www.acsm.org/blog-detail/acsm-certified-blog/2021/03/18/stretching-and-flexibility-guidelines-update) e [Chaabene e colegas, 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6895680): alongamento.
+
 ## Aviso
 
-As metas, estimativas e o plano automático são orientações gerais. Eles não substituem nutricionista, médico ou profissional de educação física.
+Os treinos, os alongamentos, as metas, as estimativas e o plano automático são orientações gerais. Eles não substituem nutricionista, médico ou profissional de educação física.
 
 ---
 
